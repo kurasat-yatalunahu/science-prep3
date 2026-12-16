@@ -2488,6 +2488,397 @@ SC2.fartery = {
   }
 };
 
+SC2.g1cell = {
+  title:'من الخلية للجين', vb:'0 0 360 250',
+  steps:[
+    {cap:'في كل خلية نواة، وجوّا النواة الكروموسومات (ص ٦٦)'},
+    {cap:'الكروموسومات جواها الحامض النووي DNA (ص ٦٦)'},
+    {cap:'والـ DNA ده اللي شايل المعلومات الوراثية (ص ٦٦)'},
+    {cap:'وجزء من الـ DNA هو الجين، وبيحدد صفة زي لون العين (ص ٦٦)'}
+  ],
+  custom:function(svg){
+    var T='#0d9488', W='#475569';
+    /* الخلية والنواة */
+    svg.appendChild(a2('rect',{x:36,y:96,width:112,height:112,rx:26,fill:'#ecfeff',stroke:'#0891b2','stroke-width':2.2}));
+    svg.appendChild(a2('circle',{cx:92,cy:152,r:30,fill:'#fde68a',stroke:'#b45309','stroke-width':2}));
+    /* كروموسومات جوه النواة */
+    var chrIn=a2('g',{});
+    [[80,142],[100,148],[88,164]].forEach(function(c){
+      chrIn.appendChild(a2('line',{x1:c[0]-5,y1:c[1]-7,x2:c[0]+5,y2:c[1]+7,stroke:'#7c3aed','stroke-width':3,'stroke-linecap':'round'}));
+      chrIn.appendChild(a2('line',{x1:c[0]+5,y1:c[1]-7,x2:c[0]-5,y2:c[1]+7,stroke:'#7c3aed','stroke-width':3,'stroke-linecap':'round'}));
+    });
+    svg.appendChild(chrIn);
+    /* سهم التكبير */
+    var arrow=a2('g',{});
+    arrow.appendChild(a2('line',{x1:154,y1:152,x2:168,y2:152,stroke:W,'stroke-width':3,'stroke-linecap':'round'}));
+    arrow.appendChild(a2('polygon',{points:'168,145 178,152 168,159',fill:W,stroke:W,'stroke-width':1}));
+    arrow.style.transition='opacity .35s'; arrow.setAttribute('opacity','0'); svg.appendChild(arrow);
+    /* لوحة التكبير */
+    var panel=a2('rect',{x:180,y:86,width:150,height:128,rx:14,fill:'#f8fafc',stroke:W,'stroke-width':2});
+    panel.style.transition='opacity .35s'; panel.setAttribute('opacity','0'); svg.appendChild(panel);
+    /* كروموسوم مكبّر + DNA */
+    var zoomChr=a2('g',{opacity:'0'}); zoomChr.style.transition='opacity .35s';
+    zoomChr.appendChild(a2('line',{x1:226,y1:104,x2:284,y2:168,stroke:'#7c3aed','stroke-width':8,'stroke-linecap':'round'}));
+    zoomChr.appendChild(a2('line',{x1:284,y1:104,x2:226,y2:168,stroke:'#7c3aed','stroke-width':8,'stroke-linecap':'round'}));
+    svg.appendChild(zoomChr);
+    var dna=a2('g',{opacity:'0'}); dna.style.transition='opacity .35s';
+    /* شريطين متوازيين + وصلات */
+    dna.appendChild(a2('path',{d:'M196 184 C216 174 236 194 256 184 C276 174 296 194 316 184',stroke:'#0f766e','stroke-width':3.4,fill:'none'}));
+    dna.appendChild(a2('path',{d:'M196 202 C216 192 236 212 256 202 C276 192 296 212 316 202',stroke:'#0f766e','stroke-width':3.4,fill:'none'}));
+    for(var i=0;i<6;i++){var x=206+i*18;dna.appendChild(a2('line',{x1:x,y1:184,x2:x,y2:202,stroke:'#5eead4','stroke-width':2}));}
+    svg.appendChild(dna);
+    var gene=a2('rect',{x:238,y:176,width:44,height:34,rx:8,fill:'none',stroke:'#be123c','stroke-width':3});
+    gene.setAttribute('opacity','0'); gene.style.transition='opacity .35s'; svg.appendChild(gene);
+    /* العلامات */
+    function lab(x,y,t,fs){
+      var e=a2('text',{class:'a2n',x:x,y:y}); e.style.fontSize=(fs||12)+'px'; e.textContent=t; svg.appendChild(e); return e;
+    }
+    lab(92,222,'خلية',12);
+    svg.appendChild(a2('line',{x1:92,y1:90,x2:92,y2:124,stroke:'#b45309','stroke-width':1.8,'stroke-linecap':'round'}));
+    lab(92,84,'نواة',12);
+    lab(255,78,'كروموسوم',12);
+    var labDna=lab(255,226,'DNA',12); labDna.setAttribute('opacity','0');
+    var labGene=lab(255,170,'جين',12); labGene.setAttribute('opacity','0');
+    function chip(t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:42}); tx.style.fontSize='14px'; tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip('جوّا الخلية نواة فيها كروموسومات');
+    var c2=chip('الكروموسوم جواه الحامض النووي DNA');
+    var c3=chip('الـ DNA شايل المعلومات الوراثية');
+    var c4=chip('جزء من الـ DNA هو الجين (ص ٦٦)');
+    return function(n){
+      arrow.setAttribute('opacity',n>=1?1:0);
+      panel.setAttribute('opacity',n>=1?1:0);
+      zoomChr.setAttribute('opacity',n===1?1:0);
+      dna.setAttribute('opacity',n>=2?1:0);
+      gene.setAttribute('opacity',n>=3?1:0);
+      labDna.setAttribute('opacity',n>=2?1:0);
+      labGene.setAttribute('opacity',n>=3?1:0);
+      [c1,c2,c3,c4].forEach(function(g,k){g.setAttribute('opacity',n===k?1:0);});
+      [c1,c2,c3,c4].forEach(function(g){fitChip(g._r,g._t,18,14);});
+    };
+  }
+};
+
+SC2.g2dom = {
+  title:'السائد والمتنحي', vb:'0 0 360 250',
+  steps:[
+    {cap:'كل جين عندك نسختين: نسخة من الأب ونسخة من الأم (ص ٦٦)'},
+    {cap:'النسختين بيتجمعوا في الابن: Bb'},
+    {cap:'B أليل سائد فبيظهر، و b أليل متنحي فبيختفي في الشكل (ص ٦٧)'},
+    {cap:'فـ BB و Bb بيدّوا نفس الصفة الظاهرة، و bb بس هو المختلف (ص ٦٨)'}
+  ],
+  custom:function(svg){
+    var T='#0d9488', W='#475569';
+    function badge(cx,cy,r,fill,stroke,op){
+      var c=a2('circle',{cx:cx,cy:cy,r:r,fill:fill,stroke:stroke,'stroke-width':2.2});
+      if(op!==undefined){c.setAttribute('opacity',op);c.style.transition='opacity .35s';}
+      svg.appendChild(c); return c;
+    }
+    function letter(x,y,t,fs,color,op){
+      var e=a2('text',{class:'a2n',x:x,y:y}); e.style.fontSize=fs+'px'; e.style.fill=color||'#0f172a';
+      if(op!==undefined){e.setAttribute('opacity',op);e.style.transition='opacity .35s';}
+      e.textContent=t; svg.appendChild(e); return e;
+    }
+    badge(85,112,26,'#e0f2fe','#0369a1');
+    var lb=letter(85,120,'B',16,'#0f766e');
+    badge(275,112,26,'#fef3c7','#b45309');
+    var lr=letter(275,120,'b',16,'#a16207');
+    letter(85,78,'الأب',11);
+    letter(275,78,'الأم',11);
+    var arrs=a2('g',{opacity:'0'}); arrs.style.transition='opacity .35s';
+    arrs.appendChild(a2('line',{x1:85,y1:141,x2:150,y2:144,stroke:W,'stroke-width':2.6,'stroke-linecap':'round'}));
+    arrs.appendChild(a2('polygon',{points:'150,137 161,144 150,151',fill:W,stroke:W,'stroke-width':1}));
+    arrs.appendChild(a2('line',{x1:275,y1:141,x2:210,y2:144,stroke:W,'stroke-width':2.6,'stroke-linecap':'round'}));
+    arrs.appendChild(a2('polygon',{points:'210,137 199,144 210,151',fill:W,stroke:W,'stroke-width':1}));
+    svg.appendChild(arrs);
+    badge(180,158,22,'#f0fdfa',T,0);
+    var childB=letter(174,164,'B',15,'#0f766e',0);
+    var childb=letter(188,164,'b',15,'#a16207',0);
+    letter(128,164,'الابن',11,0);
+    var row=a2('g',{opacity:'0'}); row.style.transition='opacity .35s';
+    [52,180,308].forEach(function(cx){
+      row.appendChild(a2('circle',{cx:cx,cy:206,r:20,fill:'#f8fafc',stroke:'#94a3b8','stroke-width':2}));
+    });
+    svg.appendChild(row);
+    var rowT=a2('g',{opacity:'0'}); rowT.style.transition='opacity .35s';
+    function pair(cx,a,b,ca,cb){
+      var t1=a2('text',{class:'a2n',x:cx-7,y:211}); t1.style.fontSize='13px'; t1.style.fill=ca; t1.textContent=a;
+      var t2=a2('text',{class:'a2n',x:cx+7,y:211}); t2.style.fontSize='13px'; t2.style.fill=cb; t2.textContent=b;
+      rowT.appendChild(t1); rowT.appendChild(t2);
+    }
+    pair(52,'B','B','#0f766e','#0f766e');
+    pair(180,'B','b','#0f766e','#a16207');
+    pair(308,'b','b','#a16207','#a16207');
+    svg.appendChild(rowT);
+    var marks=a2('g',{opacity:'0'}); marks.style.transition='opacity .35s';
+    marks.appendChild(a2('line',{x1:34,y1:230,x2:70,y2:230,stroke:T,'stroke-width':4,'stroke-linecap':'round'}));
+    marks.appendChild(a2('line',{x1:162,y1:230,x2:198,y2:230,stroke:T,'stroke-width':4,'stroke-linecap':'round'}));
+    marks.appendChild(a2('line',{x1:290,y1:230,x2:326,y2:230,stroke:'#be123c','stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(marks);
+    function chip(t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:42}); tx.style.fontSize='14px'; tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip('نسخة من الأب ونسخة من الأم');
+    var c2=chip('الابن عنده Bb');
+    var c3=chip('B سائد فبيظهر أثره، و b متنحي مش بيبان');
+    var c4=chip('BB و Bb نفس الصفة، و bb مختلف (ص ٦٨)');
+    return function(n){
+      arrs.setAttribute('opacity',n>=1?1:0);
+      svg.querySelectorAll('circle')[2].setAttribute('opacity',n>=1?1:0);
+      childB.setAttribute('opacity',n>=1?1:0);
+      childb.setAttribute('opacity',n>=1?1:0);
+      svg.querySelectorAll('text')[4].setAttribute('opacity',n>=1?1:0);
+      row.setAttribute('opacity',n>=3?1:0);
+      rowT.setAttribute('opacity',n>=3?1:0);
+      marks.setAttribute('opacity',n>=3?1:0);
+      [c1,c2,c3,c4].forEach(function(g,k){g.setAttribute('opacity',n===k?1:0);});
+      [c1,c2,c3,c4].forEach(function(g){fitChip(g._r,g._t,18,14);});
+    };
+  }
+};
+
+SC2.g3punnet = {
+  title:'مربع بانيت', vb:'0 0 360 250',
+  steps:[
+    {cap:'بنكتب أمشاج الأب فوق، وأمشاج الأم على الجانب (ص ٧٠)'},
+    {cap:'وكل خانة فيها حرف من الأب وحرف من الأم'},
+    {cap:'النتيجة: BB و Bb و Bb و bb'},
+    {cap:'تلاتة فيهم فيهم B السائد، فبيظهروا نفس الصفة'},
+    {cap:'وواحد بس bb، يعني النسبة ٣ : ١ (ص ٧٠)'}
+  ],
+  custom:function(svg){
+    var T='#0d9488', W='#475569';
+    function ln(x1,y1,x2,y2){
+      svg.appendChild(a2('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:W,'stroke-width':2.2,'stroke-linecap':'round'}));
+    }
+    ln(118,112,234,112); ln(118,168,234,168); ln(118,224,234,224);
+    ln(118,112,118,224); ln(176,112,176,224); ln(234,112,234,224);
+    function txt(x,y,t,fs,color,op){
+      var e=a2('text',{class:'a2n',x:x,y:y}); e.style.fontSize=(fs||13)+'px'; e.style.fill=color||'#0f172a';
+      if(op!==undefined){e.setAttribute('opacity',op);e.style.transition='opacity .35s';}
+      e.textContent=t; svg.appendChild(e); return e;
+    }
+    /* الأمشاج */
+    txt(147,102,'B',15,'#0f766e');
+    txt(205,102,'b',15,'#a16207');
+    txt(104,150,'B',15,'#0f766e');
+    txt(104,206,'b',15,'#a16207');
+    txt(176,88,'أمشاج الأب',11);
+    /* خانات */
+    var cells=[];
+    cells.push(txt(147,150,'BB',13,'#0f172a',0));
+    cells.push(txt(205,150,'Bb',13,'#0f172a',0));
+    cells.push(txt(147,206,'Bb',13,'#0f172a',0));
+    cells.push(txt(205,206,'bb',13,'#0f172a',0));
+    /* خطوط تحت الخانات */
+    var dom=a2('g',{opacity:'0'}); dom.style.transition='opacity .35s';
+    dom.appendChild(a2('line',{x1:124,y1:166,x2:170,y2:166,stroke:T,'stroke-width':4,'stroke-linecap':'round'}));
+    dom.appendChild(a2('line',{x1:182,y1:166,x2:228,y2:166,stroke:T,'stroke-width':4,'stroke-linecap':'round'}));
+    dom.appendChild(a2('line',{x1:124,y1:222,x2:170,y2:222,stroke:T,'stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(dom);
+    var rec=a2('g',{opacity:'0'}); rec.style.transition='opacity .35s';
+    rec.appendChild(a2('line',{x1:182,y1:222,x2:228,y2:222,stroke:'#be123c','stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(rec);
+    var ratio=txt(276,172,'٣ : ١',16,'#be123c',0);
+    var ratioLab=txt(276,196,'سائد : متنحي',11,'#475569',0);
+    function chip(t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:42}); tx.style.fontSize='14px'; tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip('أمشاج فوق وأمشاج على الجانب');
+    var c2=chip('كل خانة: حرف من الأب وحرف من الأم');
+    var c3=chip('النتيجة BB و Bb و Bb و bb');
+    var c4=chip('تلاتة فيهم B السائد ← صفة واحدة ظاهرة');
+    var c5=chip('وواحد bb ← النسبة ٣ : ١ (ص ٧٠)');
+    return function(n){
+      cells.forEach(function(c){c.setAttribute('opacity',n>=1?1:0);});
+      dom.setAttribute('opacity',n>=3?1:0);
+      rec.setAttribute('opacity',n>=4?1:0);
+      ratio.setAttribute('opacity',n>=4?1:0);
+      ratioLab.setAttribute('opacity',n>=4?1:0);
+      [c1,c2,c3,c4,c5].forEach(function(g,k){g.setAttribute('opacity',n===k?1:0);});
+      [c1,c2,c3,c4,c5].forEach(function(g){fitChip(g._r,g._t,18,14);});
+    };
+  }
+};
+
+SC2.g4dihybrid = {
+  title:'قانون مندل التاني', vb:'0 0 360 250',
+  steps:[
+    {cap:'RRYY × rryy ← الجيل الأول RrYy: مستديرة صفراء (ص ٧١)'},
+    {cap:'وبيكوّن أربع تركيبات للأمشاج: RY و Ry و rY و ry'},
+    {cap:'لو الأب والأم الاتنين RrYy، المربع بيبقى ٤×٤ وفيه ١٦ احتمال'},
+    {cap:'النتيجة أربع صفات ظاهرة بنسبة ٩ : ٣ : ٣ : ١ (جدول ٦ — ص ٧١)'}
+  ],
+  custom:function(svg){
+    var T='#0d9488', W='#475569';
+    function badge(cx,cy,r,fill,stroke,t,fs,color){
+      var g=a2('g',{});
+      g.appendChild(a2('circle',{cx:cx,cy:cy,r:r,fill:fill,stroke:stroke,'stroke-width':2.2}));
+      var e=a2('text',{class:'a2n',x:cx,y:cy+5}); e.style.fontSize=fs+'px'; e.style.fill=color; e.textContent=t;
+      g.appendChild(e); svg.appendChild(g); return g;
+    }
+    function txt(x,y,t,fs,color,op){
+      var e=a2('text',{class:'a2n',x:x,y:y}); e.style.fontSize=(fs||11)+'px'; e.style.fill=color||'#0f172a';
+      if(op!==undefined){e.setAttribute('opacity',op);e.style.transition='opacity .35s';}
+      e.textContent=t; svg.appendChild(e); return e;
+    }
+    /* 0: الأب والأم */
+    var parents=a2('g',{}); parents.style.transition='opacity .35s';
+    parents.appendChild(a2('circle',{cx:120,cy:136,r:26,fill:'#e0f2fe',stroke:'#0369a1','stroke-width':2.2}));
+    var p1=a2('text',{class:'a2n',x:120,y:142}); p1.style.fontSize='14px'; p1.textContent='Rr'; parents.appendChild(p1);
+    parents.appendChild(a2('circle',{cx:240,cy:136,r:26,fill:'#fef3c7',stroke:'#b45309','stroke-width':2.2}));
+    var p2=a2('text',{class:'a2n',x:240,y:142}); p2.style.fontSize='14px'; p2.textContent='Yy'; parents.appendChild(p2);
+    var pl1=a2('text',{class:'a2n',x:120,y:100}); pl1.style.fontSize='11px'; pl1.textContent='شكل البذرة'; parents.appendChild(pl1);
+    var pl2=a2('text',{class:'a2n',x:240,y:100}); pl2.style.fontSize='11px'; pl2.textContent='لون البذرة'; parents.appendChild(pl2);
+    var xa=a2('text',{class:'a2n',x:180,y:142}); xa.style.fontSize='16px'; xa.textContent='×'; parents.appendChild(xa);
+    svg.appendChild(parents);
+    /* 1: الأمشاج */
+    var gam=a2('g',{opacity:'0'}); gam.style.transition='opacity .35s';
+    [['RY',66],['Ry',140],['rY',214],['ry',288]].forEach(function(c){
+      gam.appendChild(a2('circle',{cx:c[1],cy:170,r:24,fill:'#f0fdfa',stroke:T,'stroke-width':2.2}));
+      var e=a2('text',{class:'a2n',x:c[1],y:175}); e.style.fontSize='12px'; e.style.fill='#0f766e'; e.textContent=c[0];
+      gam.appendChild(e);
+    });
+    var gl=a2('text',{class:'a2n',x:180,y:120}); gl.style.fontSize='12px'; gl.textContent='أربع تركيبات للأمشاج';
+    gam.appendChild(gl);
+    svg.appendChild(gam);
+    /* 2: مربع 4x4 */
+    var grid=a2('g',{opacity:'0'}); grid.style.transition='opacity .35s';
+    var x0=126,y0=118,cs=26;
+    for(var i=0;i<=4;i++){
+      grid.appendChild(a2('line',{x1:x0,y1:y0+i*cs,x2:x0+4*cs,y2:y0+i*cs,stroke:W,'stroke-width':1.8}));
+      grid.appendChild(a2('line',{x1:x0+i*cs,y1:y0,x2:x0+i*cs,y2:y0+4*cs,stroke:W,'stroke-width':1.8}));
+    }
+    ['RY','Ry','rY','ry'].forEach(function(t,i){
+      var a=a2('text',{class:'a2n',x:x0+cs*(i+0.5),y:y0-8}); a.style.fontSize='10px'; a.textContent=t; grid.appendChild(a);
+      var b=a2('text',{class:'a2n',x:x0-22,y:y0+cs*(i+0.5)+4}); b.style.fontSize='10px'; b.textContent=t; grid.appendChild(b);
+    });
+    var sixteen=a2('text',{class:'a2n',x:230,y:232}); sixteen.style.fontSize='11px'; sixteen.textContent='١٦ احتمال'; grid.appendChild(sixteen);
+    svg.appendChild(grid);
+    /* 3: الأعمدة */
+    var bars=a2('g',{opacity:'0'}); bars.style.transition='opacity .35s';
+    var data=[['٩',108,'#facc15','مستديرة صفراء',18],['٣',36,'#65a30d','مستديرة خضراء',18],['٣',36,'#facc15','مجعدة صفراء',2],['١',12,'#65a30d','مجعدة خضراء',2]];
+    data.forEach(function(d,i){
+      var x=64+i*68, h=d[1];
+      bars.appendChild(a2('rect',{x:x,y:206-h,width:40,height:h,rx:d[4],fill:d[2]}));
+      var n=a2('text',{class:'a2n',x:x+20,y:206-h-8}); n.style.fontSize='13px'; n.style.fill='#0f172a'; n.textContent=d[0];
+      bars.appendChild(n);
+      var lb2=a2('text',{class:'a2n',x:x+20,y:222}); lb2.style.fontSize='9px'; lb2.style.fill='#334155'; lb2.textContent=d[3];
+      bars.appendChild(lb2);
+    });
+    var base=a2('line',{x1:52,y1:208,x2:316,y2:208,stroke:W,'stroke-width':2});
+    bars.appendChild(base);
+    svg.appendChild(bars);
+    function chip(t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:42}); tx.style.fontSize='14px'; tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip('RRYY × rryy ← RrYy (ص ٧١)');
+    var c2=chip('الأمشاج أربع تركيبات');
+    var c3=chip('مربع ٤×٤ فيه ١٦ احتمال');
+    var c4=chip('٩ : ٣ : ٣ : ١ زي جدول (٦) ص ٧١');
+    return function(n){
+      parents.setAttribute('opacity',n===0?1:0);
+      gam.setAttribute('opacity',n===1?1:0);
+      grid.setAttribute('opacity',n===2?1:0);
+      bars.setAttribute('opacity',n===3?1:0);
+      [c1,c2,c3,c4].forEach(function(g,k){g.setAttribute('opacity',n===k?1:0);});
+      [c1,c2,c3,c4].forEach(function(g){fitChip(g._r,g._t,18,14);});
+    };
+  }
+};
+
+SC2.g5inherit = {
+  title:'الأمراض الوراثية', vb:'0 0 360 250',
+  steps:[
+    {cap:'المرض الوراثي أليله متنحي: t، والأليل السليم T (ص ٧٢)'},
+    {cap:'الحامل عنده نسخة واحدة t، فبيبان سليم ظاهريًا (ص ٧٢)'},
+    {cap:'أب حامل × أم حاملة ← TT و Tt و tT و tt'},
+    {cap:'واحد بس tt بيطلع مصاب، يعني ٢٥٪ (ص ٧٣)'}
+  ],
+  custom:function(svg){
+    var T='#0d9488', W='#475569';
+    function txt(x,y,t,fs,color,op){
+      var e=a2('text',{class:'a2n',x:x,y:y}); e.style.fontSize=(fs||12)+'px'; e.style.fill=color||'#0f172a';
+      if(op!==undefined){e.setAttribute('opacity',op);e.style.transition='opacity .35s';}
+      e.textContent=t; svg.appendChild(e); return e;
+    }
+    function badge(cx,cy,r,t,fs,fill,stroke,op){
+      var g=a2('g',{}); if(op!==undefined){g.setAttribute('opacity',op);g.style.transition='opacity .35s';}
+      g.appendChild(a2('circle',{cx:cx,cy:cy,r:r,fill:fill,stroke:stroke,'stroke-width':2.2}));
+      var e=a2('text',{class:'a2n',x:cx,y:cy+5}); e.style.fontSize=fs+'px'; e.textContent=t;
+      g.appendChild(e); svg.appendChild(g); return g;
+    }
+    /* 0-1: الأليلات والحامل */
+    var alleles=a2('g',{}); alleles.style.transition='opacity .35s';
+    alleles.appendChild(a2('circle',{cx:120,cy:150,r:26,fill:'#f0fdfa',stroke:T,'stroke-width':2.2}));
+    var a1=a2('text',{class:'a2n',x:120,y:157}); a1.style.fontSize='15px'; a1.style.fill='#0f766e'; a1.textContent='T'; alleles.appendChild(a1);
+    alleles.appendChild(a2('circle',{cx:240,cy:150,r:26,fill:'#fef2f2',stroke:'#be123c','stroke-width':2.2}));
+    var a2t=a2('text',{class:'a2n',x:240,y:157}); a2t.style.fontSize='15px'; a2t.style.fill='#be123c'; a2t.textContent='t'; alleles.appendChild(a2t);
+    var l1=a2('text',{class:'a2n',x:120,y:110}); l1.style.fontSize='11px'; l1.textContent='أليل سليم'; alleles.appendChild(l1);
+    var l2=a2('text',{class:'a2n',x:240,y:110}); l2.style.fontSize='11px'; l2.textContent='أليل المرض'; alleles.appendChild(l2);
+    svg.appendChild(alleles);
+    var carrier=badge(180,178,26,'Tt',13,'#f0fdfa',T,0);
+    var carrierLab=txt(180,222,'حامل — بيبان سليم',11,'#334155',0);
+    /* 2-3: مربع */
+    var grid=a2('g',{opacity:'0'}); grid.style.transition='opacity .35s';
+    var x0=126,y0=116,cs=26;
+    for(var i=0;i<=2;i++){
+      grid.appendChild(a2('line',{x1:x0,y1:y0+i*cs,x2:x0+2*cs,y2:y0+i*cs,stroke:W,'stroke-width':1.8}));
+      grid.appendChild(a2('line',{x1:x0+i*cs,y1:y0,x2:x0+i*cs,y2:y0+2*cs,stroke:W,'stroke-width':1.8}));
+    }
+    ['T','t'].forEach(function(t,i){
+      var a=a2('text',{class:'a2n',x:x0+cs*(i+0.5),y:y0-8}); a.style.fontSize='12px'; a.textContent=t; grid.appendChild(a);
+      var b=a2('text',{class:'a2n',x:x0-20,y:y0+cs*(i+0.5)+4}); b.style.fontSize='12px'; b.textContent=t; grid.appendChild(b);
+    });
+    ['TT','Tt','tT','tt'].forEach(function(t,k){
+      var cx=x0+cs*((k%2)+0.5), cy=y0+cs*(Math.floor(k/2)+0.5);
+      var e=a2('text',{class:'a2n',x:cx,y:cy+4}); e.style.fontSize='11px'; e.textContent=t; grid.appendChild(e);
+    });
+    grid.appendChild(a2('line',{x1:x0+cs+6,y1:y0+2*cs+6,x2:x0+2*cs-6,y2:y0+2*cs+6,stroke:'#be123c','stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(grid);
+    var pct=txt(268,150,'٢٥٪',16,'#be123c',0);
+    var pctLab=txt(268,174,'مصاب tt',11,'#475569',0);
+    function chip(t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:42}); tx.style.fontSize='14px'; tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip('الأليل المتنحي t هو أليل المرض');
+    var c2=chip('الحامل Tt بيبان سليم ظاهريًا (ص ٧٢)');
+    var c3=chip('حامل × حاملة ← TT و Tt و tT و tt');
+    var c4=chip('واحد من أربعة مصاب = ٢٥٪ (ص ٧٣)');
+    return function(n){
+      alleles.setAttribute('opacity',n===0?1:0);
+      carrier.setAttribute('opacity',n===1?1:0);
+      carrierLab.setAttribute('opacity',n===1?1:0);
+      grid.setAttribute('opacity',n>=2?1:0);
+      pct.setAttribute('opacity',n>=3?1:0);
+      pctLab.setAttribute('opacity',n>=3?1:0);
+      [c1,c2,c3,c4].forEach(function(g,k){g.setAttribute('opacity',n===k?1:0);});
+      [c1,c2,c3,c4].forEach(function(g){fitChip(g._r,g._t,18,14);});
+    };
+  }
+};
+
 /* ---------- بناء المشهد ---------- */
 var NS2='http://www.w3.org/2000/svg';
 var NUMS2=['١','٢','٣','٤','٥','٦','٧','٨'];
