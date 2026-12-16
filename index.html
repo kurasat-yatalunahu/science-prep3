@@ -915,6 +915,55 @@ SC2.wire = {
   }
 };
 
+/* ---------- مشهد المغناطيس الكهربي ---------- */
+SC2.magnet = {
+  title:'المغناطيس الكهربي', vb:'0 0 360 220',
+  steps:[
+    {cap:'سلك نحاسي معزول ملفوف حوالين قلب من الحديد المطاوع'},
+    {cap:'بنمرر تيار كهربي في الملف'},
+    {cap:'القلب بقى مغناطيس بيجذب دبابيس الورق'},
+    {cap:'زوّد اللفات أو شدة التيار، والقوة بتزيد'},
+    {cap:'أول ما نقفل التيار، بيفقد مغنطته والدبابيس تقع'}
+  ],
+  custom:function(svg){
+    var NY=104, NH=30;
+    svg.appendChild(a2('rect',{x:40,y:NY,width:208,height:NH,rx:12,fill:'#cbd5e1',stroke:'#94a3b8','stroke-width':1.5}));
+    var coil=[];
+    for(var x=70;x<=200;x+=13){
+      var e=a2('ellipse',{cx:x,cy:119,rx:7,ry:24,fill:'none',stroke:'#b45309','stroke-width':3});
+      e.style.transition='stroke .35s'; svg.appendChild(e); coil.push(e);
+    }
+    function clipShape(x,y){
+      var g=a2('g',{});
+      g.appendChild(a2('path',{d:'M '+(x+4)+' '+y+' h 16 a 7 7 0 0 1 0 14 h -12 a 5 5 0 0 1 0 -10 h 10',
+        fill:'none',stroke:'#475569','stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round'}));
+      g.style.transition='transform .6s ease, opacity .4s';
+      return g;
+    }
+    var clips=[],extra=[];
+    [92,116,140].forEach(function(y){ var g=clipShape(288,y); svg.appendChild(g); clips.push(g); });
+    [98,132].forEach(function(y){ var g=clipShape(316,y); g.setAttribute('opacity','0'); svg.appendChild(g); extra.push(g); });
+    var l1=a2('text',{class:'a2n',x:120,y:170}); l1.textContent='القلب الحديدي'; svg.appendChild(l1);
+    var l2=a2('text',{class:'a2n',x:300,y:60}); l2.textContent='دبابيس الورق'; l2.style.transition='opacity .4s'; svg.appendChild(l2);
+    return function(n){
+      var on=n>=1&&n<4;
+      coil.forEach(function(e,i){
+        e.setAttribute('stroke',on?'#dc2626':'#b45309');
+        e.setAttribute('stroke-width',n>=3?4:3);
+        e.style.transitionDelay=on?(i*45)+'ms':'0ms';
+      });
+      l2.setAttribute('opacity',n>=4?0:1);
+      clips.forEach(function(c){
+        c.style.transform=(n>=2&&n<4)?'translate(-52px,0px)':(n>=4?'translate(6px,46px)':'translate(0px,0px)');
+      });
+      extra.forEach(function(c){
+        c.setAttribute('opacity',(n>=3&&n<4)?1:0);
+        c.style.transform=n>=4?'translate(-8px,46px)':(n>=3?'translate(-80px,0px)':'translate(0px,0px)');
+      });
+    };
+  }
+};
+
 /* ---------- بناء المشهد ---------- */
 var NS2='http://www.w3.org/2000/svg';
 var NUMS2=['١','٢','٣','٤','٥','٦','٧','٨'];
