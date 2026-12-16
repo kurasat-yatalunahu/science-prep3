@@ -3519,6 +3519,278 @@ SC2.g6homolog = {
 };
 
 /* ---------- بناء المشهد ---------- */
+/* ===== مشاهد l4-2 (الأزمنة الجيولوجية) بالستايل الجديد — SC2 ===== */
+function s2chip(svg,y,t,fill,stroke){
+  var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+  var rc=a2('rect',{x:10,y:y,width:340,height:54,rx:14,fill:fill||'#f0fdfa',stroke:stroke||'#0d9488','stroke-width':2});
+  g.appendChild(rc);
+  var tx=a2('text',{class:'a2n',x:180,y:y+34}); tx.style.fontSize='13px'; tx.textContent=t; g.appendChild(tx);
+  g._r=rc; g._t=tx; svg.appendChild(g); return g;
+}
+function s2on(g,on){ if(g) g.setAttribute('opacity',on?1:0); }
+
+/* (١) السجل الصخري + السجل الحفري (ص ٩٦) */
+SC2.k3rock = {
+  title:'السجل الصخري والسجل الحفري', vb:'0 0 360 260',
+  steps:[
+    {cap:'السجل الصخري: كل طبقات الصخور وتكويناتها في القشرة الأرضية (ص ٩٦)'},
+    {cap:'السجل الحفري: حفريات محفوظة بطبيعتها جوه طبقات الصخور (ص ٩٦)'},
+    {cap:'الاتنين مع بعض بيسجلوا أحداث الأرض، من غير ما حد يكون موجود وقتها (ص ٩٦)'}
+  ],
+  custom:function(svg){
+    var ys=[112,150,188], fills=['#b0854f','#d3ab7b','#f0e0c8'];
+    var layers=[];
+    for(var i=0;i<3;i++){
+      var r=a2('rect',{x:44,y:ys[i],width:272,height:38,fill:fills[i],stroke:'#a16207','stroke-width':1.8});
+      r.setAttribute('opacity','0'); r.style.transition='opacity .35s'; svg.appendChild(r); layers.push(r);
+    }
+    var fos=a2('g',{opacity:'0'}); fos.style.transition='opacity .35s';
+    fos.appendChild(a2('path',{d:'M158 169 a10 10 0 1 1 9 9 a7 7 0 1 0 -6 -7 a3.5 3.5 0 1 1 3 3',
+      fill:'none',stroke:'#7c2d12','stroke-width':2.6,'stroke-linecap':'round'}));
+    svg.appendChild(fos);
+    var lbRock=a2('text',{class:'a2b',x:112,y:92}); lbRock.style.fontSize='13px'; lbRock.style.fill='#a16207';
+    lbRock.textContent='السجل الصخري'; lbRock.setAttribute('opacity','0'); lbRock.style.transition='opacity .35s'; svg.appendChild(lbRock);
+    var lead=a2('line',{x1:250,y1:100,x2:182,y2:166,stroke:'#7c2d12','stroke-width':1.6,'stroke-dasharray':'5 4'});
+    lead.setAttribute('opacity','0'); lead.style.transition='opacity .35s'; svg.appendChild(lead);
+    var lbFos=a2('text',{class:'a2b',x:258,y:92}); lbFos.style.fontSize='13px'; lbFos.style.fill='#7c2d12';
+    lbFos.textContent='السجل الحفري'; lbFos.setAttribute('opacity','0'); lbFos.style.transition='opacity .35s'; svg.appendChild(lbFos);
+    var c1=s2chip(svg,16,'السجل الصخري: طبقات الصخور (ص ٩٦)','#fef9c3','#ca8a04');
+    var c2=s2chip(svg,16,'السجل الحفري: حفريات في الطبقات (ص ٩٦)','#fef2f2','#be123c');
+    var c3=s2chip(svg,16,'الاتنين مع بعض = تاريخ الأرض (ص ٩٦)','#f0fdfa','#0d9488');
+    var chips=[c1,c2,c3];
+    return function(n){
+      for(var i=0;i<3;i++) layers[i].setAttribute('opacity',1);
+      s2on(lbRock,n>=0); s2on(fos,n>=1); s2on(lead,n>=1); s2on(lbFos,n>=1);
+      chips.forEach(function(g,k){ s2on(g,n===k); fitChip(g._r,g._t,18,14); });
+    };
+  }
+};
+
+/* (٢) وحدات الزمن الجيولوجي من الأكبر للأصغر (ص ٩٦) */
+SC2.k1units = {
+  title:'وحدات الزمن الجيولوجي', vb:'0 0 360 300',
+  steps:[
+    {cap:'أكبر وحدة في المقياس هي الدهر (ص ٩٦)'},
+    {cap:'جوه الدهر تيجي الحقبة (ص ٩٦)'},
+    {cap:'وجوه الحقبة ييجي العصر (ص ٩٦)'},
+    {cap:'وأصغر وحدة هي الزمن (ص ٩٦) — مثال: دهر الحياة الظاهرة فيه ٣ حقب (ص ٩٦)'}
+  ],
+  custom:function(svg){
+    var boxes=[
+      {x:12,y:32,w:336,h:236,f:'#ccfbf1',s:'#0d9488',lab:'الدهر',ly:64,fs:15},
+      {x:40,y:80,w:280,h:188,f:'#e0f2fe',s:'#0891b2',lab:'الحقبة',ly:112,fs:14},
+      {x:68,y:128,w:224,h:140,f:'#dbeafe',s:'#2563eb',lab:'العصر',ly:160,fs:14},
+      {x:96,y:176,w:168,h:92,f:'#ede9fe',s:'#7c3aed',lab:'الزمن',ly:218,fs:15}
+    ];
+    var rects=[],labs=[];
+    boxes.forEach(function(b){
+      var r=a2('rect',{x:b.x,y:b.y,width:b.w,height:b.h,rx:10,fill:b.f,stroke:b.s,'stroke-width':2.4});
+      r.setAttribute('opacity','0'); r.style.transition='opacity .35s'; svg.appendChild(r); rects.push(r);
+      var t=a2('text',{class:'a2n',x:180,y:b.ly}); t.style.fontSize=b.fs+'px'; t.style.fill=b.s;
+      t.textContent=b.lab; t.setAttribute('opacity','0'); t.style.transition='opacity .35s'; svg.appendChild(t); labs.push(t);
+    });
+    return function(n){
+      for(var i=0;i<4;i++){ s2on(rects[i],n>=i); s2on(labs[i],n>=i); }
+    };
+  }
+};
+
+/* (٣) خط زمني لعمر الأرض بمقياس رسم (ص ٩٧) */
+SC2.k2line = {
+  title:'خط زمني لعمر الأرض', vb:'0 0 360 250',
+  steps:[
+    {cap:'عمر الأرض حوالي ٤٫٦ مليار سنة (ص ٩٧)'},
+    {cap:'مقياس الرسم في النشاط: ١ سم = ٥٠٠ مليون سنة (ص ٩٧)'},
+    {cap:'أول حدث على الخط: تشكل الأرض (ص ٩٧)'},
+    {cap:'وبعده ظهور أشكال الحياة الأولية (ص ٩٧)'},
+    {cap:'وانقراض الديناصورات (ص ٩٧)'},
+    {cap:'وتنوع الثدييات (ص ٩٧)'}
+  ],
+  custom:function(svg){
+    svg.appendChild(a2('line',{x1:44,y1:150,x2:318,y2:150,stroke:'#334155','stroke-width':3.5,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:44,y1:142,x2:44,y2:158,stroke:'#334155','stroke-width':2.4}));
+    svg.appendChild(a2('line',{x1:318,y1:142,x2:318,y2:158,stroke:'#334155','stroke-width':2.4}));
+    var evs=[
+      {x:76, c:'#0d9488',n:'١',lab:'تشكل الأرض',   up:1},
+      {x:168,c:'#ca8a04',n:'٢',lab:'ظهور أشكال الحياة',up:0},
+      {x:244,c:'#be123c',n:'٣',lab:'انقراض الديناصورات',up:1},
+      {x:300,c:'#7c3aed',n:'٤',lab:'تنوع الثدييات', up:0}
+    ];
+    var dots=[],labs=[];
+    evs.forEach(function(e){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      g.appendChild(a2('circle',{cx:e.x,cy:150,r:11,fill:e.c}));
+      var n=a2('text',{class:'a2m',x:e.x,y:150}); n.style.fontSize='12px'; n.textContent=e.n; g.appendChild(n);
+      svg.appendChild(g); dots.push(g);
+      var t=a2('text',{class:'a2b',x:e.x,y:e.up?122:182}); t.style.fontSize='12px'; t.style.fill=e.c;
+      t.textContent=e.lab; t.setAttribute('opacity','0'); t.style.transition='opacity .35s'; svg.appendChild(t); labs.push(t);
+    });
+    var c1=s2chip(svg,16,'عمر الأرض ٤٫٦ مليار سنة (ص ٩٧)','#f0fdfa','#0d9488');
+    var c2=s2chip(svg,16,'مقياس الرسم: ١ سم = ٥٠٠ مليون سنة (ص ٩٧)','#fef9c3','#ca8a04');
+    var c3=s2chip(svg,16,'الحدث ١: تشكل الأرض (ص ٩٧)','#f0fdfa','#0d9488');
+    var c4=s2chip(svg,16,'الحدث ٢: ظهور أشكال الحياة (ص ٩٧)','#fef9c3','#ca8a04');
+    var c5=s2chip(svg,16,'الحدث ٣: انقراض الديناصورات (ص ٩٧)','#fef2f2','#be123c');
+    var c6=s2chip(svg,16,'الحدث ٤: تنوع الثدييات (ص ٩٧)','#f5f3ff','#7c3aed');
+    var chips=[c1,c2,c3,c4,c5,c6];
+    return function(n){
+      for(var i=0;i<4;i++){ s2on(dots[i],n>=i+2); s2on(labs[i],n>=i+2); }
+      chips.forEach(function(g,k){ s2on(g,n===k); fitChip(g._r,g._t,18,14); });
+    };
+  }
+};
+
+/* (٤) قانون التعاقب الطبقي (ص ٩٩) */
+SC2.k4layer = {
+  title:'قانون التعاقب الطبقي', vb:'0 0 360 280',
+  steps:[
+    {cap:'تتابع صخري رسوبي: طبقات متراكبة فوق بعض (ص ٩٩)'},
+    {cap:'الطبقة اللي تحت أقدم، واللي فوق أحدث (ص ٩٩)'},
+    {cap:'ده اسمه قانون التعاقب الطبقي (ص ٩٩)'},
+    {cap:'بس لو التتابع اتشوه، مانقدرش نعتمد على الترتيب (ص ٩٩)'}
+  ],
+  custom:function(svg){
+    var g=a2('g',{}); g.style.transition='transform .6s';
+    var ys=[110,142,174,206], fills=['#9c7c53','#b99a6f','#d6bf9b','#eeddc0'];
+    for(var i=0;i<4;i++){
+      g.appendChild(a2('rect',{x:88,y:ys[i],width:176,height:32,fill:fills[i],stroke:'#7c5a2e','stroke-width':1.8}));
+    }
+    svg.appendChild(g);
+    var ar=a2('g',{opacity:'0'}); ar.style.transition='opacity .35s';
+    ar.appendChild(a2('line',{x1:68,y1:238,x2:68,y2:118,stroke:'#be123c','stroke-width':2.6,'stroke-linecap':'round'}));
+    ar.appendChild(a2('path',{d:'M68 110 L61 124 L75 124 Z',fill:'#be123c'}));
+    var up=a2('text',{class:'a2b',x:68,y:100}); up.style.fontSize='12px'; up.style.fill='#be123c';
+    up.textContent='أحدث'; ar.appendChild(up);
+    var dn=a2('text',{class:'a2b',x:68,y:254}); dn.style.fontSize='12px'; dn.style.fill='#be123c';
+    dn.textContent='أقدم'; ar.appendChild(dn);
+    svg.appendChild(ar);
+    var bad=a2('g',{opacity:'0'}); bad.style.transition='opacity .35s';
+    var bt=a2('text',{class:'a2b',x:296,y:254}); bt.style.fontSize='12px'; bt.style.fill='#be123c';
+    bt.textContent='اتشوه'; bad.appendChild(bt);
+    svg.appendChild(bad);
+    var c1=s2chip(svg,16,'تتابع صخري رسوبي (ص ٩٩)','#fef9c3','#ca8a04');
+    var c2=s2chip(svg,16,'اللي تحت أقدم واللي فوق أحدث (ص ٩٩)','#fef2f2','#be123c');
+    var c3=s2chip(svg,16,'ده قانون التعاقب الطبقي (ص ٩٩)','#f0fdfa','#0d9488');
+    var c4=s2chip(svg,16,'لو اتشوه: الترتيب مش مضمون (ص ٩٩)','#fef2f2','#be123c');
+    var chips=[c1,c2,c3,c4];
+    return function(n){
+      s2on(ar,n>=1);
+      g.setAttribute('transform', n>=3? 'rotate(-8 176 174)' : 'rotate(0 176 174)');
+      s2on(bad,n>=3);
+      chips.forEach(function(cc,k){ s2on(cc,n===k); fitChip(cc._r,cc._t,18,14); });
+    };
+  }
+};
+
+/* (٥) الحفريات المرشدة (ص ٩٩) */
+SC2.k5index = {
+  title:'الحفريات المرشدة', vb:'0 0 360 280',
+  steps:[
+    {cap:'الحفرية المرشدة: كائن عاش فترة قصيرة، وانتشر جغرافيًا، وبعدين انقرض (ص ٩٩)'},
+    {cap:'بنلاقي نفس الحفرية في طبقتين في مكانين متباعدين (ص ٩٩)'},
+    {cap:'يبقى الطبقتين ليهم نفس العمر النسبي (ص ٩٩)'},
+    {cap:'والطبقة اللي فيها الحفرية مرجع: اللي تحتها أقدم، واللي فوقها أحدث (ص ٩٩)'}
+  ],
+  custom:function(svg){
+    var ys=[110,142,174,206], fills=['#c9a97e','#dcc09a','#eeddc0','#d9c3a1'];
+    function col(x){
+      var arr=[];
+      for(var i=0;i<4;i++){
+        var r=a2('rect',{x:x,y:ys[i],width:74,height:32,fill:fills[i],stroke:'#a16207','stroke-width':1.8});
+        svg.appendChild(r); arr.push(r);
+      }
+      return arr;
+    }
+    var colA=col(56), colB=col(230);
+    function hdr(x,t){
+      var h=a2('text',{class:'a2b',x:x,y:96}); h.style.fontSize='12.5px'; h.style.fill='#475569';
+      h.textContent=t; svg.appendChild(h);
+    }
+    hdr(93,'مكان ١'); hdr(267,'مكان ٢');
+    function fossil(x,y){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      g.appendChild(a2('ellipse',{cx:x,cy:y,rx:15,ry:9,fill:'#0d9488'}));
+      g.appendChild(a2('line',{x1:x-9,y1:y-8,x2:x-9,y2:y+8,stroke:'#ccfbf1','stroke-width':1.6}));
+      g.appendChild(a2('line',{x1:x-2,y1:y-9,x2:x-2,y2:y+9,stroke:'#ccfbf1','stroke-width':1.6}));
+      g.appendChild(a2('line',{x1:x+5,y1:y-8,x2:x+5,y2:y+8,stroke:'#ccfbf1','stroke-width':1.6}));
+      svg.appendChild(g); return g;
+    }
+    var fA=fossil(93,158), fB=fossil(267,190);
+    var link=a2('path',{d:'M130 158 C170 158 190 190 230 190',fill:'none',stroke:'#0d9488','stroke-width':2.6,'stroke-dasharray':'7 5'});
+    link.setAttribute('opacity','0'); link.style.transition='opacity .35s'; svg.appendChild(link);
+    var ar=a2('g',{opacity:'0'}); ar.style.transition='opacity .35s';
+    ar.appendChild(a2('line',{x1:180,y1:238,x2:180,y2:118,stroke:'#be123c','stroke-width':2.4,'stroke-linecap':'round'}));
+    ar.appendChild(a2('path',{d:'M180 110 L174 124 L186 124 Z',fill:'#be123c'}));
+    var up=a2('text',{class:'a2b',x:180,y:100}); up.style.fontSize='11.5px'; up.style.fill='#be123c';
+    up.textContent='أحدث'; ar.appendChild(up);
+    var dn=a2('text',{class:'a2b',x:180,y:254}); dn.style.fontSize='11.5px'; dn.style.fill='#be123c';
+    dn.textContent='أقدم'; ar.appendChild(dn);
+    svg.appendChild(ar);
+    var c1=s2chip(svg,16,'حفرية مرشدة: عمرها قصير وانتشارها واسع (ص ٩٩)','#f0fdfa','#0d9488');
+    var c2=s2chip(svg,16,'نفس الحفرية في مكانين متباعدين (ص ٩٩)','#f0fdfa','#0d9488');
+    var c3=s2chip(svg,16,'يبقى نفس العمر النسبي (ص ٩٩)','#f0fdfa','#0d9488');
+    var c4=s2chip(svg,16,'الطبقة مرجع: تحتها أقدم وفوقها أحدث (ص ٩٩)','#fef2f2','#be123c');
+    var chips=[c1,c2,c3,c4];
+    return function(n){
+      s2on(fA,n>=0); s2on(fB,n>=1); s2on(link,n>=1);
+      var hi=(n>=2);
+      [colA[1],colB[2]].forEach(function(r){
+        r.setAttribute('stroke',hi?'#0d9488':'#a16207');
+        r.setAttribute('stroke-width',hi?'3':'1.8');
+      });
+      s2on(ar,n>=3);
+      chips.forEach(function(cc,k){ s2on(cc,n===k); fitChip(cc._r,cc._t,18,14); });
+    };
+  }
+};
+
+/* (٦) عمر النصف (ص ١٠٠) */
+SC2.k6half = {
+  title:'عمر النصف', vb:'0 0 360 250',
+  steps:[
+    {cap:'العناصر المشعة زي اليورانيوم-٢٣٨ والكربون-١٤ بتتحلل بمعدل ثابت (ص ١٠٠)'},
+    {cap:'بعد عمر نصف واحد: نص الكمية اتحلل، وفضل النص (ص ١٠٠)'},
+    {cap:'وبعد عمر نصف تاني: نص اللي كان فاضل (ص ١٠٠)'},
+    {cap:'كل ما الفاضل يقل، الصخر يبقى أقدم (ص ١٠٠)'}
+  ],
+  custom:function(svg){
+    var W=32,GAP=4,X0=38,Y=112,H=32;
+    var sq=[];
+    for(var i=0;i<8;i++){
+      var r=a2('rect',{x:X0+i*(W+GAP),y:Y,width:W,height:H,rx:4,fill:'#0d9488',stroke:'#0f766e','stroke-width':1.6});
+      r.style.transition='fill .4s, stroke .4s'; svg.appendChild(r); sq.push(r);
+    }
+    var top=a2('text',{class:'a2b',x:180,y:92}); top.style.fontSize='12.5px'; top.style.fill='#0f172a';
+    top.textContent='الكمية المتبقية من العنصر المشع'; svg.appendChild(top);
+    svg.appendChild(a2('line',{x1:X0,y1:184,x2:X0+8*(W+GAP)-GAP,y2:184,stroke:'#94a3b8','stroke-width':2.4}));
+    var segs=[];
+    for(var k=0;k<3;k++){
+      var x1=X0+k*94.7, x2=X0+(k+1)*94.7;
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      g.appendChild(a2('line',{x1:x1+6,y1:184,x2:x2-8,y2:184,stroke:'#475569','stroke-width':2.4}));
+      g.appendChild(a2('path',{d:'M'+x2+' 184 L'+(x2-9)+' 179 L'+(x2-9)+' 189 Z',fill:'#475569'}));
+      var t=a2('text',{class:'a2b',x:(x1+x2)/2,y:210}); t.style.fontSize='11.5px'; t.style.fill='#475569';
+      t.textContent='عمر نصف'; g.appendChild(t);
+      svg.appendChild(g); segs.push(g);
+    }
+    var c1=s2chip(svg,16,'بيتحلل بمعدل ثابت (ص ١٠٠)','#f0fdfa','#0d9488');
+    var c2=s2chip(svg,16,'عمر النصف: نص الكمية بتتحلل (ص ١٠٠)','#fef9c3','#ca8a04');
+    var c3=s2chip(svg,16,'وبعد عمر نصف تاني: نص الفاضل (ص ١٠٠)','#fef9c3','#ca8a04');
+    var c4=s2chip(svg,16,'الفاضل يقل ← الصخر يبقى أقدم (ص ١٠٠)','#fef2f2','#be123c');
+    var chips=[c1,c2,c3,c4];
+    var keep=[8,4,2,1];
+    return function(n){
+      var k=keep[n];
+      sq.forEach(function(r,i){
+        var alive=i<k;
+        r.setAttribute('fill',alive?'#0d9488':'#e2e8f0');
+        r.setAttribute('stroke',alive?'#0f766e':'#94a3b8');
+      });
+      s2on(segs[0],n>=1); s2on(segs[1],n>=2); s2on(segs[2],n>=3);
+      chips.forEach(function(cc,kk){ s2on(cc,n===kk); fitChip(cc._r,cc._t,18,14); });
+    };
+  }
+};
+
 var NS2='http://www.w3.org/2000/svg';
 var NUMS2=['١','٢','٣','٤','٥','٦','٧','٨'];
 function a2(tag,at){var e=document.createElementNS(NS2,tag);for(var k in at)e.setAttribute(k,at[k]);return e;}
