@@ -2249,53 +2249,49 @@ SC2.flime = {
 };
 
 SC2.fsmoke = {
-  title:'تجربة تجميع نواتج احتراق التبغ', vb:'0 0 360 250',
+  title:'تجربة الزجاجة', vb:'0 0 360 250',
   steps:[
-    {cap:'تجربة الزجاجة: بنولّع سيجارة ونسحب دخانها بالقطن (ص ٢٦)'},
-    {cap:'المكبس بيسحب الدخان من الزجاجة للمرور على القطن'},
-    {cap:'الدخان بيمرّ على القطن الأبيض في الأنبوب'},
-    {cap:'لون القطن بيتحول من الأبيض لبني داكن'},
-    {cap:'يعني نواتج الاحتراق الضارة بتترسب في القطن (ص ٢٦، شكل ٣)'}
+    {cap:'زجاجة بلاستيكية شفافة فيها ميّة، وفي غطاءها ثقب فيه السيجارة (ص ٢٦)'},
+    {cap:'وعند فوهة الزجاجة قطعة قطن أبيض (ص ٢٦)'},
+    {cap:'بنشعل السيجارة وننزع السداد اللي في ثقب الزجاجة'},
+    {cap:'الميّة بتنزل من الثقب، فبيدخل هوا عبر السيجارة لداخل الزجاجة'},
+    {cap:'الدخان بيمر على القطن فلونه بيتحول للداكن أو البني (ص ٢٦، شكل ٣)'}
   ],
   custom:function(svg){
-    var T='#0d9488', W='#475569', GLASS='#94a3b8';
-    var app=a2('g',{});
-    /* الزجاجة */
-    app.appendChild(a2('rect',{x:40,y:150,width:72,height:70,rx:10,fill:'#f1f5f9',stroke:GLASS,'stroke-width':2.5}));
-    app.appendChild(a2('rect',{x:66,y:130,width:20,height:22,fill:'#f1f5f9',stroke:GLASS,'stroke-width':2.5}));
-    /* السيجارة في فوهة الزجاجة */
-    app.appendChild(a2('rect',{x:70,y:104,width:12,height:28,rx:3,fill:'#fef3c7',stroke:'#a16207','stroke-width':1.8}));
-    /* أنبوب القطن + المكبس */
-    app.appendChild(a2('line',{x1:112,y1:186,x2:300,y2:186,stroke:GLASS,'stroke-width':8,'stroke-linecap':'round'}));
-    app.appendChild(a2('rect',{x:150,y:172,width:40,height:28,rx:4,fill:'#ffffff',stroke:'#64748b','stroke-width':2}));
-    app.appendChild(a2('rect',{x:206,y:166,width:64,height:40,rx:6,fill:'#f8fafc',stroke:GLASS,'stroke-width':2.5}));
-    svg.appendChild(app);
-    var cotton=a2('rect',{x:152,y:174,width:36,height:24,rx:3,fill:'#ffffff'});
-    cotton.style.transition='fill .5s'; svg.appendChild(cotton);
-    /* جمرة السيجارة */
-    var ember=a2('circle',{cx:76,cy:106,r:5,fill:'#dc2626',opacity:'0'}); ember.style.transition='opacity .3s'; svg.appendChild(ember);
-    /* دخان داخل الزجاجة */
-    var puffs=[];
-    [[62,168,9],[82,158,8],[96,172,7],[70,186,8]].forEach(function(c){
-      var d=a2('circle',{cx:c[0],cy:c[1],r:c[2],fill:'#94a3b8',opacity:'0'});
-      d.style.transition='opacity .35s'; svg.appendChild(d); puffs.push(d);
-    });
-    /* مكبس */
-    var plunger=a2('line',{x1:270,y1:186,x2:292,y2:186,stroke:'#475569','stroke-width':6,'stroke-linecap':'round'});
-    plunger.style.transition='all .4s'; svg.appendChild(plunger);
-    var knob=a2('line',{x1:292,y1:172,x2:292,y2:200,stroke:'#475569','stroke-width':5,'stroke-linecap':'round'});
-    knob.style.transition='all .4s'; svg.appendChild(knob);
-    /* أسهم اتجاه الدخان */
-    var arr=a2('g',{opacity:'0'}); arr.style.transition='opacity .35s';
-    [[132,186],[196,186]].forEach(function(c){
-      arr.appendChild(a2('polygon',{points:(c[0]-5)+','+(c[1]-5)+' '+(c[0]+5)+','+c[1]+' '+(c[0]-5)+','+(c[1]+5),fill:T}));
-    });
-    svg.appendChild(arr);
-    /* لافتات */
-    var l1=a2('text',{class:'a2n',x:76,y:96}); l1.style.fontSize='10px'; l1.textContent='سيجارة'; svg.appendChild(l1);
-    var l2=a2('text',{class:'a2n',x:170,y:216}); l2.style.fontSize='10px'; l2.textContent='قطن'; svg.appendChild(l2);
-    var l3=a2('text',{class:'a2n',x:238,y:222}); l3.style.fontSize='10px'; l3.textContent='مكبس'; svg.appendChild(l3);
-    var l4=a2('text',{class:'a2n',x:76,y:230}); l4.style.fontSize='10px'; l4.textContent='زجاجة'; svg.appendChild(l4);
+    var T='#0d9488', W='#475569';
+    /* السيجارة */
+    svg.appendChild(a2('rect',{x:164,y:80,width:12,height:26,rx:3,fill:'#fde68a',stroke:'#b45309','stroke-width':1.8}));
+    var tip=a2('circle',{cx:170,cy:82,r:5,fill:'#dc2626'}); tip.setAttribute('opacity','0'); tip.style.transition='opacity .3s'; svg.appendChild(tip);
+    /* الغطاء */
+    svg.appendChild(a2('rect',{x:152,y:104,width:36,height:14,rx:4,fill:'#cbd5e1',stroke:W,'stroke-width':1.8}));
+    /* عنق الزجاجة */
+    svg.appendChild(a2('rect',{x:158,y:116,width:24,height:26,fill:'#e2e8f0',stroke:W,'stroke-width':1.8}));
+    /* القطن */
+    var cot=a2('rect',{x:160,y:124,width:20,height:16,rx:4,fill:'#ffffff',stroke:'#94a3b8','stroke-width':1.6});
+    cot.style.transition='fill .4s'; svg.appendChild(cot);
+    /* جسم الزجاجة */
+    svg.appendChild(a2('rect',{x:104,y:140,width:132,height:88,rx:12,fill:'#f8fafc',stroke:W,'stroke-width':2.2}));
+    /* الميّة */
+    var water=a2('rect',{x:107,y:158,width:126,height:67,rx:9,fill:'#7dd3fc',opacity:'0.55'});
+    water.style.transition='y .5s, height .5s'; svg.appendChild(water);
+    /* ثقب السداد + السداد */
+    svg.appendChild(a2('circle',{cx:236,cy:206,r:5,fill:'#f8fafc',stroke:W,'stroke-width':1.6}));
+    var stop=a2('rect',{x:231,y:201,width:11,height:11,rx:3,fill:'#a16207',stroke:'#78350f','stroke-width':1.6});
+    stop.style.transition='opacity .3s'; svg.appendChild(stop);
+    /* نزول الميّة */
+    var stream=a2('path',{d:'M238 212 L238 228',stroke:'#38bdf8','stroke-width':5,'stroke-linecap':'round',fill:'none'});
+    stream.setAttribute('opacity','0'); stream.style.transition='opacity .35s'; svg.appendChild(stream);
+    /* العلامات */
+    function lab(x,y,t,fs,anchor){
+      var e=a2('text',{class:'a2n',x:x,y:y}); e.style.fontSize=(fs||12)+'px';
+      if(anchor) e.setAttribute('text-anchor',anchor);
+      e.textContent=t; svg.appendChild(e); return e;
+    }
+    lab(214,92,'سيجارة',12,'end');
+    lab(266,148,'قطن',12,'start');
+    lab(66,186,'زجاجة',12,'middle');
+    lab(74,216,'ميّة',12,'middle');
+    lab(272,212,'سداد',12,'start');
     function chip(t){
       var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
       var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
@@ -2303,19 +2299,19 @@ SC2.fsmoke = {
       var tx=a2('text',{class:'a2n',x:180,y:42}); tx.style.fontSize='14px'; tx.textContent=t; g.appendChild(tx);
       g._r=rc; g._t=tx; svg.appendChild(g); return g;
     }
-    var c1=chip('الأجهزة: سيجارة + زجاجة + قطن + مكبس');
-    var c2=chip('المكبس بيسحب الدخان');
-    var c3=chip('الدخان بيمرّ على القطن');
-    var c4=chip('القطن بقى بني داكن');
-    var c5=chip('النواتج الضارة اترسبت في القطن');
+    var c1=chip('زجاجة فيها ميّة + سيجارة في الغطاء');
+    var c2=chip('قطعة قطن أبيض عند الفوهة');
+    var c3=chip('نشعل السيجارة وننزع السداد');
+    var c4=chip('الميّة تنزل ← هوا يدخل عبر السيجارة');
+    var c5=chip('القطن يتحول للداكن أو البني');
     return function(n){
-      ember.setAttribute('opacity',n>=1?1:0);
-      puffs.forEach(function(d,k){d.setAttribute('opacity',n>=1?1:0);});
-      arr.setAttribute('opacity',n>=1?1:0);
-      cotton.setAttribute('fill',n>=4?'#92400e':(n===3?'#d6d3d1':'#ffffff'));
-      var dx=(n>=1)?10:0;
-      plunger.setAttribute('x1',270+dx); plunger.setAttribute('x2',292+dx);
-      knob.setAttribute('x1',292+dx); knob.setAttribute('x2',292+dx);
+      tip.setAttribute('opacity',n>=2?1:0);
+      var drained=(n>=3);
+      stop.setAttribute('opacity',drained?0:1);
+      stream.setAttribute('opacity',drained?1:0);
+      water.setAttribute('y',drained?196:158);
+      water.setAttribute('height',drained?29:67);
+      cot.setAttribute('fill',n>=4?'#92400e':'#ffffff');
       [c1,c2,c3,c4,c5].forEach(function(g,k){g.setAttribute('opacity',n===k?1:0);});
       [c1,c2,c3,c4,c5].forEach(function(g){fitChip(g._r,g._t,18,14);});
     };
