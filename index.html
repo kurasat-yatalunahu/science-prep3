@@ -756,7 +756,7 @@ SC2.redox = {
 
 /* ---------- مشهد نوع جديد: المجال المغناطيسي (خطوط مجال + إبرة) ---------- */
 SC2.field = {
-  title:'المجال المغناطيسي', vb:'0 0 360 342',
+  title:'المجال المغناطيسي', vb:'0 0 360 356',
   steps:[
     {cap:'المغناطيس عنده قطب شمالي وقطب جنوبي'},
     {cap:'حواليه مجال مغناطيسي'},
@@ -765,52 +765,52 @@ SC2.field = {
     {cap:'جوه المغناطيس المجال بيكمل من الجنوبي للشمالي', extra:'إضافة بره الكتاب'}
   ],
   custom:function(svg){
-    var CY=148, LX=90, RX=270;      /* طرفا المغناطيس */
-    svg.appendChild(a2('rect',{x:LX,y:130,width:90,height:36,rx:7,fill:'#dc2626'}));
-    svg.appendChild(a2('rect',{x:180,y:130,width:90,height:36,rx:7,fill:'#2563eb'}));
-    /* السهم الداخلي: من الجنوبي للشمالي (إضافة) */
-    var inG=a2('g',{opacity:'0'}); inG.style.transition='opacity .4s';
-    var inLine=a2('line',{x1:262,y1:148,x2:104,y2:148,stroke:'#fde68a','stroke-width':3,'stroke-dasharray':'9 7','stroke-linecap':'round'});
-    inG.appendChild(inLine);
-    var inHead=a2('polygon',{points:'0,-7 -12,0 0,7',fill:'#fde68a'});
-    inHead.setAttribute('transform','translate(104,148)');
-    inG.appendChild(inHead);
-    svg.appendChild(inG);
-    var t1=a2('text',{class:'a2m',x:135,y:148}); t1.textContent='شمالي'; svg.appendChild(t1);
-    var t2=a2('text',{class:'a2m',x:225,y:148}); t2.textContent='جنوبي'; svg.appendChild(t2);
-    var lb=a2('text',{class:'a2p',x:252,y:320,opacity:'0'});
+    var LX=90, RX=270, TOP=120, H=56, AY=132;   /* المغناطيس والقمم */
+    svg.appendChild(a2('rect',{x:LX,y:TOP,width:90,height:H,rx:7,fill:'#dc2626'}));
+    svg.appendChild(a2('rect',{x:180,y:TOP,width:90,height:H,rx:7,fill:'#2563eb'}));
+    /* اسم القطبين جوه المستطيلين، بعيد عن مكان اتصال خطوط المجال */
+    var t1=a2('text',{class:'a2m',x:135,y:150}); t1.textContent='شمالي'; svg.appendChild(t1);
+    var t2=a2('text',{class:'a2m',x:225,y:150}); t2.textContent='جنوبي'; svg.appendChild(t2);
+    var lb=a2('text',{class:'a2p',x:252,y:334,opacity:'0'});
     lb.style.transition='opacity .4s'; lb.textContent='المجال المغناطيسي'; svg.appendChild(lb);
     var paths=[], heads=[], specs=[[1,-1],[2,-1],[1,1]];
     specs.forEach(function(sp,i){
-      var k=sp[0], dir=sp[1];
-      var p1=[LX-30*k, CY+dir*70*k], p2=[RX+30*k, CY+dir*70*k];
-      var d='M '+LX+' '+CY+' C '+p1[0]+' '+p1[1]+', '+p2[0]+' '+p2[1]+', '+RX+' '+CY;
+      var k=sp[0], dir=sp[1], ay0=dir<0?AY:(TOP+H+8);
+      var p1=[LX-30*k, ay0+dir*(dir<0?62:42)*k], p2=[RX+30*k, ay0+dir*(dir<0?62:42)*k];
+      var d='M '+LX+' '+ay0+' C '+p1[0]+' '+p1[1]+', '+p2[0]+' '+p2[1]+', '+RX+' '+ay0;
       var pa=a2('path',{d:d,fill:'none',stroke:'#0d9488','stroke-width':2.8,'stroke-linecap':'round',
         pathLength:'100','stroke-dasharray':'100','stroke-dashoffset':'100',opacity:'0'});
       pa.style.transition='stroke-dashoffset .9s ease, opacity .3s';
       svg.appendChild(pa); paths.push(pa);
-      var ay=CY+dir*52.5*k;
+      var my=(ay0+3*p1[1]+3*p2[1]+ay0)/8;
       var h=a2('polygon',{points:'-4,-6 8,0 -4,6',fill:'#0d9488',opacity:'0'});
-      h.setAttribute('transform','translate(180,'+ay+')');
+      h.setAttribute('transform','translate(180,'+my+')');
       h.style.transition='opacity .35s'; svg.appendChild(h); heads.push(h);
     });
     var cg=a2('g',{opacity:'0'}); cg.style.transition='opacity .4s';
-    cg.appendChild(a2('circle',{cx:180,cy:236,r:26,fill:'#fff',stroke:'#94a3b8','stroke-width':2}));
+    cg.appendChild(a2('circle',{cx:180,cy:262,r:26,fill:'#fff',stroke:'#94a3b8','stroke-width':2}));
     var needle=a2('g',{});
     needle.style.transformOrigin='0 0';
-    needle.style.transform='translate(180px,236px) rotate(-90deg)';
+    needle.style.transform='translate(180px,262px) rotate(-90deg)';
     needle.style.transition='transform .9s cubic-bezier(.4,0,.2,1)';
     needle.appendChild(a2('polygon',{points:'0,-6 21,0 0,6',fill:'#dc2626'}));
     needle.appendChild(a2('polygon',{points:'0,-6 -21,0 0,6',fill:'#2563eb'}));
     cg.appendChild(needle);
-    cg.appendChild(a2('circle',{cx:180,cy:236,r:3,fill:'#334155'}));
+    cg.appendChild(a2('circle',{cx:180,cy:262,r:3,fill:'#334155'}));
     svg.appendChild(cg);
-    var nl=a2('text',{class:'a2n',x:180,y:286,opacity:'0'}); nl.textContent='الإبرة المغناطيسية';
+    var nl=a2('text',{class:'a2n',x:180,y:304,opacity:'0'}); nl.textContent='الإبرة المغناطيسية';
     nl.style.transition='opacity .4s'; svg.appendChild(nl);
+    /* السهم الداخلي (إضافة): من الجنوبي للشمالي، تحت الأسماء */
+    var inG=a2('g',{opacity:'0'}); inG.style.transition='opacity .4s';
+    inG.appendChild(a2('line',{x1:262,y1:166,x2:104,y2:166,stroke:'#fde68a','stroke-width':4,'stroke-dasharray':'9 7','stroke-linecap':'round'}));
+    var inHead=a2('polygon',{points:'0,-8 -13,0 0,8',fill:'#fde68a'});
+    inHead.setAttribute('transform','translate(104,166)');
+    inG.appendChild(inHead);
+    svg.appendChild(inG);
     /* شارة: إضافة بره الكتاب */
     var badge=a2('g',{opacity:'0'}); badge.style.transition='opacity .4s';
-    badge.appendChild(a2('rect',{x:18,y:308,width:126,height:24,rx:12,fill:'#fef3c7',stroke:'#f59e0b','stroke-width':1.5}));
-    var bt=a2('text',{class:'a2x',x:81,y:320}); bt.textContent='إضافة بره الكتاب';
+    badge.appendChild(a2('rect',{x:18,y:322,width:126,height:24,rx:12,fill:'#fef3c7',stroke:'#f59e0b','stroke-width':1.5}));
+    var bt=a2('text',{class:'a2x',x:81,y:334}); bt.textContent='إضافة بره الكتاب';
     badge.appendChild(bt); svg.appendChild(badge);
     return function(n){
       lb.setAttribute('opacity',n>=1?1:0);
@@ -823,9 +823,8 @@ SC2.field = {
       heads.forEach(function(h){ h.setAttribute('opacity',n>=2?1:0); });
       cg.setAttribute('opacity',n>=3?1:0);
       nl.setAttribute('opacity',n>=3?1:0);
-      needle.style.transform='translate(180px,236px) rotate('+(n>=3?0:-90)+'deg)';
+      needle.style.transform='translate(180px,262px) rotate('+(n>=3?0:-90)+'deg)';
       inG.setAttribute('opacity',n>=4?1:0);
-      t1.setAttribute('opacity',n>=4?0:1); t2.setAttribute('opacity',n>=4?0:1);
       badge.setAttribute('opacity',(SC2.field.steps[n]&&SC2.field.steps[n].extra)?1:0);
     };
   }
