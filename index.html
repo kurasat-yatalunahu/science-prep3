@@ -2275,12 +2275,13 @@ SC2.fsmoke = {
     var water=a2('rect',{x:107,y:158,width:126,height:67,rx:9,fill:'#7dd3fc',opacity:'0.55'});
     water.style.transition='y .5s, height .5s'; svg.appendChild(water);
     /* ثقب السداد + السداد */
-    svg.appendChild(a2('circle',{cx:236,cy:206,r:5,fill:'#f8fafc',stroke:W,'stroke-width':1.6}));
-    var stop=a2('rect',{x:231,y:201,width:11,height:11,rx:3,fill:'#a16207',stroke:'#78350f','stroke-width':1.6});
+    svg.appendChild(a2('circle',{cx:236,cy:219,r:5,fill:'#f8fafc',stroke:W,'stroke-width':1.6}));
+    var stop=a2('rect',{x:231,y:214,width:11,height:11,rx:3,fill:'#a16207',stroke:'#78350f','stroke-width':1.6});
     stop.style.transition='opacity .3s'; svg.appendChild(stop);
     /* نزول الميّة */
-    var stream=a2('path',{d:'M238 212 L238 228',stroke:'#38bdf8','stroke-width':5,'stroke-linecap':'round',fill:'none'});
+    var stream=a2('path',{d:'M238 225 L238 236',stroke:'#38bdf8','stroke-width':5,'stroke-linecap':'round',fill:'none'});
     stream.setAttribute('opacity','0'); stream.style.transition='opacity .35s'; svg.appendChild(stream);
+    var streamLab=a2('text',{class:'a2n',x:300,y:230}); streamLab.style.fontSize='11px'; streamLab.textContent='الميّة بتنزل'; streamLab.setAttribute('opacity','0'); streamLab.style.transition='opacity .35s'; svg.appendChild(streamLab);
     /* العلامات */
     function lab(x,y,t,fs,anchor){
       var e=a2('text',{class:'a2n',x:x,y:y}); e.style.fontSize=(fs||12)+'px';
@@ -2291,7 +2292,7 @@ SC2.fsmoke = {
     lab(266,148,'قطن',12,'start');
     lab(66,186,'زجاجة',12,'middle');
     lab(74,216,'ميّة',12,'middle');
-    lab(272,212,'سداد',12,'start');
+    lab(268,206,'سداد',12,'start');
     function chip(t){
       var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
       var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
@@ -2309,6 +2310,7 @@ SC2.fsmoke = {
       var drained=(n>=3);
       stop.setAttribute('opacity',drained?0:1);
       stream.setAttribute('opacity',drained?1:0);
+      streamLab.setAttribute('opacity',drained?1:0);
       water.setAttribute('y',drained?196:158);
       water.setAttribute('height',drained?29:67);
       cot.setAttribute('fill',n>=4?'#92400e':'#ffffff');
@@ -2339,7 +2341,7 @@ SC2.flung = {
     /* القصبة */
     anat.appendChild(a2('rect',{x:176,y:96,width:9,height:44,rx:3,fill:'#e2e8f0',stroke:W,'stroke-width':1.8}));
     anat.appendChild(a2('line',{x1:180,y1:138,x2:132,y2:166,stroke:'#e2e8f0','stroke-width':6,'stroke-linecap':'round'}));
-    anat.appendChild(a2('line',{x1:181,y1:138,x2:232,y2:166,stroke:'#e2e8f0','stroke-width':6,'stroke-linecap':'round'}));
+    anat.appendChild(a2('line',{x1:181,y1:138,x2:216,y2:162,stroke:'#e2e8f0','stroke-width':6,'stroke-linecap':'round'}));
     var leftLung=lung(140), rightLung=lung(224);
     anat.appendChild(leftLung); anat.appendChild(rightLung);
     /* بقع الترسب على رئة المدخن */
@@ -2432,27 +2434,33 @@ SC2.fartery = {
   title:'أول أكسيد الكربون والنيكوتين', vb:'0 0 360 250',
   steps:[
     {cap:'الدم بيمشي في الأوعية ويوصل الأكسجين للخلايا'},
-    {cap:'النيكوتين بيضيّق الأوعية الدموية'},
-    {cap:'وأول أكسيد الكربون بياخد مكان الأكسجين في الدم'},
+    {cap:'النيكوتين بيضيّق الوعاء، والوعاء بيفضل ضيّق'},
+    {cap:'وأول أكسيد الكربون بيحل مكان الأكسجين في الدم'},
     {cap:'فالأكسجين اللي بيوصل للخلايا بيقل'},
-    {cap:'والأوعية الضيقة بتزوّد خطر الجلطات (ص ٢٩)'}
+    {cap:'وعند أضيق نقطة بتتكوّن الجلطة (ص ٢٩)'}
   ],
   custom:function(svg){
     var T='#0d9488', W='#475569';
-    var top=a2('line',{x1:40,y1:146,x2:320,y2:146,stroke:'#b91c1c','stroke-width':7,'stroke-linecap':'round'});
-    var bot=a2('line',{x1:40,y1:194,x2:320,y2:194,stroke:'#b91c1c','stroke-width':7,'stroke-linecap':'round'});
-    svg.appendChild(top); svg.appendChild(bot);
+    var wide=a2('g',{}); wide.style.transition='opacity .35s';
+    wide.appendChild(a2('path',{d:'M44 142 L318 142',stroke:'#b91c1c','stroke-width':7,'stroke-linecap':'round',fill:'none'}));
+    wide.appendChild(a2('path',{d:'M44 198 L318 198',stroke:'#b91c1c','stroke-width':7,'stroke-linecap':'round',fill:'none'}));
+    svg.appendChild(wide);
+    var narrow=a2('g',{opacity:'0'}); narrow.style.transition='opacity .35s';
+    narrow.appendChild(a2('path',{d:'M44 144 C108 144 138 144 170 160 L318 160',stroke:'#b91c1c','stroke-width':7,'stroke-linecap':'round',fill:'none'}));
+    narrow.appendChild(a2('path',{d:'M44 196 C108 196 138 196 170 180 L318 180',stroke:'#b91c1c','stroke-width':7,'stroke-linecap':'round',fill:'none'}));
+    svg.appendChild(narrow);
     var cells=[];
-    [[86,170],[126,170],[166,170],[206,170],[246,170],[286,170]].forEach(function(c){
+    [70,110,145,205,250,296].forEach(function(x){
       var g=a2('g',{});
-      g.appendChild(a2('circle',{cx:c[0],cy:c[1],r:11,fill:'#f87171',stroke:'#991b1b','stroke-width':1.8}));
-      var o=a2('text',{class:'a2n',x:c[0],y:c[1]+5}); o.style.fontSize='11px'; o.textContent='O₂'; g.appendChild(o);
-      svg.appendChild(g); cells.push(g);
+      var c=a2('circle',{cx:x,cy:170,r:8,fill:'#f87171',stroke:'#991b1b','stroke-width':1.6});
+      c.style.transition='fill .35s';
+      var t=a2('text',{class:'a2n',x:x,y:174}); t.style.fontSize='10px'; t.textContent='O₂';
+      g.appendChild(c); g.appendChild(t); svg.appendChild(g); cells.push({c:c,t:t});
     });
-    var clog=a2('g',{opacity:'0'}); clog.style.transition='opacity .35s';
-    clog.appendChild(a2('rect',{x:196,y:150,width:34,height:12,rx:5,fill:'#f59e0b',stroke:'#b45309','stroke-width':1.8}));
-    svg.appendChild(clog);
-    var lblT=a2('text',{class:'a2n',x:180,y:128}); lblT.style.fontSize='11px'; lblT.textContent='وعاء دموي'; svg.appendChild(lblT);
+    var clot=a2('g',{opacity:'0'}); clot.style.transition='opacity .35s';
+    clot.appendChild(a2('ellipse',{cx:170,cy:170,rx:11,ry:10,fill:'#f59e0b',stroke:'#b45309','stroke-width':1.8}));
+    svg.appendChild(clot);
+    var lbl=a2('text',{class:'a2n',x:180,y:128}); lbl.style.fontSize='11px'; lbl.textContent='وعاء دموي'; svg.appendChild(lbl);
     function chip(t){
       var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
       var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
@@ -2461,21 +2469,19 @@ SC2.fartery = {
       g._r=rc; g._t=tx; svg.appendChild(g); return g;
     }
     var c1=chip('الدم بيوصل أكسجين للخلايا');
-    var c2=chip('النيكوتين يضيّق الأوعية');
-    var c3=chip('أول أكسيد الكربون ياخد مكان الأكسجين');
+    var c2=chip('النيكوتين يضيّق الوعاء');
+    var c3=chip('أول أكسيد الكربون يحل مكان الأكسجين');
     var c4=chip('أكسجين أقل للخلايا');
-    var c5=chip('خطر الجلطات بيزيد (ص ٢٩)');
+    var c5=chip('جلطة عند أضيق نقطة (ص ٢٩)');
     return function(n){
-      var narrow=(n>=1);
-      top.setAttribute('y1',narrow?156:146); top.setAttribute('y2',narrow?156:146);
-      bot.setAttribute('y1',narrow?184:194); bot.setAttribute('y2',narrow?184:194);
-      cells.forEach(function(g,k){
-        var on=(n>=2&&k>=3);
-        g.querySelector('text').textContent=on?'CO':'O₂';
-        g.querySelector('circle').setAttribute('fill',on?'#78716c':'#f87171');
-        g.querySelector('circle').setAttribute('cy',narrow?170:170);
+      wide.setAttribute('opacity',n>=1?0:1);
+      narrow.setAttribute('opacity',n>=1?1:0);
+      var co=(n>=2);
+      cells.forEach(function(o){
+        o.c.setAttribute('fill',co?'#78716c':'#f87171');
+        o.t.textContent=co?'CO':'O₂';
       });
-      clog.setAttribute('opacity',n>=4?1:0);
+      clot.setAttribute('opacity',n>=4?1:0);
       [c1,c2,c3,c4,c5].forEach(function(g,k){g.setAttribute('opacity',n===k?1:0);});
       [c1,c2,c3,c4,c5].forEach(function(g){fitChip(g._r,g._t,18,14);});
     };
