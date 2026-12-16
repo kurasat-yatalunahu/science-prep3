@@ -924,6 +924,16 @@ function scene2Init(box){
           rings[k].firstChild.setAttribute('ry',R[id]+16);
         }
       }
+      /* لو الذرة عليها دايرة متقطعة، نزّل اسمها تحت الدايرة */
+      var ringed={};
+      var rl=(s.rings||[]).concat(s.ringPair||[]);
+      for(var ri=0;ri<rl.length;ri++)ringed[rl[ri]]=1;
+      for(var ii=0;ii<c.items.length;ii++){
+        var itm=c.items[ii];
+        if(itm.small||!G[itm.id])continue;
+        var nmT=G[itm.id].querySelectorAll('text')[1];
+        if(nmT)nmT.setAttribute('y',itm.r+(ringed[itm.id]?32:18));
+      }
       if(s.prod){ gProd.setAttribute('opacity',1); gProd.firstChild.textContent=s.prod; gProd.setAttribute('transform','translate(180,'+c.prodY+')'); }
       else gProd.setAttribute('opacity',0);
     };
