@@ -2159,52 +2159,60 @@ SC2.flime = {
   title:'كشف نواتج الاحتراق', vb:'0 0 360 250',
   steps:[
     {cap:'نشاط ٤: بنكشف نواتج الاحتراق بالأجهزة دي (ص ٢٠)'},
-    {cap:'بنشعل الموقد دقيقتين، ونمرّر النواتج على ماء الجير'},
-    {cap:'والثلج بيكثّف بخار الماء، فورقة كلوريد الكوبلت بتتحول للوردي'},
-    {cap:'وماء الجير الرائق بيتعكّر مع ثاني أكسيد الكربون'},
+    {cap:'الغاز بيمشي في مسار واحد: الموقد ← أنبوب ← أنبوبة U في الثلج ← ماء الجير'},
+    {cap:'الثلج بيكثّف بخار الماء، فورقة كلوريد الكوبلت بتتحول للوردي'},
+    {cap:'وبعدها الغاز بيوصل لماء الجير، فبيتعكّر مع ثاني أكسيد الكربون'},
     {cap:'الاستنتاج: نواتج احتراق الميثان = ثاني أكسيد كربون + بخار ماء'},
     {cap:'إضافة بره الكتاب: هواء الزفير بيعكّر ماء الجير أسرع من هواء الشهيق'}
   ],
   custom:function(svg){
-    var T='#0d9488', W='#475569';
-    /* الموقد */
+    var T='#0d9488', W='#475569', GLASS='#94a3b8';
     var app=a2('g',{});
-    app.appendChild(a2('rect',{x:30,y:214,width:40,height:8,rx:3,fill:'#64748b'}));
-    app.appendChild(a2('rect',{x:46,y:192,width:10,height:22,fill:'#94a3b8',stroke:W,'stroke-width':1.5}));
-    app.appendChild(a2('line',{x1:58,y1:158,x2:140,y2:158,stroke:'#94a3b8','stroke-width':5,'stroke-linecap':'round'}));
-    app.appendChild(a2('rect',{x:140,y:150,width:28,height:66,rx:6,fill:'#f0f9ff',stroke:'#0284c7','stroke-width':2}));
+    /* حوض الثلج (خلف الأنبوبة) */
+    app.appendChild(a2('rect',{x:92,y:152,width:76,height:54,rx:6,fill:'#dbeafe',stroke:'#60a5fa','stroke-width':2}));
+    /* أنبوبة ماء الجير */
+    app.appendChild(a2('rect',{x:186,y:142,width:28,height:68,rx:6,fill:'#f0f9ff',stroke:'#0284c7','stroke-width':2}));
+    /* مسار الغاز: مسار واحد متصل من فوق اللهب لحد جوه أنبوبة ماء الجير */
+    var route='M50 146 L50 120 L104 120 L104 188 Q104 200 116 200 L138 200 Q150 200 150 188 L150 112 L196 112 L196 152';
+    app.appendChild(a2('path',{d:route,fill:'none',stroke:GLASS,'stroke-width':8,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    /* الموقد واللهب */
+    app.appendChild(a2('rect',{x:30,y:212,width:40,height:8,rx:3,fill:'#64748b'}));
+    app.appendChild(a2('rect',{x:45,y:192,width:10,height:20,fill:'#94a3b8',stroke:W,'stroke-width':1.5}));
+    app.appendChild(a2('polygon',{points:'40,146 60,146 56,158 44,158',fill:'#cbd5e1',stroke:W,'stroke-width':1.5}));
     svg.appendChild(app);
     var flame=a2('g',{opacity:'0'}); flame.style.transition='opacity .35s';
-    flame.appendChild(a2('path',{d:'M51 160 C58 172 60 180 57 187 C54 192 48 192 45 187 C42 180 44 172 51 160 Z',fill:'#fbbf24',stroke:'#b45309','stroke-width':1.5}));
+    flame.appendChild(a2('path',{d:'M50 164 C56 174 58 182 55 188 C52 193 47 193 45 188 C42 182 44 174 50 164 Z',fill:'#fbbf24',stroke:'#b45309','stroke-width':1.5}));
     svg.appendChild(flame);
-    /* أنبوب التوصيل */
-    /* أنبوبة ماء الجير */
-    var lime=a2('rect',{x:142,y:172,width:24,height:42,rx:4,fill:'#e0f2fe'});
+    /* ماء الجير */
+    var lime=a2('rect',{x:188,y:168,width:24,height:40,rx:4,fill:'#e0f2fe'});
     lime.style.transition='fill .4s'; svg.appendChild(lime);
     var bub=[];
-    [[150,184],[158,194],[152,204],[157,214]].forEach(function(c){
-      var b=a2('circle',{cx:c[0],cy:c[1],r:3,fill:'#ffffff',stroke:'#38bdf8','stroke-width':1.2,opacity:'0'});
+    [[196,180],[204,190],[197,200],[203,208]].forEach(function(c){
+      var b=a2('circle',{cx:c[0],cy:c[1],r:2.8,fill:'#ffffff',stroke:'#38bdf8','stroke-width':1.2,opacity:'0'});
       b.style.transition='opacity .3s'; svg.appendChild(b); bub.push(b);
     });
-    var lblLime=a2('text',{class:'a2n',x:154,y:232}); lblLime.style.fontSize='11px'; lblLime.textContent='ماء الجير'; svg.appendChild(lblLime);
-    /* حوض الثلج + أنبوبة U + ورقة كلوريد الكوبلت */
-    var rig=a2('g',{});
-    rig.appendChild(a2('rect',{x:192,y:162,width:78,height:56,rx:6,fill:'#dbeafe',stroke:'#60a5fa','stroke-width':2}));
-    rig.appendChild(a2('path',{d:'M208 148 L208 188 Q208 198 218 198 L244 198 Q254 198 254 188 L254 148',fill:'none',stroke:'#cbd5e1','stroke-width':9,'stroke-linecap':'round'}));
-    svg.appendChild(rig);
-    var paper=a2('rect',{x:203,y:136,width:10,height:16,rx:2,fill:'#93c5fd',stroke:'#3b82f6','stroke-width':1.5});
+    /* ورقة كلوريد الكوبلت على الضلع الشمال لأنبوبة U */
+    var paper=a2('rect',{x:99,y:130,width:10,height:16,rx:2,fill:'#93c5fd',stroke:'#3b82f6','stroke-width':1.5});
     paper.style.transition='fill .4s'; svg.appendChild(paper);
-    var lblPaper=a2('text',{class:'a2n',x:250,y:128}); lblPaper.style.fontSize='10px'; lblPaper.textContent='كلوريد الكوبلت'; svg.appendChild(lblPaper);
-    var lblIce=a2('text',{class:'a2n',x:250,y:232}); lblIce.style.fontSize='11px'; lblIce.textContent='ثلج'; svg.appendChild(lblIce);
+    /* أسهم اتجاه الغاز */
+    var arr=a2('g',{opacity:'0'}); arr.style.transition='opacity .35s';
+    [[66,120],[170,112],[196,128]].forEach(function(c){
+      arr.appendChild(a2('polygon',{points:(c[0]-5)+','+(c[1]-5)+' '+(c[0]+5)+','+c[1]+' '+(c[0]-5)+','+(c[1]+5),fill:T}));
+    });
+    svg.appendChild(arr);
+    /* اللافتات */
+    var lblLime=a2('text',{class:'a2n',x:200,y:230}); lblLime.style.fontSize='11px'; lblLime.textContent='ماء الجير'; svg.appendChild(lblLime);
+    var lblIce=a2('text',{class:'a2n',x:128,y:230}); lblIce.style.fontSize='11px'; lblIce.textContent='ثلج'; svg.appendChild(lblIce);
+    var lblPaper=a2('text',{class:'a2n',x:122,y:106}); lblPaper.style.fontSize='10px'; lblPaper.textContent='كلوريد الكوبلت'; svg.appendChild(lblPaper);
     /* مقارنة الشهيق والزفير */
     var cmp=a2('g',{opacity:'0'}); cmp.style.transition='opacity .35s';
-    cmp.appendChild(a2('rect',{x:206,y:150,width:24,height:60,rx:5,fill:'#f0f9ff',stroke:'#0284c7','stroke-width':2}));
-    cmp.appendChild(a2('rect',{x:207,y:176,width:22,height:32,rx:3,fill:'#e0f2fe'}));
-    cmp.appendChild(a2('rect',{x:246,y:150,width:24,height:60,rx:5,fill:'#f0f9ff',stroke:'#0284c7','stroke-width':2}));
-    cmp.appendChild(a2('rect',{x:247,y:176,width:22,height:32,rx:3,fill:'#cbd5e1'}));
+    cmp.appendChild(a2('rect',{x:140,y:150,width:24,height:60,rx:5,fill:'#f0f9ff',stroke:'#0284c7','stroke-width':2}));
+    cmp.appendChild(a2('rect',{x:141,y:176,width:22,height:32,rx:3,fill:'#e0f2fe'}));
+    cmp.appendChild(a2('rect',{x:196,y:150,width:24,height:60,rx:5,fill:'#f0f9ff',stroke:'#0284c7','stroke-width':2}));
+    cmp.appendChild(a2('rect',{x:197,y:176,width:22,height:32,rx:3,fill:'#cbd5e1'}));
     svg.appendChild(cmp);
-    var lblIn=a2('text',{class:'a2n',x:218,y:226}); lblIn.style.fontSize='11px'; lblIn.textContent='شهيق'; lblIn.setAttribute('opacity','0'); svg.appendChild(lblIn);
-    var lblOut=a2('text',{class:'a2n',x:258,y:226}); lblOut.style.fontSize='11px'; lblOut.textContent='زفير'; lblOut.setAttribute('opacity','0'); svg.appendChild(lblOut);
+    var lblIn=a2('text',{class:'a2n',x:152,y:226}); lblIn.style.fontSize='11px'; lblIn.textContent='شهيق'; lblIn.setAttribute('opacity','0'); svg.appendChild(lblIn);
+    var lblOut=a2('text',{class:'a2n',x:208,y:226}); lblOut.style.fontSize='11px'; lblOut.textContent='زفير'; lblOut.setAttribute('opacity','0'); svg.appendChild(lblOut);
     function chip(t){
       var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
       var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
@@ -2213,7 +2221,7 @@ SC2.flime = {
       g._r=rc; g._t=tx; svg.appendChild(g); return g;
     }
     var c1=chip('نشاط ٤: كشف نواتج الاحتراق');
-    var c2=chip('الموقد شغال ← النواتج بتمرّ على ماء الجير');
+    var c2=chip('مسار واحد: موقد ← ثلج ← ماء جير');
     var c3=chip('الثلج يكثّف البخار ← الورقة وردية');
     var c4=chip('ماء الجير بيتعكّر مع CO₂');
     var c5=chip('ثاني أكسيد كربون + بخار ماء');
@@ -2224,7 +2232,7 @@ SC2.flime = {
       lime.setAttribute('fill',(n>=3)?'#cbd5e1':'#e0f2fe');
       bub.forEach(function(b){b.setAttribute('opacity',(n>=3&&!breathing)?1:0);});
       paper.setAttribute('fill',(n>=2)?'#f9a8d4':'#93c5fd');
-      rig.setAttribute('opacity',breathing?0:1);
+      arr.setAttribute('opacity',(n>=1&&!breathing)?1:0);
       app.setAttribute('opacity',breathing?0:1);
       lime.setAttribute('opacity',breathing?0:1);
       paper.setAttribute('opacity',breathing?0:1);
