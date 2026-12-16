@@ -964,6 +964,328 @@ SC2.magnet = {
   }
 };
 
+/* ---------- مشهد قوة المغناطيس الكهربي ---------- */
+SC2.power = {
+  title:'قوة المغناطيس الكهربي', vb:'0 0 360 240',
+  steps:[
+    {cap:'مغناطيس كهربي بيشيل دبابيس، وبيه بنقيس قوته'},
+    {cap:'كل ما نزوّد عدد اللفات، القوة بتزيد'},
+    {cap:'كل ما نزوّد شدة التيار، القوة بتزيد'},
+    {cap:'ولما يكون القلب من الحديد المطاوع، القوة بتبقى أكبر'}
+  ],
+  custom:function(svg){
+    var NY=104, NH=30;
+    var core=a2('rect',{x:40,y:NY,width:208,height:NH,rx:12,fill:'#cbd5e1',stroke:'#94a3b8','stroke-width':1.5});
+    core.style.transition='fill .4s'; svg.appendChild(core);
+    var coil=[],extraCoil=[];
+    for(var i=0;i<8;i++){
+      var e=a2('ellipse',{cx:64+i*18,cy:119,rx:6,ry:24,fill:'none',stroke:'#dc2626','stroke-width':3});
+      e.style.transition='stroke .35s, stroke-width .35s, opacity .35s';
+      svg.appendChild(e); coil.push(e);
+    }
+    for(var j=0;j<7;j++){
+      var e2=a2('ellipse',{cx:73+j*18,cy:119,rx:6,ry:24,fill:'none',stroke:'#dc2626','stroke-width':3,opacity:'0'});
+      e2.style.transition='stroke .35s, stroke-width .35s, opacity .35s';
+      svg.appendChild(e2); extraCoil.push(e2);
+    }
+    function clipShape(x,y){
+      var g=a2('g',{});
+      g.appendChild(a2('path',{d:'M '+(x+4)+' '+y+' h 14 a 6 6 0 0 1 0 12 h -10 a 4 4 0 0 1 0 -8 h 8',
+        fill:'none',stroke:'#475569','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+      g.style.transition='opacity .35s';
+      return g;
+    }
+    var clips=[];
+    for(var k=0;k<5;k++){ var g=clipShape(244,112+k*18); if(k>0)g.setAttribute('opacity','0'); svg.appendChild(g); clips.push(g); }
+    var l1=a2('text',{class:'a2n',x:120,y:172}); l1.textContent='القلب الحديدي'; svg.appendChild(l1);
+    /* مؤشر التيار: سهم واحد، وبيبقى ٣ أسهم لما التيار يزيد */
+    var cur=[];
+    for(var c=0;c<3;c++){
+      var g2=a2('path',{d:'M '+(52+c*20)+' 78 l 9 7 l -9 7',fill:'none',stroke:'#0d9488',
+        'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',opacity:(c===0?1:0)});
+      g2.style.transition='opacity .35s, stroke-width .35s';
+      svg.appendChild(g2); cur.push(g2);
+    }
+    return function(n){
+      var show=[2,3,4,5][n]||2;
+      clips.forEach(function(c,i){ c.setAttribute('opacity',i<show?1:0); });
+      extraCoil.forEach(function(e){ e.setAttribute('opacity',n>=1?1:0); });
+      coil.concat(extraCoil).forEach(function(e,i){
+        e.setAttribute('stroke',n>=2?'#b91c1c':'#dc2626');
+        e.setAttribute('stroke-width',n>=2?4.2:3);
+        e.style.transitionDelay=n>=2?(i*30)+'ms':'0ms';
+      });
+      core.setAttribute('fill',n>=3?'#94a3b8':'#cbd5e1');
+      cur.forEach(function(g2,i){
+        g2.setAttribute('opacity',(n>=2||i===0)?1:0);
+        g2.setAttribute('stroke-width',n>=2?3.8:3);
+      });
+    };
+  }
+};
+
+/* ---------- مشهد الجرس الكهربي ---------- */
+SC2.bell = {
+  title:'الجرس الكهربي', vb:'0 0 360 270',
+  steps:[
+    {cap:'الجرس فيه مغناطيس كهربي، والدايرة مفتوحة والزرار مش مدوس'},
+    {cap:'بندوس على الزرار، الدايرة بتقفل والتيار بيمشي في الملف'},
+    {cap:'القلب بيتمغنط فيشد الشريحة، والمطرقة تضرب الناقوس فيطلع صوت'},
+    {cap:'حركة الشريحة بتقطع الدايرة، فالمغناطيس يفقد مغنطته والشريحة ترجع'},
+    {cap:'الدورة بتتكرر بسرعة في الثانية، فيطلع رنين متصل'}
+  ],
+  custom:function(svg){
+    /* الناقوس */
+    svg.appendChild(a2('circle',{cx:150,cy:58,r:6,fill:'#64748b'}));
+    svg.appendChild(a2('path',{d:'M 112 130 Q 112 62 150 62 Q 188 62 188 130',fill:'#e2e8f0',stroke:'#64748b','stroke-width':5,'stroke-linejoin':'round'}));
+    svg.appendChild(a2('line',{x1:104,y1:130,x2:196,y2:130,stroke:'#64748b','stroke-width':6,'stroke-linecap':'round'}));
+    /* موجات الصوت */
+    var waves=[];
+    [0,1,2].forEach(function(i){
+      var w=a2('path',{d:'M '+(96-i*15)+' '+(74+i*6)+' A '+(34+i*11)+' '+(34+i*11)+' 0 0 1 '+(96-i*15)+' '+(126-i*6)+'',
+        fill:'none',stroke:'#0d9488','stroke-width':3,opacity:'0','stroke-linecap':'round'});
+      w.style.transition='opacity .35s'; svg.appendChild(w); waves.push(w);
+    });
+    /* الشريحة والمطرقة (قبل المغناطيس عشان الطرف يختفي وراه) */
+    var arm=a2('g',{}); arm.style.transformOrigin='92px 156px'; arm.style.transition='transform .4s ease';
+    arm.appendChild(a2('line',{x1:92,y1:156,x2:250,y2:156,stroke:'#94a3b8','stroke-width':8,'stroke-linecap':'round'}));
+    arm.appendChild(a2('line',{x1:150,y1:156,x2:150,y2:154,stroke:'#f59e0b','stroke-width':4}));
+    arm.appendChild(a2('rect',{x:141,y:142,width:18,height:13,rx:3,fill:'#f59e0b',stroke:'#b45309','stroke-width':1.5}));
+    arm.appendChild(a2('circle',{cx:232,cy:154,r:4,fill:'#334155'}));
+    svg.appendChild(arm);
+    svg.appendChild(a2('line',{x1:92,y1:156,x2:92,y2:180,stroke:'#64748b','stroke-width':5,'stroke-linecap':'round'}));
+    svg.appendChild(a2('circle',{cx:92,cy:156,r:4,fill:'#334155'}));
+    /* المغناطيس الكهربي */
+    svg.appendChild(a2('rect',{x:230,y:110,width:74,height:30,rx:10,fill:'#cbd5e1',stroke:'#94a3b8','stroke-width':1.5}));
+    var coil=[];
+    for(var i=0;i<6;i++){
+      var e=a2('ellipse',{cx:240+i*12,cy:125,rx:5,ry:19,fill:'none',stroke:'#b45309','stroke-width':2.6});
+      e.style.transition='stroke .35s'; svg.appendChild(e); coil.push(e);
+    }
+    svg.appendChild(a2('circle',{cx:232,cy:146,r:4,fill:'#334155'}));
+    var l1=a2('text',{class:'a2n',x:267,y:92}); l1.textContent='القلب الحديدي'; svg.appendChild(l1);
+    /* الدايرة: بطارية + زرار + أسلاك */
+    svg.appendChild(a2('line',{x1:74,y1:212,x2:74,y2:238,stroke:'#334155','stroke-width':4}));
+    svg.appendChild(a2('line',{x1:84,y1:218,x2:84,y2:232,stroke:'#334155','stroke-width':7}));
+    svg.appendChild(a2('line',{x1:74,y1:225,x2:40,y2:225,stroke:'#334155','stroke-width':3}));
+    svg.appendChild(a2('line',{x1:40,y1:225,x2:40,y2:180,stroke:'#334155','stroke-width':3}));
+    svg.appendChild(a2('line',{x1:40,y1:180,x2:92,y2:180,stroke:'#334155','stroke-width':3}));
+    svg.appendChild(a2('line',{x1:84,y1:225,x2:130,y2:225,stroke:'#334155','stroke-width':3}));
+    svg.appendChild(a2('circle',{cx:132,cy:225,r:4,fill:'#334155'}));
+    svg.appendChild(a2('circle',{cx:162,cy:225,r:4,fill:'#334155'}));
+    var lever=a2('line',{x1:132,y1:225,x2:160,y2:213,stroke:'#334155','stroke-width':4,'stroke-linecap':'round'});
+    lever.style.transition='transform .3s'; svg.appendChild(lever);
+    svg.appendChild(a2('line',{x1:162,y1:225,x2:318,y2:225,stroke:'#334155','stroke-width':3}));
+    svg.appendChild(a2('line',{x1:318,y1:225,x2:318,y2:150,stroke:'#334155','stroke-width':3}));
+    svg.appendChild(a2('line',{x1:318,y1:150,x2:304,y2:150,stroke:'#334155','stroke-width':3}));
+    var l2=a2('text',{class:'a2n',x:160,y:200}); l2.textContent='الشريحة والمطرقة'; svg.appendChild(l2);
+    /* سهم التكرار */
+    var rep=a2('g',{opacity:'0'}); rep.style.transition='opacity .4s';
+    rep.appendChild(a2('path',{d:'M 208 240 A 18 18 0 1 1 190 222',fill:'none',stroke:'#0d9488','stroke-width':3,'stroke-linecap':'round'}));
+    rep.appendChild(a2('polygon',{points:'0,-7 12,0 0,7',fill:'#0d9488',transform:'translate(190,222) rotate(180)'}));
+    svg.appendChild(rep);
+    return function(n){
+      var on=(n===1||n===2||n===4);
+      coil.forEach(function(e){ e.setAttribute('stroke',on?'#dc2626':'#b45309'); });
+      arm.style.transform=(n===2)?'rotate(-9deg)':'rotate(0deg)';
+      lever.style.transform=n>=1?'rotate(20deg)':'rotate(0deg)';
+      lever.style.transformOrigin='132px 225px';
+      waves.forEach(function(w){ w.setAttribute('opacity',n===2?1:0); });
+      rep.setAttribute('opacity',n===4?1:0);
+    };
+  }
+};
+
+/* ---------- مشهد المحرك الكهربي ---------- */
+SC2.motor = {
+  title:'المحرك الكهربي', vb:'0 0 360 280',
+  steps:[
+    {cap:'ملف بين قطبي مغناطيس، ومفيش تيار'},
+    {cap:'بنمرر تيار في الملف، فبيتولد على الضلعين المتقابلين قوتين'},
+    {cap:'القوتين متساويتين ومتعاكستين، فبيعملوا عزم إزدواج بيلف الملف'},
+    {cap:'المُبدّل بيقلب التيار كل نص لفة، فالملف يفضل يلف في نفس الاتجاه'},
+    {cap:'عزم الإزدواج بيزيد بشدة التيار وعدد اللفات ومساحة الوجه وشدة المجال'}
+  ],
+  custom:function(svg){
+    var AX=180, AY=122, R=34, HH=32, K=0.5;
+    function P(X,Y,Z){ return [AX+X+K*Z, AY-Y-K*Z]; }
+    /* الأقطاب */
+    svg.appendChild(a2('rect',{x:40,y:52,width:26,height:140,rx:6,fill:'#dc2626'}));
+    svg.appendChild(a2('rect',{x:294,y:52,width:26,height:140,rx:6,fill:'#2563eb'}));
+    var t1=a2('text',{class:'a2n',x:53,y:38}); t1.textContent='شمالي'; svg.appendChild(t1);
+    var t2=a2('text',{class:'a2n',x:307,y:38}); t2.textContent='جنوبي'; svg.appendChild(t2);
+    /* خطوط المجال من الشمال للجنوب */
+    [74,100,126,152].forEach(function(y){
+      var g=a2('g',{opacity:'0.5'});
+      g.appendChild(a2('line',{x1:70,y1:y,x2:280,y2:y,stroke:'#0284c7','stroke-width':2}));
+      g.appendChild(a2('polygon',{points:'-9,-4 0,0 -9,4',fill:'#0284c7',transform:'translate(283,'+y+')'}));
+      svg.appendChild(g);
+    });
+    /* الملف بمنظور ثلاثي الأبعاد */
+    var coil=a2('g',{});
+    var sA=a2('line',{stroke:'#b45309','stroke-width':5,'stroke-linecap':'round'});
+    var sB=a2('line',{stroke:'#b45309','stroke-width':5,'stroke-linecap':'round'});
+    var eT=a2('line',{stroke:'#b45309','stroke-width':4,'stroke-linecap':'round'});
+    var eB=a2('line',{stroke:'#b45309','stroke-width':4,'stroke-linecap':'round'});
+    coil.appendChild(sA); coil.appendChild(sB); coil.appendChild(eT); coil.appendChild(eB);
+    var turns=[];
+    for(var i=1;i<=3;i++){ var ln=a2('line',{stroke:'#d97706','stroke-width':2,opacity:'0.45'}); coil.appendChild(ln); turns.push(ln); }
+    svg.appendChild(coil);
+    /* أطراف الملف للمُبدّل */
+    var lA=a2('line',{stroke:'#94a3b8','stroke-width':3}), lB=a2('line',{stroke:'#94a3b8','stroke-width':3});
+    svg.appendChild(lA); svg.appendChild(lB);
+    /* المُبدّل والفرشاتين */
+    svg.appendChild(a2('circle',{cx:180,cy:210,r:16,fill:'#e2e8f0',stroke:'#64748b','stroke-width':2}));
+    var half=a2('path',{d:'M 164 210 A 16 16 0 0 1 196 210 Z',fill:'#94a3b8'});
+    svg.appendChild(half);
+    svg.appendChild(a2('rect',{x:146,y:202,width:8,height:16,rx:2,fill:'#475569'}));
+    svg.appendChild(a2('rect',{x:206,y:202,width:8,height:16,rx:2,fill:'#475569'}));
+    var l3=a2('text',{class:'a2n',x:180,y:252}); l3.textContent='المُبدّل والفرشتين'; svg.appendChild(l3);
+    /* أسهم التيار (حمرا) وأسهم القوة (خضرا) */
+    function arrow(col){ var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      g.appendChild(a2('line',{stroke:col,'stroke-width':4,'stroke-linecap':'round'}));
+      g.appendChild(a2('polygon',{fill:col})); return g; }
+    var c1=arrow('#dc2626'), c2=arrow('#dc2626'), f1=arrow('#0d9488'), f2=arrow('#0d9488');
+    [c1,c2,f1,f2].forEach(function(g){ svg.appendChild(g); });
+    function put(g,x1,y1,x2,y2){
+      var L=g.firstChild, H=g.lastChild, dx=x2-x1, dy=y2-y1, d=Math.sqrt(dx*dx+dy*dy)||1;
+      var ux=dx/d, uy=dy/d;
+      L.setAttribute('x1',x1); L.setAttribute('y1',y1);
+      L.setAttribute('x2',x2-ux*6); L.setAttribute('y2',y2-uy*6);
+      H.setAttribute('points',[(x2-ux*11-uy*6),(y2-uy*11+ux*6),(x2),(y2),(x2-ux*11+uy*6),(y2-uy*11-ux*6)].join(' '));
+    }
+    /* سهم الدوران حوالين المحور الرأسي */
+    var spin=a2('g',{opacity:'0'}); spin.style.transition='opacity .4s';
+    spin.appendChild(a2('ellipse',{cx:180,cy:46,rx:56,ry:14,fill:'none',stroke:'#0d9488','stroke-width':3,'stroke-dasharray':'90 200'}));
+    spin.appendChild(a2('polygon',{points:'-8,-5 4,0 -8,5',fill:'#0d9488',transform:'translate(236,52)'}));
+    svg.appendChild(spin);
+    return function(n){
+      var phi=(n>=4?75:(n>=3?62:40))*Math.PI/180;
+      var xa=R*Math.cos(phi), za=R*Math.sin(phi);
+      var A1=P(xa,HH,za), A2=P(xa,-HH,za), B1=P(-xa,HH,-za), B2=P(-xa,-HH,-za);
+      sA.setAttribute('x1',A1[0]); sA.setAttribute('y1',A1[1]); sA.setAttribute('x2',A2[0]); sA.setAttribute('y2',A2[1]);
+      sB.setAttribute('x1',B1[0]); sB.setAttribute('y1',B1[1]); sB.setAttribute('x2',B2[0]); sB.setAttribute('y2',B2[1]);
+      eT.setAttribute('x1',A1[0]); eT.setAttribute('y1',A1[1]); eT.setAttribute('x2',B1[0]); eT.setAttribute('y2',B1[1]);
+      eB.setAttribute('x1',A2[0]); eB.setAttribute('y1',A2[1]); eB.setAttribute('x2',B2[0]); eB.setAttribute('y2',B2[1]);
+      turns.forEach(function(ln,k){
+        var t=(k+1)/4;
+        ln.setAttribute('x1',A1[0]+(B1[0]-A1[0])*t); ln.setAttribute('y1',A1[1]+(B1[1]-A1[1])*t);
+        ln.setAttribute('x2',A2[0]+(B2[0]-A2[0])*t); ln.setAttribute('y2',A2[1]+(B2[1]-A2[1])*t);
+      });
+      lA.setAttribute('x1',A2[0]); lA.setAttribute('y1',A2[1]); lA.setAttribute('x2',191); lA.setAttribute('y2',199);
+      lB.setAttribute('x1',B2[0]); lB.setAttribute('y1',B2[1]); lB.setAttribute('x2',169); lB.setAttribute('y2',199);
+      /* التيار: نازل في الضلع القدام (A) وطالع في الضلع الورا (B) */
+      var am=[(A1[0]+A2[0])/2,(A1[1]+A2[1])/2], bm=[(B1[0]+B2[0])/2,(B1[1]+B2[1])/2];
+      put(c1,am[0],am[1]-14,am[0],am[1]+14);
+      put(c2,bm[0],bm[1]+14,bm[0],bm[1]-14);
+      /* القوة: على القدام لبره (فوق-يمين) وعلى الورا لجوه (تحت-شمال) */
+      put(f1,am[0]+8,am[1]-8,am[0]+30,am[1]-30);
+      put(f2,bm[0]-8,bm[1]+8,bm[0]-30,bm[1]+30);
+      [c1,c2].forEach(function(g){ g.setAttribute('opacity',n>=1?1:0); });
+      [f1,f2].forEach(function(g){ g.setAttribute('opacity',n>=2?1:0); });
+      half.setAttribute('fill',n>=3?'#64748b':'#94a3b8');
+      spin.setAttribute('opacity',n>=4?1:0);
+    };
+  }
+};
+
+SC2.gen = {
+  title:'المولد الكهربي', vb:'0 0 360 280',
+  steps:[
+    {cap:'المولد زي المحرك، بس بنلف ملفه بإيدنا بدل ما نوصلّه تيار'},
+    {cap:'الملف بيلف في المجال، فبيتولد فيه تيار كهربي'},
+    {cap:'التيار بيمشي في الدايرة، فالمصباح ينوّر'},
+    {cap:'كل ما نلف أسرع، التيار يزيد والنور يبقى أقوى'},
+    {cap:'فالمولد بيحوّل الطاقة الحركية لطاقة كهربية'}
+  ],
+  custom:function(svg){
+    var AX=180, AY=112, R=30, HH=30, K=0.5;
+    function P(X,Y,Z){ return [AX+X+K*Z, AY-Y-K*Z]; }
+    /* الأقطاب */
+    svg.appendChild(a2('rect',{x:40,y:48,width:26,height:128,rx:6,fill:'#dc2626'}));
+    svg.appendChild(a2('rect',{x:294,y:48,width:26,height:128,rx:6,fill:'#2563eb'}));
+    var t1=a2('text',{class:'a2n',x:53,y:36}); t1.textContent='شمالي'; svg.appendChild(t1);
+    var t2=a2('text',{class:'a2n',x:307,y:36}); t2.textContent='جنوبي'; svg.appendChild(t2);
+    /* خطوط المجال */
+    [70,96,122,148].forEach(function(y){
+      var g=a2('g',{opacity:'0.5'});
+      g.appendChild(a2('line',{x1:70,y1:y,x2:280,y2:y,stroke:'#0284c7','stroke-width':2}));
+      g.appendChild(a2('polygon',{points:'-9,-4 0,0 -9,4',fill:'#0284c7',transform:'translate(283,'+y+')'}));
+      svg.appendChild(g);
+    });
+    /* الملف */
+    var coil=a2('g',{});
+    var sA=a2('line',{stroke:'#b45309','stroke-width':5,'stroke-linecap':'round'});
+    var sB=a2('line',{stroke:'#b45309','stroke-width':5,'stroke-linecap':'round'});
+    var eT=a2('line',{stroke:'#b45309','stroke-width':4,'stroke-linecap':'round'});
+    var eB=a2('line',{stroke:'#b45309','stroke-width':4,'stroke-linecap':'round'});
+    coil.appendChild(sA); coil.appendChild(sB); coil.appendChild(eT); coil.appendChild(eB);
+    var turns=[];
+    for(var i=1;i<=3;i++){ var ln=a2('line',{stroke:'#d97706','stroke-width':2,opacity:'0.45'}); coil.appendChild(ln); turns.push(ln); }
+    svg.appendChild(coil);
+    /* العمود وحلقتي التوصيل */
+    svg.appendChild(a2('line',{x1:180,y1:140,x2:180,y2:196,stroke:'#94a3b8','stroke-width':3}));
+    var ring1=a2('ellipse',{cx:180,cy:198,rx:15,ry:5,fill:'#e2e8f0',stroke:'#64748b','stroke-width':2});
+    var ring2=a2('ellipse',{cx:180,cy:210,rx:15,ry:5,fill:'#e2e8f0',stroke:'#64748b','stroke-width':2});
+    svg.appendChild(ring1); svg.appendChild(ring2);
+    /* الفرشاتين */
+    svg.appendChild(a2('rect',{x:157,y:194,width:8,height:8,rx:2,fill:'#475569'}));
+    svg.appendChild(a2('rect',{x:157,y:206,width:8,height:8,rx:2,fill:'#475569'}));
+    /* الأسلاك للمصباح */
+    var w1=a2('path',{d:'M 157 198 H 120 V 226 H 92',fill:'none',stroke:'#475569','stroke-width':3,'stroke-linejoin':'round'});
+    var w2=a2('path',{d:'M 157 210 H 104 V 252 H 92',fill:'none',stroke:'#475569','stroke-width':3,'stroke-linejoin':'round'});
+    svg.appendChild(w1); svg.appendChild(w2);
+    /* المصباح */
+    var glow=a2('circle',{cx:78,cy:239,r:22,fill:'#fbbf24',opacity:'0'});
+    glow.style.transition='opacity .4s, r .4s'; svg.appendChild(glow);
+    svg.appendChild(a2('circle',{cx:78,cy:239,r:13,fill:'#fef9c3',stroke:'#64748b','stroke-width':2.5}));
+    svg.appendChild(a2('path',{d:'M 71 235 q 4 8 7 0 q 3 -8 7 0',fill:'none',stroke:'#b45309','stroke-width':2}));
+    svg.appendChild(a2('line',{x1:78,y1:252,x2:78,y2:262,stroke:'#64748b','stroke-width':3}));
+    /* أسهم التيار في الملف */
+    function arrow(col,w){ var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      g.appendChild(a2('line',{stroke:col,'stroke-width':w||4,'stroke-linecap':'round'}));
+      g.appendChild(a2('polygon',{fill:col})); return g; }
+    var c1=arrow('#dc2626'), c2=arrow('#dc2626'); svg.appendChild(c1); svg.appendChild(c2);
+    function put(g,x1,y1,x2,y2){
+      var L=g.firstChild, H=g.lastChild, dx=x2-x1, dy=y2-y1, d=Math.sqrt(dx*dx+dy*dy)||1;
+      var ux=dx/d, uy=dy/d;
+      L.setAttribute('x1',x1); L.setAttribute('y1',y1);
+      L.setAttribute('x2',x2-ux*6); L.setAttribute('y2',y2-uy*6);
+      H.setAttribute('points',[(x2-ux*11-uy*6),(y2-uy*11+ux*6),(x2),(y2),(x2-ux*11+uy*6),(y2-uy*11-ux*6)].join(' '));
+    }
+    /* سهم اللف بالإيد */
+    var spin=a2('g',{opacity:'0'}); spin.style.transition='opacity .4s';
+    spin.appendChild(a2('ellipse',{cx:180,cy:40,rx:54,ry:13,fill:'none',stroke:'#0d9488','stroke-width':3,'stroke-dasharray':'86 200'}));
+    spin.appendChild(a2('polygon',{points:'-8,-5 4,0 -8,5',fill:'#0d9488',transform:'translate(234,46)'}));
+    svg.appendChild(spin);
+    return function(n){
+      var phi=(n>=3?78:(n>=1?62:40))*Math.PI/180;
+      var xa=R*Math.cos(phi), za=R*Math.sin(phi);
+      var A1=P(xa,HH,za), A2=P(xa,-HH,za), B1=P(-xa,HH,-za), B2=P(-xa,-HH,-za);
+      sA.setAttribute('x1',A1[0]); sA.setAttribute('y1',A1[1]); sA.setAttribute('x2',A2[0]); sA.setAttribute('y2',A2[1]);
+      sB.setAttribute('x1',B1[0]); sB.setAttribute('y1',B1[1]); sB.setAttribute('x2',B2[0]); sB.setAttribute('y2',B2[1]);
+      eT.setAttribute('x1',A1[0]); eT.setAttribute('y1',A1[1]); eT.setAttribute('x2',B1[0]); eT.setAttribute('y2',B1[1]);
+      eB.setAttribute('x1',A2[0]); eB.setAttribute('y1',A2[1]); eB.setAttribute('x2',B2[0]); eB.setAttribute('y2',B2[1]);
+      turns.forEach(function(ln,k){
+        var t=(k+1)/4;
+        ln.setAttribute('x1',A1[0]+(B1[0]-A1[0])*t); ln.setAttribute('y1',A1[1]+(B1[1]-A1[1])*t);
+        ln.setAttribute('x2',A2[0]+(B2[0]-A2[0])*t); ln.setAttribute('y2',A2[1]+(B2[1]-A2[1])*t);
+      });
+      var am=[(A1[0]+A2[0])/2,(A1[1]+A2[1])/2], bm=[(B1[0]+B2[0])/2,(B1[1]+B2[1])/2];
+      put(c1,am[0],am[1]-14,am[0],am[1]+14);
+      put(c2,bm[0],bm[1]+14,bm[0],bm[1]-14);
+      var on=n>=1;
+      [c1,c2].forEach(function(g){
+        g.setAttribute('opacity',on?1:0);
+        g.firstChild.setAttribute('stroke-width',n>=3?5.5:4);
+      });
+      spin.setAttribute('opacity',(n===0||n===4)?1:0);
+      glow.setAttribute('opacity',n>=3?0.75:(n>=2?0.45:0));
+      glow.setAttribute('r',n>=3?26:22);
+    };
+  }
+};
+
 /* ---------- بناء المشهد ---------- */
 var NS2='http://www.w3.org/2000/svg';
 var NUMS2=['١','٢','٣','٤','٥','٦','٧','٨'];
