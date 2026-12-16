@@ -1664,47 +1664,55 @@ SC2.energy = {
     {cap:'الطاقة الكهربية المستهلكة = القدرة × زمن التشغيل'},
     {cap:'وفي الحياة العملية بنحسبها بالكيلووات.ساعة، و١ كيلووات.ساعة = ٣٫٦ × ١٠⁶ جول'},
     {cap:'والتكلفة = الطاقة بالكيلووات.ساعة × سعر الكيلووات.ساعة'},
-    {cap:'مصباح فلورسنت ٢٠ وات لمدة ٣٦٠ ساعة = ٧٫٢ كيلووات.ساعة ≈ ١١٫٢ جنيه'},
-    {cap:'ومصباح LED ١٢ وات لنفس المدة = ٤٫٣٢ كيلووات.ساعة ≈ ٦٫٧ جنيه'}
+    {cap:'فلورسنت ٢٠ وات لمدة ٣٦٠ ساعة: ٧٫٢ كيلووات.ساعة بتكلفة ١١٫٢ جنيه'},
+    {cap:'وليد ١٢ وات لنفس المدة: ٤٫٣٢ كيلووات.ساعة بتكلفة ٦٫٧ جنيه، أرخص بـ٤٫٥ جنيه'}
   ],
   custom:function(svg){
-    var W='#475569';
-    function bulb(cx,tint){
-      var g=a2('g',{});
-      g.appendChild(a2('circle',{cx:cx,cy:96,r:24,fill:tint,stroke:W,'stroke-width':3}));
-      g.appendChild(a2('path',{d:'M'+(cx-11)+',96 l7,-8 l8,8 l7,-8',fill:'none',stroke:'#f59e0b','stroke-width':2.6,'stroke-linecap':'round'}));
-      svg.appendChild(g); return g;
+    var T='#0d9488', RED='#dc2626', GRN='#16a34a';
+    function L(s){ return '\u2066'+s+'\u2069'; }
+    function tx(x,y,t,size,fill,anchor){
+      var e=a2('text',{class:'a2n',x:x,y:y});
+      if(size) e.style.fontSize=size+'px';
+      if(fill) e.setAttribute('fill',fill);
+      e.textContent=t; svg.appendChild(e); return e;
     }
-    bulb(86,'#fef9c3'); bulb(214,'#fef9c3');
-    var t1=a2('text',{class:'a2n',x:86,y:146}); t1.textContent='فلورسنت ٢٠ وات'; svg.appendChild(t1);
-    var t2=a2('text',{class:'a2n',x:214,y:146}); t2.textContent='ليد ١٢ وات'; svg.appendChild(t2);
-    /* عمودين استهلاك */
-    var b1=a2('rect',{x:62,y:190,width:48,height:0,fill:'#fca5a5',stroke:'#dc2626','stroke-width':2});
-    b1.style.transition='height .45s, y .45s'; svg.appendChild(b1);
-    var b2=a2('rect',{x:190,y:190,width:48,height:0,fill:'#86efac',stroke:'#16a34a','stroke-width':2});
-    b2.style.transition='height .45s, y .45s'; svg.appendChild(b2);
-    var v1=a2('text',{class:'a2n',x:86,y:216}); v1.textContent=''; svg.appendChild(v1);
-    var v2=a2('text',{class:'a2n',x:214,y:216}); v2.textContent=''; svg.appendChild(v2);
+    /* الرأس: اسم كل لمبة وقدرتها */
+    var h1=tx(232,84,'فلورسنت ٢٠ وات','15px','#0f172a');
+    var h2=tx(92,84,'ليد ١٢ وات','15px','#0f172a');
+    /* صفوف: الاستهلاك والتكلفة */
+    var e1=tx(232,114,L('٧٫٢ ك.و.س'),'15px','#b91c1c');
+    var c1=tx(232,146,L('١١٫٢ جنيه'),'15px','#b91c1c');
+    var e2=tx(92,114,L('٤٫٣٢ ك.و.س'),'15px','#15803d');
+    var c2=tx(92,146,L('٦٫٧ جنيه'),'15px','#15803d');
+    /* عمودين أفقيين للمقارنة */
+    var b1=a2('rect',{x:300,y:168,width:0,height:15,rx:7,fill:'#fca5a5',stroke:RED,'stroke-width':2});
+    b1.style.transition='width .45s, x .45s'; svg.appendChild(b1);
+    var b2=a2('rect',{x:300,y:192,width:0,height:15,rx:7,fill:'#86efac',stroke:GRN,'stroke-width':2});
+    b2.style.transition='width .45s, x .45s'; svg.appendChild(b2);
     function chip(t){
       var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
-      var rc=a2('rect',{x:20,y:10,width:320,height:52,rx:14,fill:'#f0fdfa',stroke:'#0d9488','stroke-width':2});
+      var rc=a2('rect',{x:20,y:10,width:320,height:52,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
       g.appendChild(rc);
-      var tx=a2('text',{class:'a2n',x:180,y:43}); tx.textContent=t; g.appendChild(tx);
-      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+      var t2=a2('text',{class:'a2n',x:180,y:43}); t2.textContent=t; g.appendChild(t2);
+      g._r=rc; g._t=t2; svg.appendChild(g); return g;
     }
-    var c1=chip('الطاقة = القدرة × الزمن');
-    var c2=chip('١ كيلووات.ساعة = ٣٫٦ × ١٠⁶ جول');
-    var c3=chip('التكلفة = الطاقة × سعر الكيلووات.ساعة');
+    var ch1=chip('الطاقة = القدرة × الزمن');
+    var ch2=chip('١ كيلووات.ساعة = ٣٫٦ × ١٠⁶ جول');
+    var ch3=chip('التكلفة = الطاقة × سعر الكيلووات.ساعة');
+    var rows=[h1,h2,e1,c1,e2,c2];
     return function(n){
-      c1.setAttribute('opacity',n===0?1:0);
-      c2.setAttribute('opacity',n===1?1:0);
-      c3.setAttribute('opacity',n===2?1:0);
-      var h1=(n>=3)?34:(n===2?20:0), h2=(n>=4)?20:(n===2?12:0);
-      b1.setAttribute('height',h1); b1.setAttribute('y',190-h1);
-      b2.setAttribute('height',h2); b2.setAttribute('y',190-h2);
-      [c1,c2,c3].forEach(function(g){fitChip(g._r,g._t,18,16);});
-      v1.textContent=(n>=3)?'٧٫٢ ك.و.س':'';
-      v2.textContent=(n>=4)?'٤٫٣٢ ك.و.س':'';
+      ch1.setAttribute('opacity',n===0?1:0);
+      ch2.setAttribute('opacity',n===1?1:0);
+      ch3.setAttribute('opacity',n===2?1:0);
+      [ch1,ch2,ch3].forEach(function(g){fitChip(g._r,g._t,18,16);});
+      var show=n>=3;
+      rows.forEach(function(e){ e.setAttribute('opacity',show?1:0); });
+      var led=n>=4;
+      h2.setAttribute('opacity',led?1:0); e2.setAttribute('opacity',led?1:0);
+      c2.setAttribute('opacity',led?1:0);
+      var w1=show?100:0, w2=led?60:0;
+      b1.setAttribute('width',w1); b1.setAttribute('x',300-w1);
+      b2.setAttribute('width',w2); b2.setAttribute('x',300-w2);
     };
   }
 };
@@ -1715,7 +1723,7 @@ SC2.fuse = {
     {cap:'الفيوز بيدخل في الدائرة عشان يحميها من زيادة شدة التيار'},
     {cap:'لما نوصل أجهزة كتير على نفس المقبس، شدة التيار تزيد'},
     {cap:'سلك الفيوز رفيع، فبيدوب لما التيار يعدّي الحد المسموح'},
-    {cap:'وبكده يقطع الدائرة ويمنع الحرارة الزيادة والحرائق'},
+    {cap:'وبكده يقطع الدائرة ويمنع زيادة الحرارة والحرائق'},
     {cap:'عشان كده ممنوع نوصّل أجهزة قدرتها عالية على مقبس واحد (ص ٥٢، شكل ١٣)'}
   ],
   custom:function(svg){
