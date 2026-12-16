@@ -185,9 +185,10 @@ ul.pts li:last-child{margin-bottom:0}
 .scene2 .s2btns button.main{background:#0d9488;border-color:#0d9488;color:#fff}
 .scene2 .a2l{font-family:inherit;font-size:27px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central}
 .scene2 .a2e{font-family:inherit;font-size:22px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.scene2 .a2m{font-family:inherit;font-size:11px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central}
 .scene2 .a2n{font-family:inherit;font-size:16px;font-weight:800;fill:#0f172a;text-anchor:middle}
 .scene2 .a2b{font-family:inherit;font-size:14px;font-weight:800;text-anchor:middle}
-.scene2 .a2x{font-family:inherit;font-size:12px;font-weight:800;fill:#b45309;text-anchor:middle;dominant-baseline:central}
+.scene2 .a2x{font-family:inherit;font-size:10.5px;font-weight:800;fill:#b45309;text-anchor:middle;dominant-baseline:central}
 .scene2 .a2p{font-family:inherit;font-size:17px;font-weight:800;fill:#0d9488;text-anchor:middle}
 </style>
 </head>
@@ -756,7 +757,7 @@ SC2.redox = {
 
 /* ---------- مشهد نوع جديد: المجال المغناطيسي (خطوط مجال + إبرة) ---------- */
 SC2.field = {
-  title:'المجال المغناطيسي', vb:'0 0 360 356',
+  title:'المجال المغناطيسي', vb:'0 0 360 380',
   steps:[
     {cap:'المغناطيس عنده قطب شمالي وقطب جنوبي'},
     {cap:'حواليه مجال مغناطيسي'},
@@ -765,13 +766,13 @@ SC2.field = {
     {cap:'جوه المغناطيس المجال بيكمل من الجنوبي للشمالي', extra:'إضافة بره الكتاب'}
   ],
   custom:function(svg){
-    var LX=90, RX=270, TOP=120, H=56, AY=132;   /* المغناطيس والقمم */
-    svg.appendChild(a2('rect',{x:LX,y:TOP,width:90,height:H,rx:7,fill:'#dc2626'}));
-    svg.appendChild(a2('rect',{x:180,y:TOP,width:90,height:H,rx:7,fill:'#2563eb'}));
+    var LX=82, RX=278, TOP=120, H=56, AY=132;   /* المغناطيس والقمم */
+    svg.appendChild(a2('rect',{x:LX,y:TOP,width:98,height:H,rx:7,fill:'#dc2626'}));
+    svg.appendChild(a2('rect',{x:180,y:TOP,width:98,height:H,rx:7,fill:'#2563eb'}));
     /* اسم القطبين جوه المستطيلين، بعيد عن مكان اتصال خطوط المجال */
-    var t1=a2('text',{class:'a2m',x:135,y:150}); t1.textContent='شمالي'; svg.appendChild(t1);
-    var t2=a2('text',{class:'a2m',x:225,y:150}); t2.textContent='جنوبي'; svg.appendChild(t2);
-    var lb=a2('text',{class:'a2p',x:252,y:334,opacity:'0'});
+    var t1=a2('text',{class:'a2m',x:131,y:150}); t1.textContent='شمالي'; svg.appendChild(t1);
+    var t2=a2('text',{class:'a2m',x:229,y:150}); t2.textContent='جنوبي'; svg.appendChild(t2);
+    var lb=a2('text',{class:'a2p',x:252,y:344,opacity:'0'});
     lb.style.transition='opacity .4s'; lb.textContent='المجال المغناطيسي'; svg.appendChild(lb);
     var paths=[], heads=[], specs=[[1,-1],[2,-1],[1,1]];
     specs.forEach(function(sp,i){
@@ -802,15 +803,15 @@ SC2.field = {
     nl.style.transition='opacity .4s'; svg.appendChild(nl);
     /* السهم الداخلي (إضافة): من الجنوبي للشمالي، تحت الأسماء */
     var inG=a2('g',{opacity:'0'}); inG.style.transition='opacity .4s';
-    inG.appendChild(a2('line',{x1:262,y1:166,x2:104,y2:166,stroke:'#fde68a','stroke-width':4,'stroke-dasharray':'9 7','stroke-linecap':'round'}));
+    inG.appendChild(a2('line',{x1:268,y1:166,x2:96,y2:166,stroke:'#fde68a','stroke-width':4,'stroke-dasharray':'9 7','stroke-linecap':'round'}));
     var inHead=a2('polygon',{points:'0,-8 -13,0 0,8',fill:'#fde68a'});
-    inHead.setAttribute('transform','translate(104,166)');
+    inHead.setAttribute('transform','translate(96,166)');
     inG.appendChild(inHead);
     svg.appendChild(inG);
     /* شارة: إضافة بره الكتاب */
     var badge=a2('g',{opacity:'0'}); badge.style.transition='opacity .4s';
-    badge.appendChild(a2('rect',{x:18,y:322,width:126,height:24,rx:12,fill:'#fef3c7',stroke:'#f59e0b','stroke-width':1.5}));
-    var bt=a2('text',{class:'a2x',x:81,y:334}); bt.textContent='إضافة بره الكتاب';
+    badge.appendChild(a2('rect',{x:14,y:318,width:150,height:44,rx:22,fill:'#fef3c7',stroke:'#f59e0b','stroke-width':1.5}));
+    var bt=a2('text',{class:'a2x',x:89,y:340}); bt.textContent='إضافة بره الكتاب';
     badge.appendChild(bt); svg.appendChild(badge);
     return function(n){
       lb.setAttribute('opacity',n>=1?1:0);
