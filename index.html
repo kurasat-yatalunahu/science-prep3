@@ -171,6 +171,23 @@ ul.pts li:last-child{margin-bottom:0}
 .zoom .zhint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#cfe0db;font-size:12px;font-weight:700}
 .sec-h{font-weight:800;font-size:15.5px;margin:18px 0 6px;display:flex;align-items:center;gap:6px}
 .sec-h .n{flex:0 0 auto;width:20px;height:20px;border-radius:6px;color:#fff;font-size:11.5px;display:grid;place-items:center;font-weight:800}
+.scene2{margin:6px -32px 16px;background:linear-gradient(180deg,#f8fafc,#edf7f5);border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
+.scene2 .s2bar{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#0f766e;padding:9px 16px 2px}
+.scene2 .s2bar .live{width:8px;height:8px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 0 rgba(13,148,136,.5);animation:pulse 1.8s ease-out infinite}
+.scene2 .s2wrap svg{display:block;width:100%;height:auto}
+.scene2 .s2cap{min-height:64px;padding:8px 18px;font-size:18px;font-weight:800;line-height:1.45;text-align:center;color:#0d9488;display:flex;align-items:center;justify-content:center;gap:8px}
+.scene2 .s2cap .num{background:#0d9488;color:#fff;border-radius:999px;font-size:13px;padding:3px 10px;flex:0 0 auto}
+.scene2 .s2dots{display:flex;gap:8px;justify-content:center;padding:2px 0 10px;direction:ltr}
+.scene2 .s2dots i{width:9px;height:9px;border-radius:50%;background:#cbd5e1;display:block}
+.scene2 .s2dots i.on{background:#0d9488}
+.scene2 .s2btns{display:flex;gap:10px;padding:0 16px 14px}
+.scene2 .s2btns button{flex:1;font-family:inherit;font-size:15px;font-weight:800;padding:12px 8px;border-radius:13px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer}
+.scene2 .s2btns button.main{background:#0d9488;border-color:#0d9488;color:#fff}
+.scene2 .a2l{font-family:inherit;font-size:27px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.scene2 .a2e{font-family:inherit;font-size:22px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.scene2 .a2n{font-family:inherit;font-size:16px;font-weight:800;fill:#0f172a;text-anchor:middle}
+.scene2 .a2b{font-family:inherit;font-size:14px;font-weight:800;text-anchor:middle}
+.scene2 .a2p{font-family:inherit;font-size:17px;font-weight:800;fill:#0d9488;text-anchor:middle}
 </style>
 </head>
 <body>
@@ -617,6 +634,291 @@ FIGS.half_life=`<svg viewBox="0 0 340 200" role="img" aria-label="مبدأ عم�
 </g>
 <text x="326" y="32" font-size="10" fill="#5d6b67">كمية العنصر المشع المتبقية: كل عمر نصف تنقص للنصف</text>
 </svg>`;
+
+/* ===== محرّك المشاهد الجديدة (خطوات + كابشن متغيّر + تحكم) =====
+   كل مشهد: items (ذرات/إلكترون) + start (لقطة البداية) + steps
+   كل خطوة: cap (السطر) + pos (مكان كل عنصر) + old/new (روابط) + rings (دوائر) + prod (سطر تحت المشهد)
+*/
+var SC2 = {};
+
+/* ---------- الدرس ١-١: أنواع التفاعلات الكيميائية ---------- */
+SC2.exchange = {
+  title:'تبادل الشريك', vb:'0 0 360 300', prodY:292,
+  items:[
+    {id:'A',ch:'أ',label:'ذرة أ',color:'#0d9488',r:30},
+    {id:'B',ch:'ب',label:'ذرة ب',color:'#d97706',r:30},
+    {id:'C',ch:'ج',label:'ذرة ج',color:'#7c3aed',r:30},
+    {id:'D',ch:'د',label:'ذرة د',color:'#be123c',r:30}
+  ],
+  lbOld:'الرابطة القديمة', lbNew:'الرابطة الجديدة',
+  start:{A:[34,64],B:[326,64],C:[34,236],D:[326,236]},
+  steps:[
+    {cap:'الذرات قربت من بعض', pos:{A:[104,78],B:[224,78],C:[104,222],D:[224,222]},
+     old:[['A','B'],['C','D']], oldState:'solid'},
+    {cap:'الرابطة القديمة اتكسرت', pos:{A:[64,62],B:[264,62],C:[64,238],D:[264,238]},
+     old:[['A','B'],['C','D']], oldState:'faded'},
+    {cap:'كل ذرة خدت شريك جديد', pos:{A:[92,80],B:[92,220],C:[204,80],D:[204,220]}},
+    {cap:'تكوّنت مادتان جديدتان', pos:{A:[92,80],B:[92,220],C:[204,80],D:[204,220]},
+     new:[['A','C'],['B','D']], prod:'مادتان جديدتان'}
+  ]
+};
+
+SC2.union = {
+  title:'الاتحاد المباشر', vb:'0 0 360 240', prodY:226,
+  items:[
+    {id:'A',ch:'أ',label:'ذرة أ',color:'#0d9488',r:40},
+    {id:'B',ch:'ب',label:'ذرة ب',color:'#d97706',r:40}
+  ],
+  lbNew:'الرابطة الجديدة',
+  start:{A:[330,110],B:[30,110]},
+  steps:[
+    {cap:'الذرتان اقتربتا من بعض', pos:{A:[275,110],B:[85,110]}},
+    {cap:'الذرتان أصبحتا جانب بعض', pos:{A:[220,110],B:[140,110]}},
+    {cap:'تكوّنت الرابطة الجديدة', pos:{A:[229,110],B:[131,110]}, new:[['A','B']]},
+    {cap:'أصبحتا مادة جديدة واحدة', pos:{A:[229,110],B:[131,110]}, new:[['A','B']],
+     ringPair:['A','B'], prod:'مادة جديدة (أ ب)'}
+  ]
+};
+
+SC2.decomp = {
+  title:'الانحلال', vb:'0 0 360 240', prodY:226,
+  items:[
+    {id:'A',ch:'أ',label:'ذرة أ',color:'#0d9488',r:34},
+    {id:'B',ch:'ب',label:'ذرة ب',color:'#d97706',r:34}
+  ],
+  lbOld:'الرابطة القديمة',
+  start:{A:[146,110],B:[214,110]},
+  steps:[
+    {cap:'المركب اتقسم', pos:{A:[104,110],B:[256,110]}, old:[['A','B']], oldState:'faded'},
+    {cap:'الروابط اتكسرت', pos:{A:[64,110],B:[296,110]}},
+    {cap:'بقوا مادتين أو أكتر', pos:{A:[56,110],B:[304,110]}, rings:['A','B'], prod:'مادتين'}
+  ]
+};
+
+SC2.single = {
+  title:'الإحلال البسيط', vb:'0 0 360 260', prodY:246,
+  items:[
+    {id:'A',ch:'أ',label:'ذرة أ',color:'#0d9488',r:32},
+    {id:'B',ch:'ب',label:'ذرة ب',color:'#d97706',r:32},
+    {id:'C',ch:'ج',label:'ذرة ج',color:'#7c3aed',r:32}
+  ],
+  lbOld:'الرابطة بين ب و ج', lbNew:'الرابطة بين أ و ج',
+  start:{A:[40,140],B:[252,120],C:[322,120]},
+  steps:[
+    {cap:'ذرة أ قربت من المركب (ب ج)', pos:{A:[120,140],B:[240,120],C:[326,120]},
+     old:[['B','C']], oldState:'solid'},
+    {cap:'الرابطة بين ب و ج اتكسرت', pos:{A:[160,140],B:[240,120],C:[326,120]},
+     old:[['B','C']], oldState:'faded'},
+    {cap:'ذرة أ خدت مكان ب', pos:{A:[196,150],B:[120,60],C:[276,150]}, new:[['A','C']]},
+    {cap:'ذرة ب طلعت لوحدها', pos:{A:[196,150],B:[46,60],C:[276,150]}, new:[['A','C']],
+     rings:['B'], prod:'مادة جديدة + ذرة حرة'}
+  ]
+};
+
+SC2.double = {
+  title:'الإحلال المزدوج', vb:'0 0 360 300', prodY:292,
+  items:[
+    {id:'A',ch:'أ',label:'ذرة أ',color:'#0d9488',r:30},
+    {id:'B',ch:'ب',label:'ذرة ب',color:'#d97706',r:30},
+    {id:'C',ch:'ج',label:'ذرة ج',color:'#7c3aed',r:30},
+    {id:'D',ch:'د',label:'ذرة د',color:'#be123c',r:30}
+  ],
+  lbOld:'الرابطة القديمة', lbNew:'الرابطة الجديدة',
+  start:{A:[34,64],B:[326,64],C:[34,236],D:[326,236]},
+  steps:[
+    {cap:'الذرات قربت من بعض', pos:{A:[104,78],B:[224,78],C:[104,222],D:[224,222]},
+     old:[['A','B'],['C','D']], oldState:'solid'},
+    {cap:'الرابطة القديمة اتكسرت', pos:{A:[64,62],B:[264,62],C:[64,238],D:[264,238]},
+     old:[['A','B'],['C','D']], oldState:'faded'},
+    {cap:'كل ذرة خدت شريك جديد', pos:{A:[92,80],B:[92,220],C:[204,80],D:[204,220]}},
+    {cap:'تكوّن مركبين جديدين', pos:{A:[92,80],B:[92,220],C:[204,80],D:[204,220]},
+     new:[['A','C'],['B','D']], prod:'مركبين جديدين'}
+  ]
+};
+
+SC2.redox = {
+  title:'الأكسدة والاختزال', vb:'0 0 360 240', prodY:226,
+  items:[
+    {id:'A',ch:'أ',label:'ذرة أ',color:'#0d9488',r:36},
+    {id:'B',ch:'ب',label:'ذرة ب',color:'#d97706',r:36},
+    {id:'E',ch:'−',label:'إلكترون',color:'#be123c',r:16,small:true}
+  ],
+  start:{A:[84,120],B:[276,120],E:[160,120]},
+  steps:[
+    {cap:'الإلكترون على ذرة أ', pos:{A:[84,120],B:[276,120],E:[146,120]}},
+    {cap:'ذرة أ فقدت الإلكترون', pos:{A:[84,120],B:[276,120],E:[180,120]}},
+    {cap:'ذرة ب كسبت الإلكترون', pos:{A:[84,120],B:[276,120],E:[214,120]}},
+    {cap:'حصلت أكسدة واختزال في نفس اللحظة', pos:{A:[84,120],B:[276,120],E:[214,120]},
+     rings:['A','B'], prod:'أكسدة واختزال مع بعض'}
+  ]
+};
+
+/* ---------- بناء المشهد ---------- */
+var NS2='http://www.w3.org/2000/svg';
+var NUMS2=['١','٢','٣','٤','٥'];
+function a2(tag,at){var e=document.createElementNS(NS2,tag);for(var k in at)e.setAttribute(k,at[k]);return e;}
+
+function scene2Block(key){
+  return '<div class="scene2" data-s2="'+key+'">'+
+    '<div class="s2bar"><span class="live"></span>شوف الفكرة وهي بتحصل</div>'+
+    '<div class="s2wrap"></div>'+
+    '<div class="s2cap"><span class="num">١</span><span class="t">—</span></div>'+
+    '<div class="s2dots"></div>'+
+    '<div class="s2btns"><button class="main">إيقاف مؤقت</button><button>إعادة من الأول</button></div>'+
+  '</div>';
+}
+
+function scene2Init(box){
+  if(box.getAttribute('data-ready'))return;
+  var key=box.getAttribute('data-s2'), c=SC2[key];
+  if(!c)return;
+  box.setAttribute('data-ready','1');
+  var wrap=box.querySelector('.s2wrap');
+  var svg=a2('svg',{viewBox:c.vb,preserveAspectRatio:'xMidYMid meet',role:'img','aria-label':'مشهد متحرك بخطوات'});
+  wrap.appendChild(svg);
+  var R={},G={},LBL={},cur={},i;
+
+  /* دوائر متقطعة (لحد عنصرين) */
+  var rings=[];
+  for(i=0;i<2;i++){
+    var rg=a2('g',{opacity:'0'});
+    rg.appendChild(a2('ellipse',{cx:0,cy:0,rx:0,ry:0,fill:'none',stroke:'#0d9488','stroke-opacity':'.35','stroke-width':6,'stroke-dasharray':'10 8'}));
+    svg.appendChild(rg); rings.push(rg);
+  }
+  /* روابط قديمة وجديدة (لحد رابطتين لكل نوع) */
+  function mkBond(color,w){
+    var g=a2('g',{opacity:'0'});
+    g.appendChild(a2('line',{stroke:color,'stroke-width':w,'stroke-linecap':'round'}));
+    svg.appendChild(g); return g;
+  }
+  var bOld=[mkBond('#94a3b8',10),mkBond('#94a3b8',10)];
+  var bNew=[mkBond('#0d9488',12),mkBond('#0d9488',12)];
+  /* سطر الروابط وسطر النواتج */
+  function mkLabel(cls,color){var g=a2('g',{opacity:'0'});var t=a2('text',{class:cls,fill:color});g.appendChild(t);svg.appendChild(g);return g;}
+  var gLbOld=mkLabel('a2b','#475569'), gLbNew=mkLabel('a2b','#0d9488'), gProd=mkLabel('a2p','#0d9488');
+
+  /* العناصر */
+  c.items.forEach(function(it){
+    var g=a2('g',{});
+    g.appendChild(a2('circle',{r:it.r,fill:it.color}));
+    var ch=a2('text',{class:it.small?'a2e':'a2l',y:0}); ch.textContent=it.ch; g.appendChild(ch);
+    var nm=a2('text',{class:'a2n',y:it.small?-(it.r+13):(it.r+18)}); nm.textContent=it.label; g.appendChild(nm);
+    svg.appendChild(g); G[it.id]=g; R[it.id]=it.r;
+  });
+
+  function place(p){
+    for(var id in p){
+      if(!G[id])continue;
+      cur[id]=p[id].slice();
+      G[id].setAttribute('transform','translate('+p[id][0]+','+p[id][1]+')');
+    }
+  }
+  function bondTo(g,p1,p2,r1,r2,dash){
+    var l=g.firstChild, dx=p2[0]-p1[0], dy=p2[1]-p1[1], d=Math.sqrt(dx*dx+dy*dy)||1;
+    l.setAttribute('x1',p1[0]+dx/d*r1); l.setAttribute('y1',p1[1]+dy/d*r1);
+    l.setAttribute('x2',p2[0]-dx/d*r2); l.setAttribute('y2',p2[1]-dy/d*r2);
+    l.setAttribute('stroke-dasharray',dash||'none');
+  }
+  function midOf(b){ return [(cur[b[0]][0]+cur[b[1]][0])/2,(cur[b[0]][1]+cur[b[1]][1])/2]; }
+  function setLabel(g,text,x,y,op){
+    g.setAttribute('opacity',op);
+    g.firstChild.textContent=text;
+    g.setAttribute('transform','translate('+x+','+y+')');
+  }
+  function draw(){
+    var s=c.steps[st]||c.steps[0];
+    var oldL=s.old||[], newL=s.new||[], k;
+    for(k=0;k<2;k++){
+      var b=oldL[k];
+      if(!b||!cur[b[0]]||!cur[b[1]]){bOld[k].setAttribute('opacity',0);continue;}
+      bOld[k].setAttribute('opacity',s.oldState==='faded'?0.22:1);
+      bondTo(bOld[k],cur[b[0]],cur[b[1]],R[b[0]],R[b[1]],s.oldState==='faded'?'14 14':'none');
+    }
+    for(k=0;k<2;k++){
+      var n=newL[k];
+      if(!n||!cur[n[0]]||!cur[n[1]]){bNew[k].setAttribute('opacity',0);continue;}
+      bNew[k].setAttribute('opacity',1);
+      bondTo(bNew[k],cur[n[0]],cur[n[1]],R[n[0]],R[n[1]],'none');
+    }
+    if(oldL[0]&&c.lbOld){var m=midOf(oldL[0]);setLabel(gLbOld,c.lbOld,m[0],Math.min(cur[oldL[0][0]][1],cur[oldL[0][1]][1])-R[oldL[0][0]]-14,s.oldState==='faded'?0.3:1);}
+    else gLbOld.setAttribute('opacity',0);
+    if(newL[0]&&c.lbNew){var m2=midOf(newL[0]);setLabel(gLbNew,c.lbNew,m2[0],Math.min(cur[newL[0][0]][1],cur[newL[0][1]][1])-R[newL[0][0]]-(s.ringPair?36:14),1);}
+    else gLbNew.setAttribute('opacity',0);
+    /* الدوائر */
+    rings[0].setAttribute('opacity',0); rings[1].setAttribute('opacity',0);
+    if(s.ringPair&&cur[s.ringPair[0]]&&cur[s.ringPair[1]]){
+      var a=s.ringPair[0], b=s.ringPair[1];
+      var mx=(cur[a][0]+cur[b][0])/2, my=(cur[a][1]+cur[b][1])/2;
+      var half=Math.abs(cur[a][0]-cur[b][0])/2;
+      rings[0].setAttribute('opacity',1);
+      rings[0].setAttribute('transform','translate('+mx+','+my+')');
+      rings[0].firstChild.setAttribute('rx',half+R[a]+16);
+      rings[0].firstChild.setAttribute('ry',R[a]+16);
+    } else {
+      for(k=0;k<rings.length;k++){
+        var id=(s.rings||[])[k];
+        if(!id||!cur[id])continue;
+        rings[k].setAttribute('opacity',1);
+        rings[k].setAttribute('transform','translate('+cur[id][0]+','+cur[id][1]+')');
+        rings[k].firstChild.setAttribute('rx',R[id]+16);
+        rings[k].firstChild.setAttribute('ry',R[id]+16);
+      }
+    }
+    /* سطر النواتج */
+    if(s.prod){ gProd.setAttribute('opacity',1); gProd.firstChild.textContent=s.prod; gProd.setAttribute('transform','translate(180,'+c.prodY+')'); }
+    else gProd.setAttribute('opacity',0);
+    /* الكابشن والنقط */
+    box.querySelector('.s2cap .t').textContent=s.cap;
+    box.querySelector('.s2cap .num').textContent=NUMS2[st];
+    var dt=box.querySelectorAll('.s2dots i');
+    for(k=0;k<dt.length;k++)dt[k].className=(k===st?'on':'');
+  }
+
+  /* نقط التقدم */
+  var dotsBox=box.querySelector('.s2dots');
+  for(i=0;i<c.steps.length;i++){var d=document.createElement('i');if(i===0)d.className='on';dotsBox.appendChild(d);}
+
+  var st=0, playing=true, timer=null, intro=null;
+  function tween(to,ms,cb){
+    var from={},id,t0=performance.now();
+    for(id in to)from[id]=(cur[id]||to[id]).slice();
+    function frame(t){
+      var k=Math.min(1,(t-t0)/ms), e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2, p={};
+      for(id in to)p[id]=[from[id][0]+(to[id][0]-from[id][0])*e, from[id][1]+(to[id][1]-from[id][1])*e];
+      place(p); draw();
+      if(k<1)requestAnimationFrame(frame); else if(cb)cb();
+    }
+    requestAnimationFrame(frame);
+  }
+  function go(n,instant){
+    st=n;
+    if(instant){ place(c.steps[n].pos); draw(); }
+    else tween(c.steps[n].pos,1100);
+  }
+  function startTimer(){
+    if(timer)clearInterval(timer);
+    timer=setInterval(function(){
+      if(!document.body.contains(box)){clearInterval(timer);return;}
+      if(!playing)return;
+      go((st+1)%c.steps.length);
+    },2800);
+  }
+  /* البداية: العناصر متباعدة ثم تتحرك للخطوة الأولى */
+  place(c.start); draw();
+  box.querySelector('.s2cap .t').textContent=c.steps[0].cap;
+  intro=setTimeout(function(){ go(0); },800);
+  startTimer();
+  var btns=box.querySelectorAll('.s2btns button');
+  btns[0].onclick=function(){ playing=!playing; this.textContent=playing?'إيقاف مؤقت':'تشغيل'; };
+  btns[1].onclick=function(){ playing=true; btns[0].textContent='إيقاف مؤقت'; go(0); };
+  box.__go=function(n){playing=false;btns[0].textContent='تشغيل';go(n);};
+  box.setAttribute('data-live','1');
+}
+
+function scene2Start(){
+  var all=document.querySelectorAll('.scene2');
+  for(var i=0;i<all.length;i++)scene2Init(all[i]);
+}
 
 /* مشاهد متحركة (SVG + CSS) — بتشتغل أوفلاين بدون أي فيديو خارجي */
 var ANIM = {};
@@ -2101,18 +2403,18 @@ function renderLesson(id){
   if(l.intro)h+='<div class="lead">'+esc(l.intro)+'</div>';
 
   h+='<div class="card"><h3><span class="dot" style="background:'+u.color+'"></span>الشرح</h3>';
-  if(l.anim&&ANIM[l.anim])h+=animBlock(l.anim);
+  if(l.anim&&(ANIM[l.anim]||SC2[l.anim]))h+=animBlock(l.anim);
   l.sections.forEach(function(s,si){
     h+='<div class="sec-h" style="color:'+u.color+'"><span class="n" style="background:'+u.color+'">'+(si+1)+'</span><span>'+esc(s.h)+'</span></div>';
     (s.p||[]).forEach(function(it){
       if(typeof it==='string'){h+='<p>'+fmt(it)+'</p>';return}
       if(it.fig)h+=photosHTML([{k:it.fig,cap:it.cap}]);
       else if(it.group)h+=photosHTML(it.group);
-      else if(it.scene&&ANIM[it.scene])h+=animBlock(it.scene);
+      else if(it.scene&&(ANIM[it.scene]||SC2[it.scene]))h+=animBlock(it.scene);
     });
     if(s.photo)h+=photosHTML([s.photo]);
     if(s.photos&&s.photos.length)h+=photosHTML(s.photos);
-    if(s.anim&&ANIM[s.anim])h+=animBlock(s.anim);
+    if(s.anim&&(ANIM[s.anim]||SC2[s.anim]))h+=animBlock(s.anim);
     if(s.sim)h+='<div class="sim"><b>تشبيه بسيط</b><span>'+fmt(s.sim)+'</span></div>';
     if(s.ex)h+='<div class="ex"><b>مثال من حياتك</b><span>'+fmt(s.ex)+'</span></div>';
     if(s.care)h+='<div class="care"><b>خد بالك</b><span>'+fmt(s.care)+'</span></div>';
@@ -2153,6 +2455,7 @@ function photosHTML(list){
 }
 
 function animBlock(key){
+  if(typeof SC2!=='undefined'&&SC2[key])return scene2Block(key);
   var a=ANIM[key];if(!a)return '';
   return '<div class="scene" data-anim="'+esc(key)+'">'+
     '<div class="scbar"><span class="live"></span>شوف الفكرة وهي بتحصل</div>'+
@@ -2162,6 +2465,7 @@ function animBlock(key){
 }
 
 function startScenes(){
+  if(typeof scene2Start==='function')scene2Start();
   var sc=document.querySelectorAll('.scene');
   if(!sc.length)return;
   if(!('IntersectionObserver' in window)){
