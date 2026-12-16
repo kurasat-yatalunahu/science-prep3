@@ -1498,7 +1498,12 @@ function fitChip(rect,tx,padX,padY){
   if(!rect||!tx) return;
   var b; try{ b=tx.getBBox(); }catch(e){ return; }
   if(!b||!b.width) return;
-  padX=padX||16; padY=padY||10;
+  padX=padX||18; padY=padY||14;
+  var avail=340, guard=0;
+  var fs=parseFloat((tx.style&&tx.style.fontSize)||getComputedStyle(tx).fontSize)||16;
+  while(b.width+padX*2>avail && fs>11 && guard<14){
+    fs-=1; tx.style.fontSize=fs+'px'; b=tx.getBBox(); guard++;
+  }
   var x=Math.max(10,b.x-padX), y=Math.max(10,b.y-padY);
   var w=Math.min(350-x,b.width+padX*2), h=Math.min(240-y,b.height+padY*2);
   rect.setAttribute('x',x); rect.setAttribute('y',y);
@@ -1825,6 +1830,325 @@ SC2.nums = {
       var hi=(n===1);
       vT.setAttribute('fill',hi?'#2563eb':'#0f172a');
       iT.setAttribute('fill',hi?'#2563eb':'#0f172a');
+    };
+  }
+};
+
+SC2.ftri = {
+  title:'مثلث الاحتراق', vb:'0 0 360 250',
+  steps:[
+    {cap:'الاحتراق محتاج تلات حاجات: وقود، وأكسجين، وحرارة (ص ١٦)'},
+    {cap:'لما التلاتة يكتملوا مع بعض، النار بتولّع'},
+    {cap:'ولو شيلنا ضلع واحد، الاحتراق بيقف — وده أساس مكافحة الحرائق'},
+    {cap:'عشان كده بنغطّي الحريق ببطانية أو رغوة: بنمنع الأكسجين'},
+    {cap:'ونفس الفكرة في علامة «مواد ملتهبة» على الخزانات (ص ١٦)'}
+  ],
+  custom:function(svg){
+    var T='#0d9488', RED='#dc2626';
+    var L=a2('line',{x1:180,y1:84,x2:104,y2:196,stroke:T,'stroke-width':4,'stroke-linecap':'round'});
+    var R=a2('line',{x1:180,y1:84,x2:256,y2:196,stroke:T,'stroke-width':4,'stroke-linecap':'round'});
+    var B=a2('line',{x1:104,y1:196,x2:256,y2:196,stroke:T,'stroke-width':4,'stroke-linecap':'round'});
+    [L,R,B].forEach(function(l){svg.appendChild(l);});
+    var tH=a2('text',{class:'a2n',x:230,y:96}); tH.style.fontSize='15px'; tH.textContent='حرارة'; svg.appendChild(tH);
+    var tF=a2('text',{class:'a2n',x:74,y:216}); tF.textContent='وقود'; svg.appendChild(tF);
+    var tO=a2('text',{class:'a2n',x:288,y:216}); tO.textContent='أكسجين'; svg.appendChild(tO);
+    var fl=a2('g',{opacity:'0'}); fl.style.transition='opacity .35s';
+    fl.appendChild(a2('path',{d:'M180 122 C190 140 198 150 192 164 C188 174 172 174 168 164 C162 150 170 140 180 122 Z',fill:'#f59e0b',stroke:'#b45309','stroke-width':2}));
+    fl.appendChild(a2('path',{d:'M180 140 C185 150 188 156 185 163 C182 169 176 169 174 163 C171 156 176 150 180 140 Z',fill:'#fde68a'}));
+    svg.appendChild(fl);
+    var warn=a2('g',{opacity:'0'}); warn.style.transition='opacity .35s';
+    warn.appendChild(a2('polygon',{points:'298,112 338,112 318,148',fill:'#fef3c7',stroke:'#b45309','stroke-width':2.5,'stroke-linejoin':'round'}));
+    var wt=a2('text',{class:'a2n',x:318,y:140}); wt.style.fontSize='15px'; wt.textContent='!'; warn.appendChild(wt);
+    svg.appendChild(warn);
+    function chip(t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:42}); tx.style.fontSize='14px'; tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip('وقود + أكسجين + حرارة');
+    var c2=chip('التلاتة مع بعض ← نار');
+    var c3=chip('شيل ضلع ← الاحتراق يقف');
+    var c4=chip('بطانية أو رغوة = منع الأكسجين');
+    var c5=chip('خزان عليه علامة مواد ملتهبة');
+    return function(n){
+      var broke=(n===2);
+      B.setAttribute('stroke',broke?RED:T);
+      B.setAttribute('stroke-dasharray',broke?'10 8':'');
+      fl.setAttribute('opacity',(n===0||n===1||n===3)?1:0);
+      warn.setAttribute('opacity',n>=4?1:0);
+      [c1,c2,c3,c4,c5].forEach(function(g,k){g.setAttribute('opacity',n===k?1:0);});
+      [c1,c2,c3,c4,c5].forEach(function(g){fitChip(g._r,g._t,20,20);});
+    };
+  }
+};
+
+SC2.fign = {
+  title:'إشعال عود الثقاب', vb:'0 0 360 250',
+  steps:[
+    {cap:'عند إشعال عود الثقاب، الحرارة الناتجة عن الاحتكاك بتبدأ التفاعل (ص ١٧)'},
+    {cap:'والاحتراق تفاعل كيميائي بين مادة والأكسجين اللي في الهوا (ص ١٧)'},
+    {cap:'وبينتج عنه حرارة أو ضوء أو الاتنين مع بعض'},
+    {cap:'والمواد الجديدة اللي بتنتج بتختلف حسب نوع المادة المحترقة'},
+    {cap:'الماغنسيوم بيحترق بضوء أبيض ساطع ومسحوق أبيض (ص ١٧)'}
+  ],
+  custom:function(svg){
+    var T='#0d9488', W='#475569';
+    svg.appendChild(a2('line',{x1:150,y1:206,x2:206,y2:150,stroke:'#c2a173','stroke-width':9,'stroke-linecap':'round'}));
+    svg.appendChild(a2('ellipse',{cx:208,cy:148,rx:9,ry:12,fill:'#7f1d1d'}));
+    var fl=a2('g',{opacity:'0'}); fl.style.transition='opacity .35s';
+    fl.appendChild(a2('path',{d:'M208 96 C222 118 228 128 220 140 C214 150 200 150 194 140 C186 128 196 118 208 96 Z',fill:'#f59e0b',stroke:'#b45309','stroke-width':2}));
+    fl.appendChild(a2('path',{d:'M208 116 C214 128 216 134 212 140 C209 145 204 145 202 140 C198 134 202 128 208 116 Z',fill:'#fde68a'}));
+    svg.appendChild(fl);
+    var glow=a2('circle',{cx:208,cy:126,r:30,fill:'#ffffff',opacity:'0'});
+    glow.style.transition='opacity .35s'; svg.appendChild(glow);
+    var rub=a2('g',{opacity:'0'}); rub.style.transition='opacity .35s';
+    rub.appendChild(a2('path',{d:'M112 214 l30 -6',stroke:T,'stroke-width':3,'stroke-linecap':'round',fill:'none'}));
+    rub.appendChild(a2('path',{d:'M142 208 l-9 -4 l1 9 z',fill:T}));
+    var rt=a2('text',{class:'a2n',x:104,y:228}); rt.style.fontSize='13px'; rt.textContent='احتكاك'; rub.appendChild(rt);
+    svg.appendChild(rub);
+    function chip(t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:42}); tx.style.fontSize='14px'; tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip('الاحتكاك ← حرارة تبدأ التفاعل');
+    var c2=chip('مادة + أكسجين ← احتراق');
+    var c3=chip('الناتج: حرارة و/أو ضوء');
+    var c4=chip('مواد جديدة حسب المادة');
+    var c5=chip('ماغنسيوم: ضوء أبيض + مسحوق أبيض');
+    return function(n){
+      fl.setAttribute('opacity',n>=1?1:0);
+      glow.setAttribute('opacity',n>=4?'0.75':'0');
+      rub.setAttribute('opacity',n===0?1:0);
+      [c1,c2,c3,c4,c5].forEach(function(g,k){g.setAttribute('opacity',n===k?1:0);});
+      [c1,c2,c3,c4,c5].forEach(function(g){fitChip(g._r,g._t,20,20);});
+    };
+  }
+};
+
+SC2.fflame = {
+  title:'لون اللهب', vb:'0 0 360 250',
+  steps:[
+    {cap:'لون اللهب بيدل على نوع الاحتراق (ص ١٨)'},
+    {cap:'لهب أزرق: أكسجين كافي ← احتراق تام'},
+    {cap:'لهب أصفر: أكسجين ناقص ← احتراق غير تام (ص ١٩)'},
+    {cap:'وفي غير التام بيتكوّن كربون أسود (سناج) (ص ٢٠)'},
+    {cap:'وبيتكوّن كمان أول أكسيد الكربون، وده غاز سام (ص ٢١)'}
+  ],
+  custom:function(svg){
+    var T='#0d9488', W='#475569';
+    function burner(cx){
+      svg.appendChild(a2('rect',{x:cx-7,y:186,width:14,height:34,rx:4,fill:'#94a3b8',stroke:W,'stroke-width':2}));
+      svg.appendChild(a2('rect',{x:cx-22,y:216,width:44,height:8,rx:3,fill:'#64748b'}));
+    }
+    burner(104); burner(256);
+    var blue=a2('g',{opacity:'0'}); blue.style.transition='opacity .35s';
+    blue.appendChild(a2('path',{d:'M104 108 C118 132 124 146 116 160 C110 172 98 172 92 160 C84 146 90 132 104 108 Z',fill:'#60a5fa',stroke:'#1d4ed8','stroke-width':2}));
+    blue.appendChild(a2('path',{d:'M104 130 C110 144 112 152 108 159 C105 165 101 165 99 159 C95 152 99 144 104 130 Z',fill:'#dbeafe'}));
+    svg.appendChild(blue);
+    var yel=a2('g',{opacity:'0'}); yel.style.transition='opacity .35s';
+    yel.appendChild(a2('path',{d:'M256 100 C272 126 278 142 270 158 C264 172 248 172 242 158 C234 142 240 126 256 100 Z',fill:'#fbbf24',stroke:'#b45309','stroke-width':2}));
+    yel.appendChild(a2('path',{d:'M256 124 C262 138 264 148 260 156 C257 163 253 163 251 156 C247 148 251 138 256 124 Z',fill:'#fef3c7'}));
+    svg.appendChild(yel);
+    var soot=[];
+    [[238,100],[278,104],[246,94],[270,92],[234,116]].forEach(function(c){
+      var d=a2('circle',{cx:c[0],cy:c[1],r:3.2,fill:'#1f2937',opacity:'0'});
+      d.style.transition='opacity .3s'; svg.appendChild(d); soot.push(d);
+    });
+    function chip(t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:42}); tx.style.fontSize='14px'; tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip('لون اللهب = نوع الاحتراق');
+    var c2=chip('أزرق ← تام');
+    var c3=chip('أصفر ← غير تام');
+    var c4=chip('كربون أسود (سناج)');
+    var c5=chip('+ أول أكسيد الكربون (سام)');
+    return function(n){
+      blue.setAttribute('opacity',n>=1?1:0);
+      yel.setAttribute('opacity',n>=2?1:0);
+      soot.forEach(function(d){d.setAttribute('opacity',n>=3?1:0);});
+      [c1,c2,c3,c4,c5].forEach(function(g,k){g.setAttribute('opacity',n===k?1:0);});
+      [c1,c2,c3,c4,c5].forEach(function(g){fitChip(g._r,g._t,20,20);});
+    };
+  }
+};
+
+SC2.fmeth = {
+  title:'الميثان: تام وغير تام', vb:'0 0 360 250',
+  steps:[
+    {cap:'الغاز الطبيعي أساسه الميثان CH₄ (ص ١٩)'},
+    {cap:'احتراق تام: أكسجين وفير ← ثاني أكسيد كربون وبخار ماء'},
+    {cap:'غير تام بأكسجين ناقص ← أول أكسيد كربون'},
+    {cap:'ولو الأكسجين أقل، ينتج كربون (سناج) (ص ١٩)'},
+    {cap:'والاحتراق غير التام بيطلق طاقة أقل من التام (ص ١٩)'}
+  ],
+  custom:function(svg){
+    var T='#0d9488', W='#475569';
+    svg.appendChild(a2('rect',{x:96,y:70,width:168,height:86,rx:10,fill:'#f8fafc',stroke:'#94a3b8','stroke-width':2}));
+    var head=a2('text',{class:'a2n',x:180,y:104}); head.style.fontSize='15px'; head.textContent='الميثان'; svg.appendChild(head);
+    var chem=a2('text',{class:'a2n',x:180,y:132}); chem.style.fontSize='15px'; chem.style.direction='ltr'; chem.textContent='CH₄'; svg.appendChild(chem);
+    var eq=a2('text',{class:'a2n',x:180,y:176}); eq.style.fontSize='16px'; eq.style.direction='ltr'; svg.appendChild(eq);
+    var tag=a2('text',{class:'a2n',x:180,y:206}); tag.style.fontSize='14px'; svg.appendChild(tag);
+    function chip(t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:42}); tx.style.fontSize='14px'; tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip('الميثان هو أساس الغاز الطبيعي');
+    var c2=chip('تام: ثاني أكسيد كربون + بخار ماء');
+    var c3=chip('غير تام: أول أكسيد كربون');
+    var c4=chip('غير تام أكتر: كربون (سناج)');
+    var c5=chip('غير التام ← طاقة أقل');
+    return function(n){
+      var E=['','CH₄ + 2O₂ → CO₂ + 2H₂O','2CH₄ + 3O₂ → 2CO + 4H₂O','CH₄ + O₂ → C + 2H₂O',''];
+      var G=['','احتراق تام (ص ١٩)','احتراق غير تام (ص ١٩)','احتراق غير تام (ص ١٩)','الطاقة'];
+      eq.textContent=E[n]; tag.textContent=G[n];
+      [c1,c2,c3,c4,c5].forEach(function(g,k){g.setAttribute('opacity',n===k?1:0);});
+      [c1,c2,c3,c4,c5].forEach(function(g){fitChip(g._r,g._t,20,20);});
+    };
+  }
+};
+
+SC2.fcloud = {
+  title:'السحابة السوداء', vb:'0 0 360 250',
+  steps:[
+    {cap:'حرق قش الأرز في أكوام متكدسة = أكسجين قليل (ص ٢٢)'},
+    {cap:'فالاحتراق بيبقى غير تام: أول وثاني أكسيد كربون'},
+    {cap:'والدخان الأسود بيكوّن السحابة السوداء'},
+    {cap:'والسحابة دي بتقلل مدى الرؤية (ص ٢٢)'},
+    {cap:'وعوادم السيارات فيها أول أكسيد كربون برضه (ص ٢٢)'}
+  ],
+  custom:function(svg){
+    var T='#0d9488', W='#475569';
+    svg.appendChild(a2('line',{x1:28,y1:206,x2:332,y2:206,stroke:'#94a3b8','stroke-width':3,'stroke-linecap':'round'}));
+    /* كومة قش */
+    svg.appendChild(a2('rect',{x:54,y:178,width:52,height:28,rx:4,fill:'#fcd34d',stroke:'#b45309','stroke-width':2}));
+    svg.appendChild(a2('rect',{x:66,y:156,width:44,height:22,rx:4,fill:'#fde68a',stroke:'#b45309','stroke-width':2}));
+    var straw=a2('text',{class:'a2n',x:80,y:228}); straw.style.fontSize='13px'; straw.textContent='قش متكدس'; svg.appendChild(straw);
+    /* دخان */
+    var smoke=[];
+    [[96,142,16],[108,122,18],[126,104,17],[148,90,15],[168,78,13]].forEach(function(c){
+      var d=a2('circle',{cx:c[0],cy:c[1],r:c[2],fill:'#334155',opacity:'0'});
+      d.style.transition='opacity .35s'; svg.appendChild(d); smoke.push(d);
+    });
+    /* شجرة + مدى الرؤية */
+    svg.appendChild(a2('rect',{x:300,y:184,width:5,height:22,fill:'#78350f'}));
+    svg.appendChild(a2('polygon',{points:'302,150 288,186 316,186',fill:'#22c55e',stroke:'#15803d','stroke-width':1.5}));
+    var vis=a2('g',{});
+    var bar=a2('line',{x1:170,y1:196,x2:284,y2:196,stroke:T,'stroke-width':2,'stroke-dasharray':'6 5'});
+    vis.appendChild(bar);
+    var vt=a2('text',{class:'a2n',x:227,y:188}); vt.style.fontSize='12px'; vt.textContent='مدى الرؤية'; vis.appendChild(vt);
+    svg.appendChild(vis);
+    /* سيارة */
+    var car=a2('g',{opacity:'0'}); car.style.transition='opacity .35s';
+    car.appendChild(a2('rect',{x:44,y:206,width:46,height:16,rx:4,fill:'#60a5fa',stroke:'#1d4ed8','stroke-width':2}));
+    car.appendChild(a2('circle',{cx:56,cy:224,r:6,fill:'#1f2937'}));
+    car.appendChild(a2('circle',{cx:80,cy:224,r:6,fill:'#1f2937'}));
+    svg.appendChild(car);
+    function chip(t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:42}); tx.style.fontSize='14px'; tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip('قش متكدس ← أكسجين قليل');
+    var c2=chip('أول وثاني أكسيد كربون');
+    var c3=chip('السحابة السوداء');
+    var c4=chip('مدى الرؤية بيقل');
+    var c5=chip('عوادم السيارات كذلك (ص ٢٢)');
+    return function(n){
+      smoke.forEach(function(d,k){d.setAttribute('opacity',n>=2?1:(n===1&&k<2?1:0));});
+      car.setAttribute('opacity',n>=4?1:0);
+      straw.setAttribute('opacity',n>=4?0:1);
+      var short=(n>=3);
+      bar.setAttribute('x1',short?232:170);
+      vt.setAttribute('opacity',n>=3?1:0);
+      [c1,c2,c3,c4,c5].forEach(function(g,k){g.setAttribute('opacity',n===k?1:0);});
+      [c1,c2,c3,c4,c5].forEach(function(g){fitChip(g._r,g._t,20,20);});
+    };
+  }
+};
+
+SC2.fscrub = {
+  title:'تقليل التلوث', vb:'0 0 360 250',
+  steps:[
+    {cap:'الاحتراق في الصناعة مصدر أساسي للطاقة (ص ٢٣)'},
+    {cap:'وممكن نقلّل تلوثه باستخدام الغاز الطبيعي'},
+    {cap:'أو بوحدات الغسيل القلوي، وفيه بتحصل تفاعلات تعادل'},
+    {cap:'فتترسب أملاح آمنة في الوحدة (ص ٢٣)'},
+    {cap:'وفي العربيات المحول الحفزي بيحوّل الغازات الضارة (ص ٢٢)'}
+  ],
+  custom:function(svg){
+    var T='#0d9488', W='#475569';
+    /* مدخنة */
+    svg.appendChild(a2('rect',{x:44,y:96,width:26,height:104,fill:'#cbd5e1',stroke:W,'stroke-width':2}));
+    svg.appendChild(a2('rect',{x:36,y:88,width:42,height:10,rx:3,fill:'#94a3b8',stroke:W,'stroke-width':2}));
+    var dirt=[];
+    [[57,74,12],[70,58,10],[46,60,9]].forEach(function(c){
+      var d=a2('circle',{cx:c[0],cy:c[1],r:c[2],fill:'#334155',opacity:'0'});
+      d.style.transition='opacity .35s'; svg.appendChild(d); dirt.push(d);
+    });
+    /* أنبوب للوحدة */
+    svg.appendChild(a2('line',{x1:70,y1:150,x2:150,y2:150,stroke:W,'stroke-width':5,'stroke-linecap':'round'}));
+    /* الوحدة */
+    svg.appendChild(a2('rect',{x:150,y:118,width:80,height:82,rx:8,fill:'#e0f2fe',stroke:'#0284c7','stroke-width':2.5}));
+    svg.appendChild(a2('rect',{x:150,y:168,width:80,height:32,rx:6,fill:'#bae6fd',stroke:'#0284c7','stroke-width':1.5}));
+    var lbl=a2('text',{class:'a2n',x:190,y:228}); lbl.style.fontSize='13px'; lbl.textContent='وحدة غسيل قلوي'; svg.appendChild(lbl);
+    var bub=[];
+    [[168,158,5],[186,150,4],[204,156,5],[176,140,4],[196,136,5]].forEach(function(c){
+      var b=a2('circle',{cx:c[0],cy:c[1],r:c[2],fill:'#ffffff',stroke:'#38bdf8','stroke-width':1.5,opacity:'0'});
+      b.style.transition='opacity .3s'; svg.appendChild(b); bub.push(b);
+    });
+    var salts=[];
+    [[162,190,6],[178,192,5],[194,190,6],[210,192,5]].forEach(function(c){
+      var d=a2('circle',{cx:c[0],cy:c[1],r:c[2],fill:'#94a3b8',opacity:'0'});
+      d.style.transition='opacity .3s'; svg.appendChild(d); salts.push(d);
+    });
+    /* مخرج نضيف */
+    var clean=a2('g',{opacity:'0'}); clean.style.transition='opacity .35s';
+    clean.appendChild(a2('line',{x1:230,y1:150,x2:300,y2:150,stroke:T,'stroke-width':5,'stroke-linecap':'round'}));
+    clean.appendChild(a2('polygon',{points:'300,142 314,150 300,158',fill:T}));
+    svg.appendChild(clean);
+    var cl=a2('text',{class:'a2n',x:280,y:132}); cl.style.fontSize='12px'; cl.textContent='غاز أنظف'; svg.appendChild(cl);
+    /* سيارة صغيرة */
+    var car=a2('g',{opacity:'0'}); car.style.transition='opacity .35s';
+    car.appendChild(a2('rect',{x:52,y:206,width:52,height:16,rx:4,fill:'#60a5fa',stroke:'#1d4ed8','stroke-width':2}));
+    car.appendChild(a2('circle',{cx:66,cy:224,r:6,fill:'#1f2937'}));
+    car.appendChild(a2('circle',{cx:92,cy:224,r:6,fill:'#1f2937'}));
+    svg.appendChild(car);
+    function chip(t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:10,y:6,width:340,height:58,rx:14,fill:'#f0fdfa',stroke:T,'stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:42}); tx.style.fontSize='14px'; tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip('الاحتراق في الصناعة = طاقة');
+    var c2=chip('الغاز الطبيعي ← انبعاثات أقل');
+    var c3=chip('الغسيل القلوي = تفاعلات تعادل');
+    var c4=chip('أملاح آمنة تترسب');
+    var c5=chip('المحول الحفزي في العربيات (ص ٢٢)');
+    return function(n){
+      dirt.forEach(function(d){d.setAttribute('opacity',n<=1?1:0);});
+      bub.forEach(function(b){b.setAttribute('opacity',n>=2?1:0);});
+      salts.forEach(function(d){d.setAttribute('opacity',n>=3?1:0);});
+      clean.setAttribute('opacity',n>=2?1:0);
+      cl.setAttribute('opacity',n>=2?1:0);
+      car.setAttribute('opacity',n>=4?1:0);
+      lbl.setAttribute('opacity',n>=4?0:1);
+      [c1,c2,c3,c4,c5].forEach(function(g,k){g.setAttribute('opacity',n===k?1:0);});
+      [c1,c2,c3,c4,c5].forEach(function(g){fitChip(g._r,g._t,20,20);});
     };
   }
 };
