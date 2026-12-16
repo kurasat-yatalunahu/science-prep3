@@ -1435,139 +1435,388 @@ SC2.eser = {
   title:'توصيل الأعمدة', vb:'0 0 360 250',
   steps:[
     {cap:'الأعمدة المتماثلة ينفع نوصلها بطريقتين'},
-    {cap:'على التوالي: موجب عمود بسالب اللي بعده'},
+    {cap:'على التوالي: موجب عمود بسالب اللي بعده، والتيار واحد في الكل'},
     {cap:'فرق الجهد بيجمع على التوالي'},
     {cap:'وعلى التوازي: كل الموجب مع بعض وكل السالب مع بعض'},
     {cap:'فرق الجهد زي عمود واحد، بس البطارية تعيش أطول'}
   ],
   custom:function(svg){
     var W='#475569', R='#dc2626', B='#2563eb';
-    /* الدايرة الأساسية: سلك سفلي + يمين + فوق بمصباح + شمال */
-    svg.appendChild(a2('line',{x1:40,y1:96,x2:167,y2:96,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
-    svg.appendChild(a2('line',{x1:193,y1:96,x2:320,y2:96,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
-    svg.appendChild(a2('line',{x1:320,y1:96,x2:320,y2:204,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
-    svg.appendChild(a2('line',{x1:40,y1:96,x2:40,y2:204,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
-    svg.appendChild(a2('circle',{cx:180,cy:96,r:13,fill:'#fef9c3',stroke:W,'stroke-width':3}));
-    svg.appendChild(a2('line',{x1:171,y1:87,x2:189,y2:105,stroke:W,'stroke-width':2.4}));
-    svg.appendChild(a2('line',{x1:189,y1:87,x2:171,y2:105,stroke:W,'stroke-width':2.4}));
-    /* ---- على التوالي: ٣ أعمدة على السلك السفلي ---- */
-    var serG=a2('g',{}); serG.style.transition='opacity .35s';
+    /* المصدر في السلك الشمال */
+    svg.appendChild(a2('line',{x1:40,y1:96,x2:40,y2:136,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:40,y1:146,x2:40,y2:180,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:26,y1:136,x2:54,y2:136,stroke:R,'stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:33,y1:146,x2:47,y2:146,stroke:B,'stroke-width':5,'stroke-linecap':'round'}));
+    /* توالي: مصباح فوق + ٣ أعمدة على السلك السفلي */
+    var ser=a2('g',{}); ser.style.transition='opacity .35s';
+    ser.appendChild(a2('line',{x1:40,y1:96,x2:167,y2:96,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    ser.appendChild(a2('line',{x1:193,y1:96,x2:320,y2:96,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    ser.appendChild(a2('circle',{cx:180,cy:96,r:13,fill:'#fef9c3',stroke:W,'stroke-width':3}));
+    ser.appendChild(a2('line',{x1:171,y1:87,x2:189,y2:105,stroke:W,'stroke-width':2.4}));
+    ser.appendChild(a2('line',{x1:189,y1:87,x2:171,y2:105,stroke:W,'stroke-width':2.4}));
+    ser.appendChild(a2('line',{x1:320,y1:96,x2:320,y2:204,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
     var xs=[120,180,240];
-    serG.appendChild(a2('line',{x1:40,y1:204,x2:xs[0],y2:204,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
-    serG.appendChild(a2('line',{x1:xs[2]+9,y1:204,x2:320,y2:204,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
-    xs.forEach(function(x,k){
-      serG.appendChild(a2('line',{x1:x,y1:186,x2:x,y2:222,stroke:R,'stroke-width':3.5,'stroke-linecap':'round'}));
-      serG.appendChild(a2('line',{x1:x+9,y1:194,x2:x+9,y2:214,stroke:B,'stroke-width':5,'stroke-linecap':'round'}));
-      if(k<2) serG.appendChild(a2('line',{x1:x+9,y1:204,x2:xs[k+1],y2:204,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    ser.appendChild(a2('line',{x1:40,y1:204,x2:xs[0],y2:204,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    for(var k=0;k<2;k++) ser.appendChild(a2('line',{x1:xs[k]+9,y1:204,x2:xs[k+1],y2:204,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    ser.appendChild(a2('line',{x1:xs[2]+9,y1:204,x2:320,y2:204,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    xs.forEach(function(x){
+      ser.appendChild(a2('line',{x1:x,y1:186,x2:x,y2:222,stroke:R,'stroke-width':3.5,'stroke-linecap':'round'}));
+      ser.appendChild(a2('line',{x1:x+9,y1:194,x2:x+9,y2:214,stroke:B,'stroke-width':5,'stroke-linecap':'round'}));
     });
-    svg.appendChild(serG);
-    /* ---- على التوازي: ٣ أعمدة بين سلكين ---- */
-    var parG=a2('g',{opacity:'0'}); parG.style.transition='opacity .35s';
-    parG.appendChild(a2('line',{x1:40,y1:204,x2:320,y2:204,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
-    parG.appendChild(a2('line',{x1:40,y1:140,x2:320,y2:140,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
-    [116,180,244].forEach(function(x){
-      parG.appendChild(a2('line',{x1:x,y1:140,x2:x,y2:166,stroke:W,'stroke-width':3.5,'stroke-linecap':'round'}));
-      parG.appendChild(a2('line',{x1:x-12,y1:166,x2:x+12,y2:166,stroke:R,'stroke-width':4,'stroke-linecap':'round'}));
-      parG.appendChild(a2('line',{x1:x-7,y1:177,x2:x+7,y2:177,stroke:B,'stroke-width':5,'stroke-linecap':'round'}));
-      parG.appendChild(a2('line',{x1:x,y1:177,x2:x,y2:204,stroke:W,'stroke-width':3.5,'stroke-linecap':'round'}));
+    svg.appendChild(ser);
+    /* توازي: سلكين بينهم ٣ فروع، كل فرع فيه عمود */
+    var par=a2('g',{opacity:'0'}); par.style.transition='opacity .35s';
+    par.appendChild(a2('line',{x1:40,y1:96,x2:268,y2:96,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    par.appendChild(a2('line',{x1:40,y1:200,x2:268,y2:200,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    [104,180,256].forEach(function(x){
+      par.appendChild(a2('line',{x1:x,y1:96,x2:x,y2:158,stroke:W,'stroke-width':3.5,'stroke-linecap':'round'}));
+      par.appendChild(a2('line',{x1:x-12,y1:158,x2:x+12,y2:158,stroke:R,'stroke-width':4,'stroke-linecap':'round'}));
+      par.appendChild(a2('line',{x1:x-7,y1:169,x2:x+7,y2:169,stroke:B,'stroke-width':5,'stroke-linecap':'round'}));
+      par.appendChild(a2('line',{x1:x,y1:169,x2:x,y2:200,stroke:W,'stroke-width':3.5,'stroke-linecap':'round'}));
     });
-    svg.appendChild(parG);
-    /* شرائح الأرقام */
-    function chip(y,t,w){
+    svg.appendChild(par);
+    function chip(y,w,t){
       var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
-      var x=180-w/2;
-      g.appendChild(a2('rect',{x:x,y:y,width:w,height:58,rx:14,fill:'#f0fdfa',stroke:'#0d9488','stroke-width':2}));
+      g.appendChild(a2('rect',{x:180-w/2,y:y,width:w,height:58,rx:14,fill:'#f0fdfa',stroke:'#0d9488','stroke-width':2}));
       var tx=a2('text',{class:'a2n',x:180,y:y+36}); tx.textContent=t; g.appendChild(tx);
       svg.appendChild(g); return g;
     }
-    var c1=chip(10,'٣ × ٣ = ٩ فولت',196);
-    var c2=chip(10,'٣ فولت',110);
+    var c1=chip(10,196,'٣ × ٣ = ٩ فولت');
+    var c2=chip(10,110,'٣ فولت');
     return function(n){
       var isSer=n<=2;
-      serG.setAttribute('opacity',isSer?1:0);
-      parG.setAttribute('opacity',isSer?0:1);
+      ser.setAttribute('opacity',isSer?1:0);
+      par.setAttribute('opacity',isSer?0:1);
       c1.setAttribute('opacity',n===2?1:0);
       c2.setAttribute('opacity',n>=3?1:0);
     };
   }
 };
 
-SC2.eresist = {
-  title:'المقاومة الكهربية', vb:'0 0 360 250',
+
+function fitChip(rect,tx,padX,padY){
+  if(!rect||!tx) return;
+  var b; try{ b=tx.getBBox(); }catch(e){ return; }
+  if(!b||!b.width) return;
+  padX=padX||16; padY=padY||10;
+  var x=Math.max(10,b.x-padX), y=Math.max(10,b.y-padY);
+  var w=Math.min(350-x,b.width+padX*2), h=Math.min(240-y,b.height+padY*2);
+  rect.setAttribute('x',x); rect.setAttribute('y',y);
+  rect.setAttribute('width',w); rect.setAttribute('height',h);
+}
+
+SC2.ohm = {
+  title:'قانون أوم', vb:'0 0 360 250',
   steps:[
-    {cap:'المقاومة هي الممانعة اللي الشحنات بتلاقيها وهي ماشية في الموصل'},
-    {cap:'بنقيسها بالأوم (Ω)، والمقاومة اللي قيمتها ثابتة اسمها مقاومة ثابتة'},
-    {cap:'كل ما السلك يطول، المقاومة تزيد والتيار يقل'},
-    {cap:'كل ما السلك يبقى أرفع، المقاومة تزيد والتيار يقل'},
-    {cap:'فتيلة المصباح رفيعة وطويلة، فمقاومتها كبيرة وبالتالي بتسخن وتنوّر'}
+    {cap:'بنزوّد فرق الجهد على مقاومة ثابتة، فنلاقي التيار بيزيد'},
+    {cap:'ولو رسمنا فرق الجهد مع التيار، طلع خط مستقيم بيعدّي بنقطة الأصل'},
+    {cap:'العلاقة دي اسمها قانون أوم: فرق الجهد = التيار × المقاومة'},
+    {cap:'ومنه: التيار = فرق الجهد ÷ المقاومة، والمقاومة = فرق الجهد ÷ التيار'},
+    {cap:'مثال الكتاب: مقاومة ٢ أوم وفرق جهد ٦ فولت ← التيار ٣ أمبير'}
   ],
   custom:function(svg){
-    var W='#475569', CU='#2563eb';
-    /* الدايرة */
-    var loop=a2('g',{}); loop.style.transition='opacity .35s';
-    loop.appendChild(a2('line',{x1:40,y1:110,x2:167,y2:110,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
-    loop.appendChild(a2('line',{x1:193,y1:110,x2:320,y2:110,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
-    loop.appendChild(a2('line',{x1:40,y1:110,x2:40,y2:196,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
-    loop.appendChild(a2('line',{x1:320,y1:110,x2:320,y2:196,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
-    loop.appendChild(a2('line',{x1:40,y1:196,x2:320,y2:196,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
-    var glow=a2('circle',{cx:180,cy:110,r:20,fill:'#fde68a',opacity:'0'});
-    glow.style.transition='opacity .4s';
-    loop.appendChild(glow);
-    var bulb=a2('circle',{cx:180,cy:110,r:13,fill:'#fde68a',stroke:W,'stroke-width':3});
-    bulb.style.transition='fill .4s';
-    loop.appendChild(bulb);
-    loop.appendChild(a2('line',{x1:171,y1:101,x2:189,y2:119,stroke:W,'stroke-width':2.4}));
-    loop.appendChild(a2('line',{x1:189,y1:101,x2:171,y2:119,stroke:W,'stroke-width':2.4}));
-    svg.appendChild(loop);
-    /* السلك اللي تحت الدراسة */
-    var wire=a2('g',{}); wire.style.transition='opacity .35s';
-    var wr=a2('rect',{x:130,y:182,width:140,height:28,fill:'#e2e8f0',stroke:'#64748b','stroke-width':2.5});
-    wr.style.transition='all .45s';
-    wire.appendChild(wr);
-    var atoms=[],el=[];
-    for(var i=0;i<14;i++){var c=a2('circle',{cx:0,cy:0,r:2.6,fill:'#cbd5e1'});atoms.push(c);wire.appendChild(c);}
-    for(var k=0;k<6;k++){var e=a2('circle',{cx:0,cy:196,r:4,fill:CU});e.style.transition='all .45s';el.push(e);wire.appendChild(e);}
-    svg.appendChild(wire);
-    /* الفتيلة */
-    var fil=a2('g',{opacity:'0'}); fil.style.transition='opacity .35s';
-    fil.appendChild(a2('circle',{cx:180,cy:166,r:52,fill:'#fbbf24',opacity:'0.22'}));
-    for(var t=0;t<6;t++){
-      fil.appendChild(a2('ellipse',{cx:152+t*11,cy:166,rx:7,ry:30,fill:'none',stroke:'#f59e0b','stroke-width':4}));
-    }
-    fil.appendChild(a2('line',{x1:110,y1:166,x2:146,y2:166,stroke:'#f59e0b','stroke-width':3,'stroke-linecap':'round'}));
-    fil.appendChild(a2('line',{x1:214,y1:166,x2:250,y2:166,stroke:'#f59e0b','stroke-width':3,'stroke-linecap':'round'}));
-    svg.appendChild(fil);
+    var W='#475569', R='#dc2626', B='#2563eb';
+    var g1=a2('g',{});
+    g1.appendChild(a2('line',{x1:20,y1:60,x2:60,y2:60,stroke:W,'stroke-width':3.5,'stroke-linecap':'round'}));
+    g1.appendChild(a2('line',{x1:120,y1:60,x2:160,y2:60,stroke:W,'stroke-width':3.5,'stroke-linecap':'round'}));
+    g1.appendChild(a2('line',{x1:20,y1:60,x2:20,y2:190,stroke:W,'stroke-width':3.5,'stroke-linecap':'round'}));
+    g1.appendChild(a2('line',{x1:160,y1:60,x2:160,y2:190,stroke:W,'stroke-width':3.5,'stroke-linecap':'round'}));
+    g1.appendChild(a2('line',{x1:20,y1:190,x2:160,y2:190,stroke:W,'stroke-width':3.5,'stroke-linecap':'round'}));
+    g1.appendChild(a2('rect',{x:60,y:48,width:60,height:24,fill:'#e2e8f0',stroke:'#64748b','stroke-width':2.5}));
+    var rl=a2('text',{class:'a2n',x:90,y:38}); rl.textContent='R'; g1.appendChild(rl);
+    g1.appendChild(a2('circle',{cx:160,cy:120,r:14,fill:'#fff',stroke:'#0d9488','stroke-width':2.5}));
+    var at=a2('text',{class:'a2n',x:160,y:126}); at.textContent='A'; g1.appendChild(at);
+    g1.appendChild(a2('line',{x1:70,y1:182,x2:70,y2:198,stroke:R,'stroke-width':4,'stroke-linecap':'round'}));
+    g1.appendChild(a2('line',{x1:82,y1:186,x2:82,y2:194,stroke:B,'stroke-width':5,'stroke-linecap':'round'}));
+    svg.appendChild(g1);
+    var g2=a2('g',{});
+    g2.appendChild(a2('line',{x1:210,y1:210,x2:210,y2:40,stroke:W,'stroke-width':2.5,'stroke-linecap':'round'}));
+    g2.appendChild(a2('line',{x1:210,y1:210,x2:340,y2:210,stroke:W,'stroke-width':2.5,'stroke-linecap':'round'}));
+    var yl=a2('text',{class:'a2n',x:284,y:30}); yl.style.fontSize='13px'; yl.textContent='فرق الجهد (فولت)'; g2.appendChild(yl);
+    var xl=a2('text',{class:'a2n',x:292,y:230}); xl.style.fontSize='13px'; xl.textContent='التيار (أمبير)'; g2.appendChild(xl);
+    svg.appendChild(g2);
+    var ln=a2('line',{x1:210,y1:210,x2:330,y2:60,stroke:'#0d9488','stroke-width':3.5,'stroke-linecap':'round',opacity:'0'});
+    ln.style.transition='opacity .4s'; svg.appendChild(ln);
+    var pts=[];
+    [[240,172],[270,135],[300,97]].forEach(function(c){
+      var p=a2('circle',{cx:c[0],cy:c[1],r:4.5,fill:'#0d9488',opacity:'0'});
+      p.style.transition='opacity .35s'; svg.appendChild(p); pts.push(p);
+    });
     var chip=a2('g',{opacity:'0'}); chip.style.transition='opacity .35s';
-    chip.appendChild(a2('rect',{x:142,y:10,width:76,height:64,rx:16,fill:'#f0fdfa',stroke:'#0d9488','stroke-width':2}));
-    var ct=a2('text',{class:'a2n',x:180,y:53}); ct.textContent='Ω'; chip.appendChild(ct);
+    var chR=a2('rect',{x:24,y:96,width:132,height:44,rx:12,fill:'#f0fdfa',stroke:'#0d9488','stroke-width':2});
+    chip.appendChild(chR);
+    var ct=a2('text',{class:'a2n',x:90,y:125}); ct.textContent='V = I × R'; chip.appendChild(ct);
     svg.appendChild(chip);
     return function(n){
-      fil.setAttribute('opacity',n===4?1:0);
-      loop.setAttribute('opacity',n===4?0:1);
-      wire.setAttribute('opacity',n===4?0:1);
-      chip.setAttribute('opacity',n===1?1:0);
-      /* هندسة السلك */
-      var x1=130,w=140,h=28,y=182;
-      if(n===2){x1=90;w=220;}
-      if(n===3){x1=130;w=140;h=13;y=190;}
-      wr.setAttribute('x',x1);wr.setAttribute('width',w);wr.setAttribute('y',y);wr.setAttribute('height',h);
-      var cy=y+h/2;
-      var cols=Math.max(3,Math.floor(w/26));
-      atoms.forEach(function(c,i){
-        var r=Math.floor(i/cols), col=i%cols;
-        var on=(col<cols)&&(r<2);
-        c.setAttribute('opacity',on?1:0);
-        c.setAttribute('cx',x1+13+col*(w-26)/(cols-1||1)+((r===1)?9:0));
-        c.setAttribute('cy',(r===0)?(y+6):(y+h-6));
-      });
-      el.forEach(function(e,k){
-        e.setAttribute('cx',x1+22+k*(w-44)/5);
-        e.setAttribute('cy',cy);
-      });
-      /* لمبة الدايرة: بتنوّر أكتر مع المقاومة الأقل */
-      var bright=[0.92,0.72,0.26,0.05][Math.min(n,3)];
-      glow.setAttribute('opacity',String(bright));
-      bulb.setAttribute('fill',(n<=1)?'#fde68a':(n===2?'#fef9c3':'#e5e7eb'));
+      ln.setAttribute('opacity',n>=1?1:0);
+      pts.forEach(function(p,k){p.setAttribute('opacity',(n>=1&&k<=n)?1:0);});
+      chip.setAttribute('opacity',n>=2?1:0);
+      ct.textContent=(n===3)?'I = V ÷ R':'V = I × R';
+      fitChip(chR,ct,18,16);
+    };
+  }
+};
+
+SC2.req = {
+  title:'المقاومة المكافئة', vb:'0 0 360 250',
+  steps:[
+    {cap:'لما نوصل المقاومات على التوالي، التيار بيمر في كلها زي بعض'},
+    {cap:'والمقاومة المكافئة على التوالي = عدد المقاومات × قيمة الواحدة'},
+    {cap:'وعلى التوازي، كل مقاومة واخدة نفس فرق جهد المصدر، والتيار بيتوزع'},
+    {cap:'والمكافئة على التوازي = قيمة المقاومة ÷ عددها، يعني أصغر من الواحدة'},
+    {cap:'مثال الكتاب: ٣ مقاومات توالي، ١٢ فولت، ٢ أمبير ← المكافئة ٦ أوم ← الواحدة ٢ أوم'}
+  ],
+  custom:function(svg){
+    var W='#475569', R='#dc2626', B='#2563eb';
+    svg.appendChild(a2('line',{x1:40,y1:96,x2:40,y2:136,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:40,y1:146,x2:40,y2:180,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:26,y1:136,x2:54,y2:136,stroke:R,'stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:33,y1:146,x2:47,y2:146,stroke:B,'stroke-width':5,'stroke-linecap':'round'}));
+    var ser=a2('g',{}); ser.style.transition='opacity .35s';
+    ser.appendChild(a2('line',{x1:40,y1:96,x2:320,y2:96,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    ser.appendChild(a2('line',{x1:320,y1:96,x2:320,y2:200,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    [[40,96],[140,166],[210,236],[280,320]].forEach(function(c){
+      ser.appendChild(a2('line',{x1:c[0],y1:200,x2:c[1],y2:200,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    });
+    [96,166,236].forEach(function(x){
+      ser.appendChild(a2('rect',{x:x,y:188,width:44,height:24,fill:'#e2e8f0',stroke:'#64748b','stroke-width':2.5}));
+    });
+    svg.appendChild(ser);
+    var par=a2('g',{opacity:'0'}); par.style.transition='opacity .35s';
+    par.appendChild(a2('line',{x1:40,y1:96,x2:268,y2:96,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    par.appendChild(a2('line',{x1:40,y1:200,x2:268,y2:200,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    [104,180,256].forEach(function(x){
+      par.appendChild(a2('line',{x1:x,y1:96,x2:x,y2:142,stroke:W,'stroke-width':3.5,'stroke-linecap':'round'}));
+      par.appendChild(a2('rect',{x:x-12,y:142,width:24,height:38,fill:'#e2e8f0',stroke:'#64748b','stroke-width':2.5}));
+      par.appendChild(a2('line',{x1:x,y1:180,x2:x,y2:200,stroke:W,'stroke-width':3.5,'stroke-linecap':'round'}));
+    });
+    svg.appendChild(par);
+    function chip(y,w,t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      g.appendChild(a2('rect',{x:180-w/2,y:y,width:w,height:58,rx:14,fill:'#f0fdfa',stroke:'#0d9488','stroke-width':2}));
+      var tx=a2('text',{class:'a2n',x:180,y:y+36}); tx.textContent=t; g.appendChild(tx);
+      svg.appendChild(g); return g;
+    }
+    var c1=chip(10,150,'R′ = n × R');
+    var c2=chip(10,150,'R′ = R ÷ n');
+    var c3=chip(10,220,'R′ = ٦ أوم، والواحدة = ٢ أوم');
+    return function(n){
+      var isSer=n<=1;
+      ser.setAttribute('opacity',(isSer||n===4)?1:0);
+      par.setAttribute('opacity',(n===2||n===3)?1:0);
+      c1.setAttribute('opacity',n===1?1:0);
+      c2.setAttribute('opacity',n===3?1:0);
+      c3.setAttribute('opacity',n===4?1:0);
+    };
+  }
+};
+
+SC2.power = {
+  title:'القدرة الكهربية', vb:'0 0 360 250',
+  steps:[
+    {cap:'القدرة الكهربية هي معدل استهلاك الجهاز للطاقة الكهربية'},
+    {cap:'القدرة = الطاقة المستهلكة ÷ زمن الاستهلاك'},
+    {cap:'وبنقيسها بالوات، والوات = جول لكل ثانية'},
+    {cap:'مصباح LED قدرته ٩ وات بيستهلك ٩ جول كل ثانية'}
+  ],
+  custom:function(svg){
+    var W='#475569';
+    var glow=a2('circle',{cx:96,cy:150,r:44,fill:'#fde68a',opacity:'0'});
+    glow.style.transition='opacity .4s'; svg.appendChild(glow);
+    svg.appendChild(a2('circle',{cx:96,cy:150,r:26,fill:'#fef9c3',stroke:W,'stroke-width':3}));
+    var path='M84,158 L88,142 L96,158 L104,142 L108,158';
+    svg.appendChild(a2('path',{d:path,fill:'none',stroke:'#f59e0b','stroke-width':3,'stroke-linecap':'round'}));
+    svg.appendChild(a2('rect',{x:86,y:174,width:20,height:14,rx:3,fill:'#cbd5e1',stroke:W,'stroke-width':2}));
+    /* شبكة الجول */
+    var cells=[];
+    for(var r=0;r<3;r++)for(var c=0;c<3;c++){
+      var x=196+c*44, y=76+r*48;
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .3s';
+      g.appendChild(a2('rect',{x:x,y:y,width:40,height:50,rx:8,fill:'#ccfbf1',stroke:'#0d9488','stroke-width':2}));
+      var t=a2('text',{class:'a2n',x:x+20,y:y+31}); t.style.fontSize='11px'; t.textContent='J'; g.appendChild(t);
+      svg.appendChild(g); cells.push(g);
+    }
+    var lbl=a2('text',{class:'a2n',x:96,y:224}); lbl.textContent='الطاقة بالجول'; svg.appendChild(lbl);
+    function chip(t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:66,y:10,width:228,height:58,rx:14,fill:'#f0fdfa',stroke:'#0d9488','stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:46}); tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip('P = E ÷ t');
+    var c2=chip('الوات = جول / ثانية');
+    var c3=chip('٩ وات ← ٩ جول كل ثانية');
+    return function(n){
+      glow.setAttribute('opacity',n>=1?'0.55':'0');
+      c1.setAttribute('opacity',n===1?1:0);
+      c2.setAttribute('opacity',n===2?1:0);
+      c3.setAttribute('opacity',n===3?1:0);
+      [c1,c2,c3].forEach(function(g){fitChip(g._r,g._t,18,16);});
+      cells.forEach(function(g,k){g.setAttribute('opacity',(n===3)?1:0);});
+    };
+  }
+};
+
+SC2.energy = {
+  title:'الطاقة والتكلفة', vb:'0 0 360 250',
+  steps:[
+    {cap:'الطاقة الكهربية المستهلكة = القدرة × زمن التشغيل'},
+    {cap:'وفي الحياة العملية بنحسبها بالكيلووات.ساعة، و١ كيلووات.ساعة = ٣٫٦ × ١٠⁶ جول'},
+    {cap:'والتكلفة = الطاقة بالكيلووات.ساعة × سعر الكيلووات.ساعة'},
+    {cap:'مصباح فلورسنت ٢٠ وات لمدة ٣٦٠ ساعة = ٧٫٢ كيلووات.ساعة ≈ ١١٫٢ جنيه'},
+    {cap:'ومصباح LED ١٢ وات لنفس المدة = ٤٫٣٢ كيلووات.ساعة ≈ ٦٫٧ جنيه'}
+  ],
+  custom:function(svg){
+    var W='#475569';
+    function bulb(cx,tint){
+      var g=a2('g',{});
+      g.appendChild(a2('circle',{cx:cx,cy:96,r:24,fill:tint,stroke:W,'stroke-width':3}));
+      g.appendChild(a2('path',{d:'M'+(cx-11)+',96 l7,-8 l8,8 l7,-8',fill:'none',stroke:'#f59e0b','stroke-width':2.6,'stroke-linecap':'round'}));
+      svg.appendChild(g); return g;
+    }
+    bulb(86,'#fef9c3'); bulb(214,'#fef9c3');
+    var t1=a2('text',{class:'a2n',x:86,y:146}); t1.textContent='فلورسنت ٢٠ وات'; svg.appendChild(t1);
+    var t2=a2('text',{class:'a2n',x:214,y:146}); t2.textContent='ليد ١٢ وات'; svg.appendChild(t2);
+    /* عمودين استهلاك */
+    var b1=a2('rect',{x:62,y:190,width:48,height:0,fill:'#fca5a5',stroke:'#dc2626','stroke-width':2});
+    b1.style.transition='height .45s, y .45s'; svg.appendChild(b1);
+    var b2=a2('rect',{x:190,y:190,width:48,height:0,fill:'#86efac',stroke:'#16a34a','stroke-width':2});
+    b2.style.transition='height .45s, y .45s'; svg.appendChild(b2);
+    var v1=a2('text',{class:'a2n',x:86,y:216}); v1.textContent=''; svg.appendChild(v1);
+    var v2=a2('text',{class:'a2n',x:214,y:216}); v2.textContent=''; svg.appendChild(v2);
+    function chip(t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:20,y:10,width:320,height:52,rx:14,fill:'#f0fdfa',stroke:'#0d9488','stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:43}); tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip('الطاقة = القدرة × الزمن');
+    var c2=chip('١ كيلووات.ساعة = ٣٫٦ × ١٠⁶ جول');
+    var c3=chip('التكلفة = الطاقة × سعر الكيلووات.ساعة');
+    return function(n){
+      c1.setAttribute('opacity',n===0?1:0);
+      c2.setAttribute('opacity',n===1?1:0);
+      c3.setAttribute('opacity',n===2?1:0);
+      var h1=(n>=3)?34:(n===2?20:0), h2=(n>=4)?20:(n===2?12:0);
+      b1.setAttribute('height',h1); b1.setAttribute('y',190-h1);
+      b2.setAttribute('height',h2); b2.setAttribute('y',190-h2);
+      [c1,c2,c3].forEach(function(g){fitChip(g._r,g._t,18,16);});
+      v1.textContent=(n>=3)?'٧٫٢ ك.و.س':'';
+      v2.textContent=(n>=4)?'٤٫٣٢ ك.و.س':'';
+    };
+  }
+};
+
+SC2.fuse = {
+  title:'الفيوز', vb:'0 0 360 250',
+  steps:[
+    {cap:'الفيوز بيدخل في الدائرة عشان يحميها من زيادة شدة التيار'},
+    {cap:'لما نوصل أجهزة كتير على نفس المقبس، شدة التيار تزيد'},
+    {cap:'سلك الفيوز رفيع، فبيدوب لما التيار يعدّي الحد المسموح'},
+    {cap:'وبكده يقطع الدائرة ويمنع الحرارة الزيادة والحرائق'},
+    {cap:'عشان كده ممنوع نوصّل أجهزة قدرتها عالية على مقبس واحد (ص ٥٢، شكل ١٣)'}
+  ],
+  custom:function(svg){
+    var W='#475569', R='#dc2626', B='#2563eb';
+    /* الدايرة: مصباح فوق، فيوز تحت، مصدر شمال */
+    svg.appendChild(a2('line',{x1:40,y1:96,x2:40,y2:136,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:40,y1:146,x2:40,y2:180,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:26,y1:136,x2:54,y2:136,stroke:R,'stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:33,y1:146,x2:47,y2:146,stroke:B,'stroke-width':5,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:40,y1:96,x2:167,y2:96,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:193,y1:96,x2:320,y2:96,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:320,y1:96,x2:320,y2:180,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:40,y1:180,x2:148,y2:180,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('line',{x1:212,y1:180,x2:320,y2:180,stroke:W,'stroke-width':4,'stroke-linecap':'round'}));
+    var glow=a2('circle',{cx:180,cy:96,r:26,fill:'#fde68a',opacity:'0'});
+    glow.style.transition='opacity .4s'; svg.appendChild(glow);
+    var bulb=a2('circle',{cx:180,cy:96,r:14,fill:'#e2e8f0',stroke:W,'stroke-width':3}); svg.appendChild(bulb);
+    svg.appendChild(a2('line',{x1:171,y1:87,x2:189,y2:105,stroke:W,'stroke-width':2.4}));
+    svg.appendChild(a2('line',{x1:189,y1:87,x2:171,y2:105,stroke:W,'stroke-width':2.4}));
+    /* الفيوز: مستطيل فيه سلك رفيع */
+    svg.appendChild(a2('rect',{x:148,y:168,width:64,height:24,rx:4,fill:'#e2e8f0',stroke:'#64748b','stroke-width':2.5}));
+    var wire=a2('line',{x1:154,y1:180,x2:206,y2:180,stroke:'#0d9488','stroke-width':3,'stroke-linecap':'round'});
+    wire.style.transition='opacity .3s'; svg.appendChild(wire);
+    var gap=a2('g',{opacity:'0'}); gap.style.transition='opacity .3s';
+    gap.appendChild(a2('line',{x1:154,y1:180,x2:169,y2:180,stroke:'#0d9488','stroke-width':3,'stroke-linecap':'round'}));
+    gap.appendChild(a2('line',{x1:191,y1:180,x2:206,y2:180,stroke:'#0d9488','stroke-width':3,'stroke-linecap':'round'}));
+    gap.appendChild(a2('path',{d:'M169 180 l5 -6',stroke:'#dc2626','stroke-width':2.6,'stroke-linecap':'round',fill:'none'}));
+    gap.appendChild(a2('path',{d:'M191 180 l-5 -6',stroke:'#dc2626','stroke-width':2.6,'stroke-linecap':'round',fill:'none'}));
+    svg.appendChild(gap);
+    var lbl=a2('text',{class:'a2n',x:180,y:214}); lbl.textContent='الفيوز'; svg.appendChild(lbl);
+    /* أسهم التيار */
+    var arrows=[];
+    [[100,96],[260,96],[320,140],[100,180],[250,180]].forEach(function(c,i){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .3s';
+      var horiz=(i<2||i>2);
+      g.appendChild(a2('circle',{cx:c[0],cy:c[1],r:4.5,fill:'#2563eb'}));
+      svg.appendChild(g); arrows.push(g);
+    });
+    function chip(t){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:34,y:10,width:292,height:52,rx:14,fill:'#f0fdfa',stroke:'#0d9488','stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:43}); tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip('الفيوز بيحمي الدايرة');
+    var c2=chip('تيار كبير ← الفيوز بيدوب');
+    var c3=chip('الدايرة اتقطعت');
+    return function(n){
+      var broken=n>=2;
+      wire.setAttribute('opacity',broken?0:1);
+      gap.setAttribute('opacity',broken?1:0);
+      glow.setAttribute('opacity',broken?0:'0.55');
+      bulb.setAttribute('fill',broken?'#e2e8f0':'#fde047');
+      arrows.forEach(function(g,k){g.setAttribute('opacity',(n<2)?1:0);});
+      c1.setAttribute('opacity',n===0?1:0);
+      c2.setAttribute('opacity',n===2?1:0);
+      c3.setAttribute('opacity',n===3?1:0);
+      [c1,c2,c3].forEach(function(g){fitChip(g._r,g._t,18,16);});
+    };
+  }
+};
+
+SC2.nums = {
+  title:'قانون أوم بالأرقام', vb:'0 0 360 250',
+  steps:[
+    {cap:'الصيغة الأساسية: فرق الجهد = شدة التيار × المقاومة (ص ٤٧)'},
+    {cap:'وعايز المقاومة؟ اقسم الجهد على التيار: R = V ÷ I (ص ٤٨)'},
+    {cap:'مثال الكتاب: سلك معدني مقاومته ٢ أوم، وفرق الجهد بين طرفيه ٦ فولت (ص ٤٨)'},
+    {cap:'شدة التيار = ٦ ÷ ٢ = ٣ أمبير'},
+    {cap:'ونفس المقاومة تطلع من ميل الخط البياني (ص ٤٨)'}
+  ],
+  custom:function(svg){
+    var T='#0d9488', W='#475569';
+    svg.appendChild(a2('polygon',{points:'180,64 128,168 232,168',fill:'#f0fdfa',stroke:T,'stroke-width':3,'stroke-linejoin':'round'}));
+    var vT=a2('text',{class:'a2n',x:180,y:112}); vT.textContent='V'; svg.appendChild(vT);
+    var iT=a2('text',{class:'a2n',x:150,y:152}); iT.textContent='I'; svg.appendChild(iT);
+    var xT=a2('text',{class:'a2n',x:180,y:152}); xT.textContent='×'; svg.appendChild(xT);
+    var rT=a2('text',{class:'a2n',x:210,y:152}); rT.textContent='R'; svg.appendChild(rT);
+    function chip(y,t,fill,stroke){
+      var g=a2('g',{opacity:'0'}); g.style.transition='opacity .35s';
+      var rc=a2('rect',{x:30,y:y,width:300,height:50,rx:14,fill:fill,stroke:stroke,'stroke-width':2});
+      g.appendChild(rc);
+      var tx=a2('text',{class:'a2n',x:180,y:y+34}); tx.textContent=t; g.appendChild(tx);
+      g._r=rc; g._t=tx; svg.appendChild(g); return g;
+    }
+    var c1=chip(14,'V = I × R',  '#f0fdfa',T);
+    var c2=chip(14,'R = V ÷ I',  '#eff6ff','#2563eb');
+    var c3=chip(184,'٦ فولت ÷ ٢ أوم',  '#fef9c3','#ca8a04');
+    var c4=chip(184,'٣ أمبير',  '#dcfce7','#16a34a');
+    var c5=chip(184,'الميل = ΔV ÷ ΔI', '#f0fdfa',T);
+    return function(n){
+      c1.setAttribute('opacity',n===0?1:0);
+      c2.setAttribute('opacity',n===1?1:0);
+      c3.setAttribute('opacity',n===2?1:0);
+      c4.setAttribute('opacity',n===3?1:0);
+      c5.setAttribute('opacity',n===4?1:0);
+      [c1,c2,c3,c4,c5].forEach(function(g){fitChip(g._r,g._t,18,16);});
+      var hi=(n===1);
+      vT.setAttribute('fill',hi?'#2563eb':'#0f172a');
+      iT.setAttribute('fill',hi?'#2563eb':'#0f172a');
     };
   }
 };
