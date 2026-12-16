@@ -831,9 +831,93 @@ SC2.field = {
   }
 };
 
+/* ---------- مشهد أورستد: المجال حوالين سلك مستقيم ---------- */
+SC2.wire = {
+  title:'المجال حوالين سلك', vb:'0 0 360 330',
+  steps:[
+    {cap:'سلك مستقيم وتحته إبرة بوصلة، ومفيش تيار'},
+    {cap:'بنمرر تيار كهربي في السلك'},
+    {cap:'الإبرة تنحرف عن اتجاه الشمال'},
+    {cap:'المجال المغناطيسي بيتكوّن حوالين السلك'},
+    {cap:'لو بصينا على السلك من قدام، بيبان نقطة والمجال دواير حواليه', extra:'إضافة بره الكتاب'},
+    {cap:'قاعدة اليد اليمنى: الإبهام مع التيار، والصوابع بتلف مع المجال', extra:'إضافة بره الكتاب'}
+  ],
+  custom:function(svg){
+    var WY=88, X0=36, X1=324;
+    /* ===== المنظر الجانبي ===== */
+    var sideG=a2('g',{}); sideG.style.transition='opacity .5s'; svg.appendChild(sideG);
+    var wire=a2('line',{x1:X0,y1:WY,x2:X1,y2:WY,stroke:'#94a3b8','stroke-width':6,'stroke-linecap':'round'});
+    wire.style.transition='stroke .35s'; sideG.appendChild(wire);
+    var arrs=[];
+    [70,145,220,295].forEach(function(x){
+      var p=a2('polygon',{points:(x-7)+','+(WY-7)+' '+(x+5)+','+WY+' '+(x-7)+','+(WY+7),fill:'#991b1b',opacity:'0'});
+      p.style.transition='opacity .3s'; sideG.appendChild(p); arrs.push(p);
+    });
+    var wl=a2('text',{class:'a2n',x:60,y:52}); wl.textContent='السلك'; sideG.appendChild(wl);
+    var loops=[];
+    [112,180,248].forEach(function(cx){
+      var e=a2('ellipse',{cx:cx,cy:WY,rx:34,ry:13,fill:'none',stroke:'#0d9488','stroke-width':2.4,opacity:'0'});
+      e.style.transition='opacity .35s'; sideG.appendChild(e); loops.push(e);
+    });
+    var cg=a2('g',{});
+    cg.appendChild(a2('circle',{cx:180,cy:190,r:24,fill:'#fff',stroke:'#94a3b8','stroke-width':2}));
+    var needle=a2('g',{});
+    needle.style.transformOrigin='0 0';
+    needle.style.transform='translate(180px,190px) rotate(-90deg)';
+    needle.style.transition='transform .9s cubic-bezier(.4,0,.2,1)';
+    needle.appendChild(a2('polygon',{points:'0,-6 20,0 0,6',fill:'#dc2626'}));
+    needle.appendChild(a2('polygon',{points:'0,-6 -20,0 0,6',fill:'#2563eb'}));
+    cg.appendChild(needle);
+    cg.appendChild(a2('circle',{cx:180,cy:190,r:3,fill:'#334155'}));
+    sideG.appendChild(cg);
+    var nl=a2('text',{class:'a2n',x:180,y:238}); nl.textContent='إبرة البوصلة'; sideG.appendChild(nl);
+    /* ===== منظر من قدام: السلك نقطة والمجال دواير ===== */
+    var endG=a2('g',{opacity:'0'}); endG.style.transition='opacity .5s'; svg.appendChild(endG);
+    var CX=180, CY=106, rings=[], ringArrows=[];
+    [34,52,70].forEach(function(r){
+      var c=a2('circle',{cx:CX,cy:CY,r:r,fill:'none',stroke:'#0d9488','stroke-width':2.4});
+      endG.appendChild(c); rings.push(c);
+      var h=a2('polygon',{points:'-4,-6 8,0 -4,6',fill:'#0d9488'});
+      h.setAttribute('transform','translate('+CX+','+(CY-r)+') rotate(180)');
+      endG.appendChild(h); ringArrows.push(h);
+    });
+    var dotO=a2('circle',{cx:CX,cy:CY,r:11,fill:'#fff',stroke:'#dc2626','stroke-width':3});
+    var dotI=a2('circle',{cx:CX,cy:CY,r:5,fill:'#dc2626'});
+    endG.appendChild(dotO); endG.appendChild(dotI);
+    var el=a2('text',{class:'a2n',x:180,y:218}); el.textContent='السلك من قدام'; endG.appendChild(el);
+    /* دواير قاعدة اليد اليمنى (تظهر في الخطوة الأخيرة) */
+    var rhG=a2('g',{opacity:'0'}); rhG.style.transition='opacity .4s'; svg.appendChild(rhG);
+    rhG.appendChild(a2('circle',{cx:CX,cy:CY,r:86,fill:'none',stroke:'#f59e0b','stroke-width':2.6}));
+    var rhA=a2('polygon',{points:'-6,-9 12,0 -6,9',fill:'#f59e0b',stroke:'#fff','stroke-width':1.6});
+    rhA.setAttribute('transform','translate('+CX+','+(CY-86)+') rotate(180)');
+    rhG.appendChild(rhA);
+    var rhB=a2('polygon',{points:'-6,-9 12,0 -6,9',fill:'#f59e0b',stroke:'#fff','stroke-width':1.6});
+    rhB.setAttribute('transform','translate('+CX+','+(CY+86)+') rotate(0)');
+    rhG.appendChild(rhB);
+    /* الشارة */
+    var badge=a2('g',{opacity:'0'}); badge.style.transition='opacity .4s';
+    badge.appendChild(a2('rect',{x:14,y:248,width:132,height:44,rx:22,fill:'#fef3c7',stroke:'#f59e0b','stroke-width':1.5}));
+    var bt=a2('text',{class:'a2x',x:80,y:270}); bt.textContent='إضافة بره الكتاب';
+    badge.appendChild(bt); svg.appendChild(badge);
+    return function(n){
+      sideG.setAttribute('opacity',n>=4?0:1);
+      endG.setAttribute('opacity',n>=4?1:0);
+      wire.setAttribute('stroke',n>=1?'#dc2626':'#94a3b8');
+      arrs.forEach(function(p){ p.setAttribute('opacity',n>=1?1:0); });
+      needle.style.transform='translate(180px,190px) rotate('+(n>=2?-50:-90)+'deg)';
+      loops.forEach(function(e,i){
+        var on=n>=3&&n<4; e.style.transitionDelay=on?(i*110)+'ms':'0ms';
+        e.setAttribute('opacity',on?1:0);
+      });
+      rhG.setAttribute('opacity',n>=5?1:0);
+      badge.setAttribute('opacity',(SC2.wire.steps[n]&&SC2.wire.steps[n].extra)?1:0);
+    };
+  }
+};
+
 /* ---------- بناء المشهد ---------- */
 var NS2='http://www.w3.org/2000/svg';
-var NUMS2=['١','٢','٣','٤','٥'];
+var NUMS2=['١','٢','٣','٤','٥','٦','٧','٨'];
 function a2(tag,at){var e=document.createElementNS(NS2,tag);for(var k in at)e.setAttribute(k,at[k]);return e;}
 
 function scene2Block(key){
