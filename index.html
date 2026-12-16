@@ -643,7 +643,7 @@ var SC2 = {};
 
 /* ---------- الدرس ١-١: أنواع التفاعلات الكيميائية ---------- */
 SC2.exchange = {
-  title:'تبادل الشريك', vb:'0 0 360 300', prodY:292,
+  title:'تبادل الشريك', vb:'0 0 360 320', prodY:286,
   items:[
     {id:'A',ch:'أ',label:'ذرة أ',color:'#0d9488',r:30},
     {id:'B',ch:'ب',label:'ذرة ب',color:'#d97706',r:30},
@@ -651,28 +651,28 @@ SC2.exchange = {
     {id:'D',ch:'د',label:'ذرة د',color:'#be123c',r:30}
   ],
   lbOld:'الرابطة القديمة', lbNew:'الرابطة الجديدة',
-  start:{A:[34,64],B:[326,64],C:[34,236],D:[326,236]},
+  start:{A:[46,74],B:[314,74],C:[46,200],D:[314,200]},
   steps:[
-    {cap:'الذرات قربت من بعض', pos:{A:[104,78],B:[224,78],C:[104,222],D:[224,222]},
+    {cap:'الذرات قربت من بعض', pos:{A:[104,86],B:[224,86],C:[104,196],D:[224,196]},
      old:[['A','B'],['C','D']], oldState:'solid'},
-    {cap:'الرابطة القديمة اتكسرت', pos:{A:[64,62],B:[264,62],C:[64,238],D:[264,238]},
+    {cap:'الرابطة القديمة اتكسرت', pos:{A:[66,76],B:[262,76],C:[66,196],D:[262,196]},
      old:[['A','B'],['C','D']], oldState:'faded'},
-    {cap:'كل ذرة خدت شريك جديد', pos:{A:[92,80],B:[92,220],C:[204,80],D:[204,220]}},
-    {cap:'تكوّنت مادتان جديدتان', pos:{A:[92,80],B:[92,220],C:[204,80],D:[204,220]},
+    {cap:'كل ذرة خدت شريك جديد', pos:{A:[92,88],B:[92,196],C:[204,88],D:[204,196]}},
+    {cap:'تكوّنت مادتان جديدتان', pos:{A:[92,88],B:[92,196],C:[204,88],D:[204,196]},
      new:[['A','C'],['B','D']], prod:'مادتان جديدتان'}
   ]
 };
 
 SC2.union = {
-  title:'الاتحاد المباشر', vb:'0 0 360 240', prodY:226,
+  title:'الاتحاد المباشر', vb:'0 0 360 258', prodY:226,
   items:[
     {id:'A',ch:'أ',label:'ذرة أ',color:'#0d9488',r:40},
     {id:'B',ch:'ب',label:'ذرة ب',color:'#d97706',r:40}
   ],
   lbNew:'الرابطة الجديدة',
-  start:{A:[330,110],B:[30,110]},
+  start:{A:[306,110],B:[54,110]},
   steps:[
-    {cap:'الذرتان اقتربتا من بعض', pos:{A:[275,110],B:[85,110]}},
+    {cap:'الذرتان اقتربتا من بعض', pos:{A:[266,110],B:[94,110]}},
     {cap:'الذرتان أصبحتا جانب بعض', pos:{A:[220,110],B:[140,110]}},
     {cap:'تكوّنت الرابطة الجديدة', pos:{A:[229,110],B:[131,110]}, new:[['A','B']]},
     {cap:'أصبحتا مادة جديدة واحدة', pos:{A:[229,110],B:[131,110]}, new:[['A','B']],
@@ -681,7 +681,7 @@ SC2.union = {
 };
 
 SC2.decomp = {
-  title:'الانحلال', vb:'0 0 360 240', prodY:226,
+  title:'الانحلال', vb:'0 0 360 258', prodY:226,
   items:[
     {id:'A',ch:'أ',label:'ذرة أ',color:'#0d9488',r:34},
     {id:'B',ch:'ب',label:'ذرة ب',color:'#d97706',r:34}
@@ -690,33 +690,33 @@ SC2.decomp = {
   start:{A:[146,110],B:[214,110]},
   steps:[
     {cap:'المركب اتقسم', pos:{A:[104,110],B:[256,110]}, old:[['A','B']], oldState:'faded'},
-    {cap:'الروابط اتكسرت', pos:{A:[64,110],B:[296,110]}},
-    {cap:'بقوا مادتين أو أكتر', pos:{A:[56,110],B:[304,110]}, rings:['A','B'], prod:'مادتين'}
+    {cap:'الروابط اتكسرت', pos:{A:[84,110],B:[276,110]}},
+    {cap:'بقوا مادتين أو أكتر', pos:{A:[80,110],B:[280,110]}, rings:['A','B'], prod:'مادتين'}
   ]
 };
 
 SC2.single = {
-  title:'الإحلال البسيط', vb:'0 0 360 260', prodY:246,
+  title:'الإحلال البسيط', vb:'0 0 360 260', prodY:228,
   items:[
     {id:'A',ch:'أ',label:'ذرة أ',color:'#0d9488',r:32},
     {id:'B',ch:'ب',label:'ذرة ب',color:'#d97706',r:32},
     {id:'C',ch:'ج',label:'ذرة ج',color:'#7c3aed',r:32}
   ],
   lbOld:'الرابطة بين ب و ج', lbNew:'الرابطة بين أ و ج',
-  start:{A:[40,140],B:[252,120],C:[322,120]},
+  start:{A:[46,150],B:[214,120],C:[300,120]},
   steps:[
-    {cap:'ذرة أ قربت من المركب (ب ج)', pos:{A:[120,140],B:[240,120],C:[326,120]},
+    {cap:'ذرة أ قربت من المركب (ب ج)', pos:{A:[110,150],B:[214,120],C:[300,120]},
      old:[['B','C']], oldState:'solid'},
-    {cap:'الرابطة بين ب و ج اتكسرت', pos:{A:[160,140],B:[240,120],C:[326,120]},
+    {cap:'الرابطة بين ب و ج اتكسرت', pos:{A:[150,150],B:[214,120],C:[300,120]},
      old:[['B','C']], oldState:'faded'},
-    {cap:'ذرة أ خدت مكان ب', pos:{A:[196,150],B:[120,60],C:[276,150]}, new:[['A','C']]},
-    {cap:'ذرة ب طلعت لوحدها', pos:{A:[196,150],B:[46,60],C:[276,150]}, new:[['A','C']],
+    {cap:'ذرة أ خدت مكان ب', pos:{A:[186,150],B:[104,66],C:[266,150]}, new:[['A','C']]},
+    {cap:'ذرة ب طلعت لوحدها', pos:{A:[186,150],B:[74,66],C:[266,150]}, new:[['A','C']],
      rings:['B'], prod:'مادة جديدة + ذرة حرة'}
   ]
 };
 
 SC2.double = {
-  title:'الإحلال المزدوج', vb:'0 0 360 300', prodY:292,
+  title:'الإحلال المزدوج', vb:'0 0 360 320', prodY:286,
   items:[
     {id:'A',ch:'أ',label:'ذرة أ',color:'#0d9488',r:30},
     {id:'B',ch:'ب',label:'ذرة ب',color:'#d97706',r:30},
@@ -724,20 +724,20 @@ SC2.double = {
     {id:'D',ch:'د',label:'ذرة د',color:'#be123c',r:30}
   ],
   lbOld:'الرابطة القديمة', lbNew:'الرابطة الجديدة',
-  start:{A:[34,64],B:[326,64],C:[34,236],D:[326,236]},
+  start:{A:[46,74],B:[314,74],C:[46,200],D:[314,200]},
   steps:[
-    {cap:'الذرات قربت من بعض', pos:{A:[104,78],B:[224,78],C:[104,222],D:[224,222]},
+    {cap:'الذرات قربت من بعض', pos:{A:[104,86],B:[224,86],C:[104,196],D:[224,196]},
      old:[['A','B'],['C','D']], oldState:'solid'},
-    {cap:'الرابطة القديمة اتكسرت', pos:{A:[64,62],B:[264,62],C:[64,238],D:[264,238]},
+    {cap:'الرابطة القديمة اتكسرت', pos:{A:[66,76],B:[262,76],C:[66,196],D:[262,196]},
      old:[['A','B'],['C','D']], oldState:'faded'},
-    {cap:'كل ذرة خدت شريك جديد', pos:{A:[92,80],B:[92,220],C:[204,80],D:[204,220]}},
-    {cap:'تكوّن مركبين جديدين', pos:{A:[92,80],B:[92,220],C:[204,80],D:[204,220]},
+    {cap:'كل ذرة خدت شريك جديد', pos:{A:[92,88],B:[92,196],C:[204,88],D:[204,196]}},
+    {cap:'تكوّن مركبين جديدين', pos:{A:[92,88],B:[92,196],C:[204,88],D:[204,196]},
      new:[['A','C'],['B','D']], prod:'مركبين جديدين'}
   ]
 };
 
 SC2.redox = {
-  title:'الأكسدة والاختزال', vb:'0 0 360 240', prodY:226,
+  title:'الأكسدة والاختزال', vb:'0 0 360 258', prodY:226,
   items:[
     {id:'A',ch:'أ',label:'ذرة أ',color:'#0d9488',r:36},
     {id:'B',ch:'ب',label:'ذرة ب',color:'#d97706',r:36},
@@ -751,6 +751,66 @@ SC2.redox = {
     {cap:'حصلت أكسدة واختزال في نفس اللحظة', pos:{A:[84,120],B:[276,120],E:[214,120]},
      rings:['A','B'], prod:'أكسدة واختزال مع بعض'}
   ]
+};
+
+/* ---------- مشهد نوع جديد: المجال المغناطيسي (خطوط مجال + إبرة) ---------- */
+SC2.field = {
+  title:'المجال المغناطيسي', vb:'0 0 360 300',
+  steps:[
+    {cap:'المغناطيس عنده قطب شمالي وقطب جنوبي'},
+    {cap:'حواليه مجال مغناطيسي'},
+    {cap:'خطوط المجال طالعة من الشمالي للجنوبي'},
+    {cap:'الإبرة المغناطيسية بتتجه مع خط المجال'}
+  ],
+  custom:function(svg){
+    var CY=148, LX=90, RX=270;      /* طرفا المغناطيس */
+    svg.appendChild(a2('rect',{x:LX,y:130,width:90,height:36,rx:7,fill:'#dc2626'}));
+    svg.appendChild(a2('rect',{x:180,y:130,width:90,height:36,rx:7,fill:'#2563eb'}));
+    var t1=a2('text',{class:'a2m',x:135,y:149}); t1.textContent='شمالي'; svg.appendChild(t1);
+    var t2=a2('text',{class:'a2m',x:225,y:149}); t2.textContent='جنوبي'; svg.appendChild(t2);
+    var lb=a2('text',{class:'a2p',x:180,y:30,opacity:'0'});
+    lb.style.transition='opacity .4s'; lb.textContent='المجال المغناطيسي'; svg.appendChild(lb);
+    var paths=[], heads=[], specs=[[1,-1],[2,-1],[1,1]];
+    specs.forEach(function(sp,i){
+      var k=sp[0], dir=sp[1];
+      var p1=[LX-30*k, CY+dir*70*k], p2=[RX+30*k, CY+dir*70*k];
+      var d='M '+LX+' '+CY+' C '+p1[0]+' '+p1[1]+', '+p2[0]+' '+p2[1]+', '+RX+' '+CY;
+      var pa=a2('path',{d:d,fill:'none',stroke:'#0d9488','stroke-width':2.8,'stroke-linecap':'round',
+        pathLength:'100','stroke-dasharray':'100','stroke-dashoffset':'100',opacity:'0'});
+      pa.style.transition='stroke-dashoffset .9s ease, opacity .3s';
+      svg.appendChild(pa); paths.push(pa);
+      var ay=CY+dir*52.5*k;
+      var h=a2('polygon',{points:'-4,-6 8,0 -4,6',fill:'#0d9488',opacity:'0'});
+      h.setAttribute('transform','translate(180,'+ay+')');
+      h.style.transition='opacity .35s'; svg.appendChild(h); heads.push(h);
+    });
+    var cg=a2('g',{opacity:'0'}); cg.style.transition='opacity .4s';
+    cg.appendChild(a2('circle',{cx:180,cy:236,r:26,fill:'#fff',stroke:'#94a3b8','stroke-width':2}));
+    var needle=a2('g',{});
+    needle.style.transformOrigin='0 0';
+    needle.style.transform='translate(180px,236px) rotate(-90deg)';
+    needle.style.transition='transform .9s cubic-bezier(.4,0,.2,1)';
+    needle.appendChild(a2('polygon',{points:'0,-6 21,0 0,6',fill:'#dc2626'}));
+    needle.appendChild(a2('polygon',{points:'0,-6 -21,0 0,6',fill:'#2563eb'}));
+    cg.appendChild(needle);
+    cg.appendChild(a2('circle',{cx:180,cy:236,r:3,fill:'#334155'}));
+    svg.appendChild(cg);
+    var nl=a2('text',{class:'a2n',x:180,y:286,opacity:'0'}); nl.textContent='الإبرة المغناطيسية';
+    nl.style.transition='opacity .4s'; svg.appendChild(nl);
+    return function(n){
+      lb.setAttribute('opacity',n>=1?1:0);
+      paths.forEach(function(pa,i){
+        var on=n>=2;
+        pa.style.transitionDelay=on?(i*130)+'ms':'0ms';
+        pa.setAttribute('opacity',on?1:0);
+        pa.style.strokeDashoffset=on?'0':'100';
+      });
+      heads.forEach(function(h){ h.setAttribute('opacity',n>=2?1:0); });
+      cg.setAttribute('opacity',n>=3?1:0);
+      nl.setAttribute('opacity',n>=3?1:0);
+      needle.style.transform='translate(180px,236px) rotate('+(n>=3?0:-90)+'deg)';
+    };
+  }
 };
 
 /* ---------- بناء المشهد ---------- */
@@ -776,125 +836,117 @@ function scene2Init(box){
   var wrap=box.querySelector('.s2wrap');
   var svg=a2('svg',{viewBox:c.vb,preserveAspectRatio:'xMidYMid meet',role:'img','aria-label':'مشهد متحرك بخطوات'});
   wrap.appendChild(svg);
-  var R={},G={},LBL={},cur={},i;
-
-  /* دوائر متقطعة (لحد عنصرين) */
-  var rings=[];
-  for(i=0;i<2;i++){
-    var rg=a2('g',{opacity:'0'});
-    rg.appendChild(a2('ellipse',{cx:0,cy:0,rx:0,ry:0,fill:'none',stroke:'#0d9488','stroke-opacity':'.35','stroke-width':6,'stroke-dasharray':'10 8'}));
-    svg.appendChild(rg); rings.push(rg);
-  }
-  /* روابط قديمة وجديدة (لحد رابطتين لكل نوع) */
-  function mkBond(color,w){
-    var g=a2('g',{opacity:'0'});
-    g.appendChild(a2('line',{stroke:color,'stroke-width':w,'stroke-linecap':'round'}));
-    svg.appendChild(g); return g;
-  }
-  var bOld=[mkBond('#94a3b8',10),mkBond('#94a3b8',10)];
-  var bNew=[mkBond('#0d9488',12),mkBond('#0d9488',12)];
-  /* سطر الروابط وسطر النواتج */
-  function mkLabel(cls,color){var g=a2('g',{opacity:'0'});var t=a2('text',{class:cls,fill:color});g.appendChild(t);svg.appendChild(g);return g;}
-  var gLbOld=mkLabel('a2b','#475569'), gLbNew=mkLabel('a2b','#0d9488'), gProd=mkLabel('a2p','#0d9488');
-
-  /* العناصر */
-  c.items.forEach(function(it){
-    var g=a2('g',{});
-    g.appendChild(a2('circle',{r:it.r,fill:it.color}));
-    var ch=a2('text',{class:it.small?'a2e':'a2l',y:0}); ch.textContent=it.ch; g.appendChild(ch);
-    var nm=a2('text',{class:'a2n',y:it.small?-(it.r+13):(it.r+18)}); nm.textContent=it.label; g.appendChild(nm);
-    svg.appendChild(g); G[it.id]=g; R[it.id]=it.r;
-  });
-
-  function place(p){
-    for(var id in p){
-      if(!G[id])continue;
-      cur[id]=p[id].slice();
-      G[id].setAttribute('transform','translate('+p[id][0]+','+p[id][1]+')');
-    }
-  }
-  function bondTo(g,p1,p2,r1,r2,dash){
-    var l=g.firstChild, dx=p2[0]-p1[0], dy=p2[1]-p1[1], d=Math.sqrt(dx*dx+dy*dy)||1;
-    l.setAttribute('x1',p1[0]+dx/d*r1); l.setAttribute('y1',p1[1]+dy/d*r1);
-    l.setAttribute('x2',p2[0]-dx/d*r2); l.setAttribute('y2',p2[1]-dy/d*r2);
-    l.setAttribute('stroke-dasharray',dash||'none');
-  }
-  function midOf(b){ return [(cur[b[0]][0]+cur[b[1]][0])/2,(cur[b[0]][1]+cur[b[1]][1])/2]; }
-  function setLabel(g,text,x,y,op){
-    g.setAttribute('opacity',op);
-    g.firstChild.textContent=text;
-    g.setAttribute('transform','translate('+x+','+y+')');
-  }
-  function draw(){
-    var s=c.steps[st]||c.steps[0];
-    var oldL=s.old||[], newL=s.new||[], k;
-    for(k=0;k<2;k++){
-      var b=oldL[k];
-      if(!b||!cur[b[0]]||!cur[b[1]]){bOld[k].setAttribute('opacity',0);continue;}
-      bOld[k].setAttribute('opacity',s.oldState==='faded'?0.22:1);
-      bondTo(bOld[k],cur[b[0]],cur[b[1]],R[b[0]],R[b[1]],s.oldState==='faded'?'14 14':'none');
-    }
-    for(k=0;k<2;k++){
-      var n=newL[k];
-      if(!n||!cur[n[0]]||!cur[n[1]]){bNew[k].setAttribute('opacity',0);continue;}
-      bNew[k].setAttribute('opacity',1);
-      bondTo(bNew[k],cur[n[0]],cur[n[1]],R[n[0]],R[n[1]],'none');
-    }
-    if(oldL[0]&&c.lbOld){var m=midOf(oldL[0]);setLabel(gLbOld,c.lbOld,m[0],Math.min(cur[oldL[0][0]][1],cur[oldL[0][1]][1])-R[oldL[0][0]]-14,s.oldState==='faded'?0.3:1);}
-    else gLbOld.setAttribute('opacity',0);
-    if(newL[0]&&c.lbNew){var m2=midOf(newL[0]);setLabel(gLbNew,c.lbNew,m2[0],Math.min(cur[newL[0][0]][1],cur[newL[0][1]][1])-R[newL[0][0]]-(s.ringPair?36:14),1);}
-    else gLbNew.setAttribute('opacity',0);
-    /* الدوائر */
-    rings[0].setAttribute('opacity',0); rings[1].setAttribute('opacity',0);
-    if(s.ringPair&&cur[s.ringPair[0]]&&cur[s.ringPair[1]]){
-      var a=s.ringPair[0], b=s.ringPair[1];
-      var mx=(cur[a][0]+cur[b][0])/2, my=(cur[a][1]+cur[b][1])/2;
-      var half=Math.abs(cur[a][0]-cur[b][0])/2;
-      rings[0].setAttribute('opacity',1);
-      rings[0].setAttribute('transform','translate('+mx+','+my+')');
-      rings[0].firstChild.setAttribute('rx',half+R[a]+16);
-      rings[0].firstChild.setAttribute('ry',R[a]+16);
-    } else {
-      for(k=0;k<rings.length;k++){
-        var id=(s.rings||[])[k];
-        if(!id||!cur[id])continue;
-        rings[k].setAttribute('opacity',1);
-        rings[k].setAttribute('transform','translate('+cur[id][0]+','+cur[id][1]+')');
-        rings[k].firstChild.setAttribute('rx',R[id]+16);
-        rings[k].firstChild.setAttribute('ry',R[id]+16);
-      }
-    }
-    /* سطر النواتج */
-    if(s.prod){ gProd.setAttribute('opacity',1); gProd.firstChild.textContent=s.prod; gProd.setAttribute('transform','translate(180,'+c.prodY+')'); }
-    else gProd.setAttribute('opacity',0);
-    /* الكابشن والنقط */
-    box.querySelector('.s2cap .t').textContent=s.cap;
-    box.querySelector('.s2cap .num').textContent=NUMS2[st];
-    var dt=box.querySelectorAll('.s2dots i');
-    for(k=0;k<dt.length;k++)dt[k].className=(k===st?'on':'');
-  }
+  var i, st=0, playing=true, timer=null, intro=null;
+  var custom=(typeof c.custom==='function')?c.custom(svg):null;
 
   /* نقط التقدم */
   var dotsBox=box.querySelector('.s2dots');
   for(i=0;i<c.steps.length;i++){var d=document.createElement('i');if(i===0)d.className='on';dotsBox.appendChild(d);}
+  var dots=dotsBox.querySelectorAll('i');
+  function capNow(n){
+    box.querySelector('.s2cap .t').textContent=c.steps[n].cap;
+    box.querySelector('.s2cap .num').textContent=NUMS2[n];
+    for(var k=0;k<dots.length;k++)dots[k].className=(k===n?'on':'');
+  }
 
-  var st=0, playing=true, timer=null, intro=null;
-  function tween(to,ms,cb){
-    var from={},id,t0=performance.now();
-    for(id in to)from[id]=(cur[id]||to[id]).slice();
-    function frame(t){
-      var k=Math.min(1,(t-t0)/ms), e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2, p={};
-      for(id in to)p[id]=[from[id][0]+(to[id][0]-from[id][0])*e, from[id][1]+(to[id][1]-from[id][1])*e];
-      place(p); draw();
-      if(k<1)requestAnimationFrame(frame); else if(cb)cb();
+  var go;
+  if(custom){
+    go=function(n){ st=n; custom(n); capNow(n); };
+  } else {
+    var R={},G={},cur={};
+    var rings=[];
+    for(i=0;i<2;i++){
+      var rg=a2('g',{opacity:'0'});
+      rg.appendChild(a2('ellipse',{cx:0,cy:0,rx:0,ry:0,fill:'none',stroke:'#0d9488','stroke-opacity':'.35','stroke-width':6,'stroke-dasharray':'10 8'}));
+      svg.appendChild(rg); rings.push(rg);
     }
-    requestAnimationFrame(frame);
+    function mkBond(color,w){var g=a2('g',{opacity:'0'});g.appendChild(a2('line',{stroke:color,'stroke-width':w,'stroke-linecap':'round'}));svg.appendChild(g);return g;}
+    var bOld=[mkBond('#94a3b8',10),mkBond('#94a3b8',10)];
+    var bNew=[mkBond('#0d9488',12),mkBond('#0d9488',12)];
+    function mkLabel(cls,color){var g=a2('g',{opacity:'0'});var t=a2('text',{class:cls,fill:color});g.appendChild(t);svg.appendChild(g);return g;}
+    var gLbOld=mkLabel('a2b','#475569'), gLbNew=mkLabel('a2b','#0d9488'), gProd=mkLabel('a2p','#0d9488');
+    c.items.forEach(function(it){
+      var g=a2('g',{});
+      g.appendChild(a2('circle',{r:it.r,fill:it.color}));
+      var ch=a2('text',{class:it.small?'a2e':'a2l',y:0}); ch.textContent=it.ch; g.appendChild(ch);
+      var nm=a2('text',{class:'a2n',y:it.small?-(it.r+13):(it.r+18)}); nm.textContent=it.label; g.appendChild(nm);
+      svg.appendChild(g); G[it.id]=g; R[it.id]=it.r;
+    });
+    function place(p){
+      for(var id in p){
+        if(!G[id])continue;
+        cur[id]=p[id].slice();
+        G[id].setAttribute('transform','translate('+p[id][0]+','+p[id][1]+')');
+      }
+    }
+    function bondTo(g,p1,p2,r1,r2,dash){
+      var l=g.firstChild, dx=p2[0]-p1[0], dy=p2[1]-p1[1], d=Math.sqrt(dx*dx+dy*dy)||1;
+      l.setAttribute('x1',p1[0]+dx/d*r1); l.setAttribute('y1',p1[1]+dy/d*r1);
+      l.setAttribute('x2',p2[0]-dx/d*r2); l.setAttribute('y2',p2[1]-dy/d*r2);
+      l.setAttribute('stroke-dasharray',dash||'none');
+    }
+    function midOf(b){ return [(cur[b[0]][0]+cur[b[1]][0])/2,(cur[b[0]][1]+cur[b[1]][1])/2]; }
+    function setLabel(g,text,x,y,op){ g.setAttribute('opacity',op); g.firstChild.textContent=text; g.setAttribute('transform','translate('+x+','+y+')'); }
+    var draw=function(){
+      var s=c.steps[st]||c.steps[0];
+      var oldL=s.old||[], newL=s.new||[], k;
+      for(k=0;k<2;k++){
+        var b=oldL[k];
+        if(!b||!cur[b[0]]||!cur[b[1]]){bOld[k].setAttribute('opacity',0);continue;}
+        bOld[k].setAttribute('opacity',s.oldState==='faded'?0.22:1);
+        bondTo(bOld[k],cur[b[0]],cur[b[1]],R[b[0]],R[b[1]],s.oldState==='faded'?'14 14':'none');
+      }
+      for(k=0;k<2;k++){
+        var n=newL[k];
+        if(!n||!cur[n[0]]||!cur[n[1]]){bNew[k].setAttribute('opacity',0);continue;}
+        bNew[k].setAttribute('opacity',1);
+        bondTo(bNew[k],cur[n[0]],cur[n[1]],R[n[0]],R[n[1]],'none');
+      }
+      if(oldL[0]&&c.lbOld){var m=midOf(oldL[0]);setLabel(gLbOld,c.lbOld,m[0],Math.min(cur[oldL[0][0]][1],cur[oldL[0][1]][1])-R[oldL[0][0]]-2,s.oldState==='faded'?0.3:1);}
+      else gLbOld.setAttribute('opacity',0);
+      if(newL[0]&&c.lbNew){var m2=midOf(newL[0]);setLabel(gLbNew,c.lbNew,m2[0],Math.min(cur[newL[0][0]][1],cur[newL[0][1]][1])-R[newL[0][0]]-(s.ringPair?30:2),1);}
+      else gLbNew.setAttribute('opacity',0);
+      rings[0].setAttribute('opacity',0); rings[1].setAttribute('opacity',0);
+      if(s.ringPair&&cur[s.ringPair[0]]&&cur[s.ringPair[1]]){
+        var a=s.ringPair[0], b2=s.ringPair[1];
+        var mx=(cur[a][0]+cur[b2][0])/2, my=(cur[a][1]+cur[b2][1])/2, half=Math.abs(cur[a][0]-cur[b2][0])/2;
+        rings[0].setAttribute('opacity',1);
+        rings[0].setAttribute('transform','translate('+mx+','+my+')');
+        rings[0].firstChild.setAttribute('rx',half+R[a]+16);
+        rings[0].firstChild.setAttribute('ry',R[a]+16);
+      } else {
+        for(k=0;k<rings.length;k++){
+          var id=(s.rings||[])[k];
+          if(!id||!cur[id])continue;
+          rings[k].setAttribute('opacity',1);
+          rings[k].setAttribute('transform','translate('+cur[id][0]+','+cur[id][1]+')');
+          rings[k].firstChild.setAttribute('rx',R[id]+16);
+          rings[k].firstChild.setAttribute('ry',R[id]+16);
+        }
+      }
+      if(s.prod){ gProd.setAttribute('opacity',1); gProd.firstChild.textContent=s.prod; gProd.setAttribute('transform','translate(180,'+c.prodY+')'); }
+      else gProd.setAttribute('opacity',0);
+    };
+    var tween=function(to,ms,cb){
+      var from={},id,t0=performance.now();
+      for(id in to)from[id]=(cur[id]||to[id]).slice();
+      function frame(t){
+        var k=Math.min(1,(t-t0)/ms), e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2, p={};
+        for(id in to)p[id]=[from[id][0]+(to[id][0]-from[id][0])*e, from[id][1]+(to[id][1]-from[id][1])*e];
+        place(p); draw();
+        if(k<1)requestAnimationFrame(frame); else if(cb)cb();
+      }
+      requestAnimationFrame(frame);
+    };
+    go=function(n,instant){
+      st=n; capNow(n);
+      if(instant){ place(c.steps[n].pos); draw(); }
+      else tween(c.steps[n].pos,1100);
+    };
+    place(c.start); draw();
   }
-  function go(n,instant){
-    st=n;
-    if(instant){ place(c.steps[n].pos); draw(); }
-    else tween(c.steps[n].pos,1100);
-  }
+
+  /* تشغيل/إيقاف + إعادة */
   function startTimer(){
     if(timer)clearInterval(timer);
     timer=setInterval(function(){
@@ -903,9 +955,7 @@ function scene2Init(box){
       go((st+1)%c.steps.length);
     },2800);
   }
-  /* البداية: العناصر متباعدة ثم تتحرك للخطوة الأولى */
-  place(c.start); draw();
-  box.querySelector('.s2cap .t').textContent=c.steps[0].cap;
+  capNow(0);
   intro=setTimeout(function(){ go(0); },800);
   startTimer();
   var btns=box.querySelectorAll('.s2btns button');
