@@ -770,15 +770,15 @@ SC2.field = {
     svg.appendChild(a2('rect',{x:180,y:130,width:90,height:36,rx:7,fill:'#2563eb'}));
     /* السهم الداخلي: من الجنوبي للشمالي (إضافة) */
     var inG=a2('g',{opacity:'0'}); inG.style.transition='opacity .4s';
-    var inLine=a2('line',{x1:262,y1:157,x2:104,y2:157,stroke:'#fde68a','stroke-width':3,'stroke-dasharray':'9 7','stroke-linecap':'round'});
+    var inLine=a2('line',{x1:262,y1:148,x2:104,y2:148,stroke:'#fde68a','stroke-width':3,'stroke-dasharray':'9 7','stroke-linecap':'round'});
     inG.appendChild(inLine);
     var inHead=a2('polygon',{points:'0,-7 -12,0 0,7',fill:'#fde68a'});
-    inHead.setAttribute('transform','translate(104,157)');
+    inHead.setAttribute('transform','translate(104,148)');
     inG.appendChild(inHead);
     svg.appendChild(inG);
-    var t1=a2('text',{class:'a2m',x:135,y:145}); t1.textContent='شمالي'; svg.appendChild(t1);
-    var t2=a2('text',{class:'a2m',x:225,y:145}); t2.textContent='جنوبي'; svg.appendChild(t2);
-    var lb=a2('text',{class:'a2p',x:180,y:42,opacity:'0'});
+    var t1=a2('text',{class:'a2m',x:135,y:148}); t1.textContent='شمالي'; svg.appendChild(t1);
+    var t2=a2('text',{class:'a2m',x:225,y:148}); t2.textContent='جنوبي'; svg.appendChild(t2);
+    var lb=a2('text',{class:'a2p',x:252,y:320,opacity:'0'});
     lb.style.transition='opacity .4s'; lb.textContent='المجال المغناطيسي'; svg.appendChild(lb);
     var paths=[], heads=[], specs=[[1,-1],[2,-1],[1,1]];
     specs.forEach(function(sp,i){
@@ -825,6 +825,7 @@ SC2.field = {
       nl.setAttribute('opacity',n>=3?1:0);
       needle.style.transform='translate(180px,236px) rotate('+(n>=3?0:-90)+'deg)';
       inG.setAttribute('opacity',n>=4?1:0);
+      t1.setAttribute('opacity',n>=4?0:1); t2.setAttribute('opacity',n>=4?0:1);
       badge.setAttribute('opacity',(SC2.field.steps[n]&&SC2.field.steps[n].extra)?1:0);
     };
   }
