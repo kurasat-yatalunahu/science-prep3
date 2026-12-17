@@ -3806,7 +3806,10 @@ SC2.eresist = {
     svg.appendChild(a2('line',{x1:186,y1:243,x2:186,y2:257,stroke:'#0f172a','stroke-width':4}));
     var bl=a2('text',{class:'a2b',x:177,y:290}); bl.style.fontSize='12px'; bl.textContent='عمود'; svg.appendChild(bl);
     svg.appendChild(a2('line',{x1:300,y1:172,x2:300,y2:196,stroke:'#f8fafc','stroke-width':6}));
-    svg.appendChild(a2('line',{x1:300,y1:196,x2:284,y2:176,stroke:'#0f172a','stroke-width':3.4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('circle',{cx:300,cy:196,r:4,fill:'#0f172a'}));
+    svg.appendChild(a2('circle',{cx:300,cy:172,r:4,fill:'#0f172a'}));
+    var lev=a2('line',{x1:300,y1:196,x2:300,y2:172,stroke:'#0d9488','stroke-width':5.5,'stroke-linecap':'round'});
+    svg.appendChild(lev);
     var sl=a2('text',{class:'a2b',x:328,y:200}); sl.style.fontSize='11.5px'; sl.textContent='مفتاح'; svg.appendChild(sl);
     var d='M110 120 l9 -8'; for(var i=0;i<18;i++){ d+=(i%2===0?' l9 16':' l9 -16'); } d+=' l9 8';
     var thin=a2('g',{opacity:'0'}); thin.style.transition='opacity .35s';
@@ -3825,6 +3828,7 @@ SC2.eresist = {
     var c4=s2chip(svg,16,'الطول ↑ المقاومة ↑ · المقطع ↑ المقاومة ↓ (ص ٤٣)','#f0fdfa','#0d9488');
     var chips=[c1,c2,c3,c4];
     return function(n){
+      lev.setAttribute('x2',300); lev.setAttribute('y2',172);
       s2on(thin,(n===1||n===3)); s2on(thick,(n===2));
       lab.textContent = (n===1||n===3)?'سلك رفيع وطويل':(n===2?'سلك تخين وقصير':'سلك التوصيل');
       s2on(heat,(n===1||n===3));
@@ -3847,7 +3851,10 @@ SC2.m1oer = {
     svg.appendChild(a2('line',{x1:186,y1:243,x2:186,y2:257,stroke:'#0f172a','stroke-width':4}));
     var bl=a2('text',{class:'a2b',x:177,y:288}); bl.style.fontSize='12px'; bl.textContent='عمود'; svg.appendChild(bl);
     svg.appendChild(a2('line',{x1:300,y1:172,x2:300,y2:196,stroke:'#f8fafc','stroke-width':6}));
-    svg.appendChild(a2('line',{x1:300,y1:196,x2:318,y2:174,stroke:'#0f172a','stroke-width':3.4,'stroke-linecap':'round'}));
+    svg.appendChild(a2('circle',{cx:300,cy:196,r:4,fill:'#0f172a'}));
+    svg.appendChild(a2('circle',{cx:300,cy:172,r:4,fill:'#0f172a'}));
+    var lev=a2('line',{x1:300,y1:196,x2:300,y2:172,stroke:'#0d9488','stroke-width':5.5,'stroke-linecap':'round'});
+    svg.appendChild(lev);
     var sl=a2('text',{class:'a2b',x:290,y:274}); sl.style.fontSize='11.5px'; sl.textContent='مفتاح'; svg.appendChild(sl);
     svg.appendChild(a2('circle',{cx:180,cy:196,r:50,fill:'#ffffff',stroke:'#94a3b8','stroke-width':3}));
     svg.appendChild(a2('circle',{cx:180,cy:196,r:3.5,fill:'#334155'}));
@@ -3869,6 +3876,7 @@ SC2.m1oer = {
     var chips=[c1,c2,c3,c4,c5];
     return function(n){
       var on=(n===1||n===2||n===3);
+      if(on){lev.setAttribute('x2',300);lev.setAttribute('y2',172);}else{lev.setAttribute('x2',318);lev.setAttribute('y2',174);}
       s2on(cur,on);
       needle.setAttribute('transform', on? 'rotate(-50 180 196)' : 'rotate(0 180 196)');
       chips.forEach(function(cc,k){ s2on(cc,n===k); fitChip(cc._r,cc._t,18,14); });
