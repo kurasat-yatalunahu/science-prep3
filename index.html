@@ -3791,6 +3791,91 @@ SC2.k6half = {
   }
 };
 
+/* ===== ترقية مشهدين: eresist (l2-1) و m1oer (l2-3) ===== */
+SC2.eresist = {
+  title:'المقاومة الكهربية', vb:'0 0 360 310',
+  steps:[
+    {cap:'دائرة مقفولة: عمود، ومفتاح، وسلك تحت الاختبار (ص ٤٢–٤٣)'},
+    {cap:'سلك رفيع وطويل: مقاومته أكبر، والحرارة المتولدة فيه أعلى (ص ٤٣)'},
+    {cap:'سلك تخين وقصير: مقاومته أصغر، والحرارة المتولدة فيه أقل (ص ٤٣)'},
+    {cap:'كل ما الطول زاد المقاومة زادت، وكل ما مساحة المقطع زادت المقاومة قلت (ص ٤٣)'}
+  ],
+  custom:function(svg){
+    svg.appendChild(a2('path',{d:'M110 120 H60 V250 H300 V120 H290',fill:'none',stroke:'#334155','stroke-width':3,'stroke-linejoin':'round'}));
+    svg.appendChild(a2('line',{x1:168,y1:236,x2:168,y2:264,stroke:'#0f172a','stroke-width':4}));
+    svg.appendChild(a2('line',{x1:186,y1:243,x2:186,y2:257,stroke:'#0f172a','stroke-width':4}));
+    var bl=a2('text',{class:'a2b',x:177,y:290}); bl.style.fontSize='12px'; bl.textContent='عمود'; svg.appendChild(bl);
+    svg.appendChild(a2('line',{x1:300,y1:172,x2:300,y2:196,stroke:'#f8fafc','stroke-width':6}));
+    svg.appendChild(a2('line',{x1:300,y1:196,x2:284,y2:176,stroke:'#0f172a','stroke-width':3.4,'stroke-linecap':'round'}));
+    var sl=a2('text',{class:'a2b',x:328,y:200}); sl.style.fontSize='11.5px'; sl.textContent='مفتاح'; svg.appendChild(sl);
+    var d='M110 120 l9 -8'; for(var i=0;i<18;i++){ d+=(i%2===0?' l9 16':' l9 -16'); } d+=' l9 8';
+    var thin=a2('g',{opacity:'0'}); thin.style.transition='opacity .35s';
+    thin.appendChild(a2('path',{d:d,fill:'none',stroke:'#f97316','stroke-width':7,'stroke-linejoin':'round',opacity:'.4'}));
+    thin.appendChild(a2('path',{d:d,fill:'none',stroke:'#b45309','stroke-width':2.6,'stroke-linejoin':'round'}));
+    svg.appendChild(thin);
+    var thick=a2('g',{opacity:'0'}); thick.style.transition='opacity .35s';
+    thick.appendChild(a2('line',{x1:110,y1:120,x2:290,y2:120,stroke:'#b45309','stroke-width':11,'stroke-linecap':'round'}));
+    svg.appendChild(thick);
+    var lab=a2('text',{class:'a2b',x:180,y:96}); lab.style.fontSize='12.5px'; lab.style.fill='#b45309'; lab.textContent=''; svg.appendChild(lab);
+    var heat=a2('text',{class:'a2b',x:180,y:150}); heat.style.fontSize='11.5px'; heat.style.fill='#ea580c';
+    heat.textContent='حرارة أعلى'; heat.setAttribute('opacity','0'); heat.style.transition='opacity .35s'; svg.appendChild(heat);
+    var c1=s2chip(svg,16,'دائرة مقفولة: عمود + مفتاح + سلك (ص ٤٢)','#f1f5f9','#334155');
+    var c2=s2chip(svg,16,'رفيع وطويل: مقاومة أكبر وحرارة أعلى (ص ٤٣)','#fff7ed','#ea580c');
+    var c3=s2chip(svg,16,'تخين وقصير: مقاومة أصغر وحرارة أقل (ص ٤٣)','#f0fdfa','#0d9488');
+    var c4=s2chip(svg,16,'الطول ↑ المقاومة ↑ · المقطع ↑ المقاومة ↓ (ص ٤٣)','#f0fdfa','#0d9488');
+    var chips=[c1,c2,c3,c4];
+    return function(n){
+      s2on(thin,(n===1||n===3)); s2on(thick,(n===2));
+      lab.textContent = (n===1||n===3)?'سلك رفيع وطويل':(n===2?'سلك تخين وقصير':'سلك التوصيل');
+      s2on(heat,(n===1||n===3));
+      chips.forEach(function(cc,k){ s2on(cc,n===k); fitChip(cc._r,cc._t,18,14); });
+    };
+  }
+};
+SC2.m1oer = {
+  title:'أورستد: التيار يحرّف الإبرة', vb:'0 0 360 310',
+  steps:[
+    {cap:'الدائرة مفتوحة، والسلك عدّى فوق البوصلة، والإبرة في وضعها (ص ٥٥)'},
+    {cap:'قفلنا المفتاح، فالتيار بدأ يمر في السلك (ص ٥٥)'},
+    {cap:'إبرة البوصلة انحرفت عن وضعها (ص ٥٥)'},
+    {cap:'مرور التيار في السلك عمل مجالًا مغناطيسيًا حوّله (ص ٥٥)'},
+    {cap:'فتحنا المفتاح: التيار وقف، والإبرة رجعت لمكانها (ص ٥٥)'}
+  ],
+  custom:function(svg){
+    svg.appendChild(a2('path',{d:'M60 120 H300 V250 H60 Z',fill:'none',stroke:'#334155','stroke-width':3,'stroke-linejoin':'round'}));
+    svg.appendChild(a2('line',{x1:168,y1:236,x2:168,y2:264,stroke:'#0f172a','stroke-width':4}));
+    svg.appendChild(a2('line',{x1:186,y1:243,x2:186,y2:257,stroke:'#0f172a','stroke-width':4}));
+    var bl=a2('text',{class:'a2b',x:177,y:288}); bl.style.fontSize='12px'; bl.textContent='عمود'; svg.appendChild(bl);
+    svg.appendChild(a2('line',{x1:300,y1:172,x2:300,y2:196,stroke:'#f8fafc','stroke-width':6}));
+    svg.appendChild(a2('line',{x1:300,y1:196,x2:318,y2:174,stroke:'#0f172a','stroke-width':3.4,'stroke-linecap':'round'}));
+    var sl=a2('text',{class:'a2b',x:290,y:274}); sl.style.fontSize='11.5px'; sl.textContent='مفتاح'; svg.appendChild(sl);
+    svg.appendChild(a2('circle',{cx:180,cy:196,r:50,fill:'#ffffff',stroke:'#94a3b8','stroke-width':3}));
+    svg.appendChild(a2('circle',{cx:180,cy:196,r:3.5,fill:'#334155'}));
+    var needle=a2('g',{}); needle.style.transition='transform .7s ease';
+    needle.appendChild(a2('line',{x1:180,y1:196,x2:180,y2:158,stroke:'#dc2626','stroke-width':5,'stroke-linecap':'round'}));
+    needle.appendChild(a2('line',{x1:180,y1:196,x2:180,y2:234,stroke:'#2563eb','stroke-width':5,'stroke-linecap':'round'}));
+    svg.appendChild(needle);
+    var cl=a2('text',{class:'a2b',x:262,y:196}); cl.style.fontSize='12px'; cl.style.fill='#475569'; cl.textContent='بوصلة'; svg.appendChild(cl);
+    var wl=a2('text',{class:'a2b',x:110,y:104}); wl.style.fontSize='12px'; wl.style.fill='#b45309'; wl.textContent='سلك'; svg.appendChild(wl);
+    var cur=a2('g',{opacity:'0'}); cur.style.transition='opacity .35s';
+    cur.appendChild(a2('line',{x1:196,y1:120,x2:248,y2:120,stroke:'#b45309','stroke-width':5,'stroke-linecap':'round'}));
+    cur.appendChild(a2('path',{d:'M258 120 L244 113 L244 127 Z',fill:'#b45309'}));
+    svg.appendChild(cur);
+    var c1=s2chip(svg,16,'الدائرة مفتوحة: الإبرة في وضعها (ص ٥٥)','#f1f5f9','#334155');
+    var c2=s2chip(svg,16,'المفتاح مقفول: التيار بيمر في السلك (ص ٥٥)','#fff7ed','#b45309');
+    var c3=s2chip(svg,16,'الإبرة انحرفت عن وضعها (ص ٥٥)','#fef2f2','#be123c');
+    var c4=s2chip(svg,16,'التيار عمل مجالًا مغناطيسيًا حوّل الإبرة (ص ٥٥)','#f0fdfa','#0d9488');
+    var c5=s2chip(svg,16,'المفتاح اتفتح: الإبرة رجعت لمكانها (ص ٥٥)','#f1f5f9','#334155');
+    var chips=[c1,c2,c3,c4,c5];
+    return function(n){
+      var on=(n===1||n===2||n===3);
+      s2on(cur,on);
+      needle.setAttribute('transform', on? 'rotate(-50 180 196)' : 'rotate(0 180 196)');
+      chips.forEach(function(cc,k){ s2on(cc,n===k); fitChip(cc._r,cc._t,18,14); });
+    };
+  }
+};
+
 var NS2='http://www.w3.org/2000/svg';
 var NUMS2=['١','٢','٣','٤','٥','٦','٧','٨'];
 function a2(tag,at){var e=document.createElementNS(NS2,tag);for(var k in at)e.setAttribute(k,at[k]);return e;}
